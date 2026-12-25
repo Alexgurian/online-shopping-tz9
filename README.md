@@ -545,10 +545,12 @@ OnlineShopping_TZ9/
     `old/`, `products.png`, `db.json`, `README.md`, `screenshots/` (20 PNG + `captions.md`),
     `results/` — без отчётов, ZIP и скриптов проверок.
   - GitHub Pages: https://alexgurian.github.io/online-shopping-tz9/ (источник — `main`, `/`).
-  - Live-проверка (Playwright, Chrome, после сборки Pages): HTTP 200 на главную и
-    `styles/main.css`; `title` «Полка — Online Shopping»; `#catalog .card` = 9; CSS 8/8 и JS
-    41/41 (включая `components/` и `pages/`) — 200; запросов к `style.css` — 0; Console-ошибок 0;
-    1440 — 4 колонки каталога, 375 — 1 колонка.
+  - Live-проверка (Playwright, Chrome, 26.12.2026, после сборки Pages — `status: built`):
+    `https://alexgurian.github.io/online-shopping-tz9/` — HTTP **200**; `title` «Полка —
+    Online Shopping»; `#catalog .card` = **9** (`#count` «9»); CSS **8/8** и JS **41/41**
+    (14 top-level + 19 `components/` + 8 `pages/`) — все **200**; запросов к `style.css` — **0**;
+    Console-ошибок и `pageerror` — **0**; 1440 → **4** колонки каталога, 375 → **1** колонка
+    (`scrollWidth` ≤ `innerWidth`).
 
 ## 14. История версий
 
