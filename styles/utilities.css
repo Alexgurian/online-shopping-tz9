@@ -1,0 +1,8 @@
+[hidden],
+.hidden {
+    display: none !important;
+}
+
+.wide {
+    width: var(--width-full);
+}

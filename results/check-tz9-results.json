@@ -1,0 +1,2902 @@
+{
+  "meta": {
+    "tool": "check_tz9.py",
+    "schema": "TZ9 checks: K1-K20 (статика + Playwright), Ф1-Ф10 (TZ8 → TZ9)",
+    "run_at": "2026-12-25T23:42:11+00:00",
+    "root": "/Users/alexanderguryanov/Desktop/Проекты/Учёба/База знаний по учёбе/OnlineShopping_TZ9",
+    "before_root": "/Users/alexanderguryanov/Desktop/Проекты/Учёба/База знаний по учёбе/OnlineShopping_TZ8",
+    "fixtures": "/Users/alexanderguryanov/Desktop/Проекты/Учёба/docs/workflow/online-shopping-tz9/evidence",
+    "browser": "Google Chrome (Playwright sync, channel=chrome, headless)",
+    "formats": [
+      "K1-K20",
+      "Ф1-Ф10"
+    ],
+    "sha256": {
+      "styles": {
+        "base.css": "6035cfa6695b74e1b242ac90bf5f25e999ea7ab8dcd4cc651e00e4f7f977425d",
+        "components.css": "1b80505b2e123496f0a1d5a77c1398ab30ac37f84142846aaa4b283a9fded55f",
+        "layout.css": "19e537f942f8e5e3eaf21153507929a555131e27160f2592f307c435deb2dee2",
+        "main.css": "f879ad677fd0460f603936facddb8d844b66d04f0a26e7e783264ef8ddd1b911",
+        "pages.css": "07d67c15dd5f005c936a0c48d6f73820137a58e864635cdba09eae332fd9201c",
+        "responsive.css": "744cea3edb2fc8cb9f23c95fa8c139c63babfab7037a14a7048bde354a620289",
+        "tokens.css": "4043000d7aa791256ae607fb112c7fce5204bb5e018f7641fcab1e1fa6c251fb",
+        "utilities.css": "3a174a278bc97566a64c8a4b04c8d87be00803113fa4d6409b9929b60607e7c1"
+      },
+      "styles_before_tz8": {
+        "base.css": "6035cfa6695b74e1b242ac90bf5f25e999ea7ab8dcd4cc651e00e4f7f977425d",
+        "components.css": "1b80505b2e123496f0a1d5a77c1398ab30ac37f84142846aaa4b283a9fded55f",
+        "layout.css": "19e537f942f8e5e3eaf21153507929a555131e27160f2592f307c435deb2dee2",
+        "main.css": "f879ad677fd0460f603936facddb8d844b66d04f0a26e7e783264ef8ddd1b911",
+        "pages.css": "07d67c15dd5f005c936a0c48d6f73820137a58e864635cdba09eae332fd9201c",
+        "responsive.css": "744cea3edb2fc8cb9f23c95fa8c139c63babfab7037a14a7048bde354a620289",
+        "tokens.css": "4043000d7aa791256ae607fb112c7fce5204bb5e018f7641fcab1e1fa6c251fb",
+        "utilities.css": "3a174a278bc97566a64c8a4b04c8d87be00803113fa4d6409b9929b60607e7c1"
+      },
+      "tz9_index.html": "9d7bf0af40813256de3018cb82cba1ae7d43bbc9dd6d62ecde0bb052fc70ae78",
+      "tz9_js_ui.js": "7ee6e7a9dd0e896d20b1858f713976c7ebc3c94b9b9845d21c2a6251c728debe",
+      "tz9_js_main.js": "a38d80384b00f07a2860a91d021450d2fc3b90382867fa5855290485b2a52306",
+      "tz8_index.html": "ee0d038d8335da54f21c1737fbd25dafe4be59cf37a202a13f924222cb8d3f02",
+      "tz8_js_ui.js": "e563e60a6e057829ba914eaf0d029669397c1c7480ec17eb25c625f321f77cdd",
+      "before_shots_count": 33,
+      "changed_during_run": []
+    },
+    "fingerprints": {
+      "tz9": {
+        "before": "0711ee286c08306be81e37119823b7ab5a7b2dbc4fd8c53b271ca6a095344dca",
+        "after": "0711ee286c08306be81e37119823b7ab5a7b2dbc4fd8c53b271ca6a095344dca",
+        "files": 87
+      },
+      "tz8": {
+        "before": "ec0a59e97c8d909f2fa53de2c3723966d06ac9e66061b340b89692cfbdbaca74",
+        "after": "ec0a59e97c8d909f2fa53de2c3723966d06ac9e66061b340b89692cfbdbaca74",
+        "files": 60
+      },
+      "tz7": {
+        "before": "0835e015f1d840e4726abcd866c9128014a80d8aa437abfd5518ffd5b0ec08db",
+        "after": "0835e015f1d840e4726abcd866c9128014a80d8aa437abfd5518ffd5b0ec08db",
+        "files": 40
+      },
+      "unchanged": true
+    },
+    "console_errors_total": 0,
+    "console_errors": [],
+    "screenshots": [
+      {
+        "file": "tz9-01-tree.png",
+        "width": 1440,
+        "height": 900,
+        "state": "Дерево проекта OnlineShopping_TZ9: index.html/#app, styles/ 8 (ТЗ8 без изменений), js/ 14 модулей, js/components/ 19 файлов, js/pages/ 8 файлов, old/, results/, screenshots/, отчёты и архивы",
+        "components": [
+          "dom.js",
+          "button.js",
+          "status-badge.js",
+          "notification.js",
+          "empty-state.js",
+          "form-field.js",
+          "product-card.js",
+          "cart-item.js",
+          "cart-summary.js",
+          "order-card.js",
+          "product-dialog.js",
+          "bank-account-card.js",
+          "transaction-row.js",
+          "admin-product-row.js",
+          "metric-card.js",
+          "header.js",
+          "navigation.js",
+          "footer.js",
+          "icons.js"
+        ],
+        "reused_in": {
+          "все 19 компонентов": "js/components/ (kebab-case) — импортируются страницами js/pages/ и оболочкой js/ui.js",
+          "pages/ 8": "js/ui.js mountApp: catalog, cart, account, bank, orders, checkout, admin (включая analytics)"
+        }
+      },
+      {
+        "file": "tz9-02-catalog-1440.png",
+        "width": 1440,
+        "height": 900,
+        "state": "Каталог control-A + вход (Алексей): 9 ProductCard, промо (Наушники), фильтры категорий (Все товары/Электроника/Одежда/Дом), сортировка, #count «9», #cart-badge «0»",
+        "components": [
+          "Header (app-bar, #search-form, #search, #cart-badge, #auth-status)",
+          "Navigation (6 .nav-button)",
+          "ProductCard x9 (.card, .product-link, .quick)",
+          "Button (.btn.btn-primary.quick, .cat, #filters, #prev/#next, #promo-open)",
+          "EmptyState",
+          "ProductDialog (в DOM)",
+          "Notification (#notice, #storage-message, #filter-message)",
+          "Footer (#app-footer)"
+        ],
+        "reused_in": {
+          "ProductCard": "каталог (9 карточек) — других разделов нет",
+          "Button": "каталог (.quick, .cat, #filters, #prev/#next), корзина, кабинет, чекаут, история, банк, админка, аналитика, оболочка",
+          "Header/Navigation/Footer": "оболочка ui.js (одна шапка/навигация/футер на все разделы)",
+          "Notification": "кабинет, банк, админка, чекаут, история, корзина, оболочка (#notice/#storage-message)"
+        }
+      },
+      {
+        "file": "tz9-03-cart-badge-1440.png",
+        "width": 1440,
+        "height": 900,
+        "state": "Корзина control-A + вход: ID 7 «Наушники» × 1 (4 500 ₽) и ID 9 «Кружка» × 1 (650 ₽); #cart-positions «Позиций: 2», #cart-units «Единиц: 2», #cart-total «Итого: 5 150 ₽»; #cart-badge «2»; CartSummary с #cart-message, #clear-cart, #checkout-button",
+        "components": [
+          "CartItem x2 (.cart-row[data-id], .cart-name, .cart-meta, .cart-actions: −/+/Удалить)",
+          "CartSummary (.cart-summary: .totals #cart-positions/#cart-units/#cart-total, Notification #cart-message, #clear-cart, #checkout-button)",
+          "Button (.btn.btn-sm.small-button, .btn.btn-danger.btn-sm.small-button.danger, plain #clear-cart/#checkout-button)",
+          "Header (#cart-badge «2»)",
+          "Notification (#cart-message, #cart-warning)",
+          "Footer"
+        ],
+        "reused_in": {
+          "CartSummary": "корзина (сводка + кнопки) и обновление Header #cart-badge через updateHeaderCartCount",
+          "CartItem": "корзина; та же ProductCard-фото-логика (productPhoto) в каталоге и диалоге",
+          "Button": "корзина + все разделы; .btn.btn-danger — удаление в корзине и в AdminProductRow",
+          "Notification": "все разделы (здесь #cart-message/#cart-warning)"
+        }
+      },
+      {
+        "file": "tz9-04-bank-history-1440.png",
+        "width": 1440,
+        "height": 900,
+        "state": "Банк control-A + вход: BankAccountCard Debit (350 ₽) и Credit (лимит 30 000 ₽, долг 1 650 ₽, доступно 28 350 ₽); формы #topup-form/#credit-transfer-form/#repay-form; история — 2 TransactionRow (PAYMENT_DEBIT №1, PAYMENT_CREDIT №2)",
+        "components": [
+          "BankAccountCard x2 (.bank-card.debit-card/.credit-card, #bank-debit, #bank-limit, #bank-debt, #bank-available)",
+          "TransactionRow x2 (.bank-history-item, .bank-history-head/.bank-history-number/.bank-history-type/.bank-history-amount, .bank-history-meta)",
+          "FormField (#topup-amount, #credit-transfer-amount, #repay-amount в label.field)",
+          "Button (submit plain/primary: Пополнить, Перевести, Погасить)",
+          "Notification (#bank-message, #topup-message, #credit-transfer-message, #repay-message)",
+          "EmptyState («Операций пока нет»)",
+          "Header/Navigation/Footer"
+        ],
+        "reused_in": {
+          "BankAccountCard": "банк (2 экземпляра: Debit/Credit); id-значения обновляет renderBankPage",
+          "TransactionRow": "банк (история операций в обратном порядке)",
+          "FormField": "кабинет (.field), чекаут, банк (3 формы), админка (товар/категории/фильтры), фильтр цены каталога",
+          "StatusBadge/Notification/Button": "общие роли — история/админка/кабинет/корзина и т. д."
+        }
+      },
+      {
+        "file": "tz9-05-admin-analytics-1440.png",
+        "width": 1440,
+        "height": 900,
+        "state": "Админ-режим (control-A + вход), вкладка «Аналитика»: 8 MetricCard (9 активных, 0 архивных, 3 заказа, 2 оплачено, 1 не оплачено, продажи 11 150 ₽, средний чек 5 575 ₽, 4 единицы) и топ-5 — 3 строки (ID 7 Наушники, ID 2 Футболка, ID 9 Кружка)",
+        "components": [
+          "MetricCard x8 (.analytics-card, .analytics-label, strong#analytics-*, 3 accent)",
+          "Notification (#analytics-message, скрыт)",
+          "EmptyState («Продаж пока нет» — пустой профиль)",
+          "Button (admin-tab «Аналитика», #admin-exit)",
+          "AdminPage-вкладки и оболочка Header/Navigation/Footer"
+        ],
+        "reused_in": {
+          "MetricCard": "админка → вкладка «Аналитика» (8 карточек); значения обновляет renderAnalytics через drawAnalytics",
+          "StatusBadge": "история (.order-status, .stage-badge), админ-заказы (.stage-badge), админ-товары (.state-badge)",
+          "Notification": "аналитика (#analytics-message), а также кабинет/банк/админка/чекаут/история/корзина/оболочка",
+          "Button": "вкладки .admin-tab и все действия разделов"
+        }
+      },
+      {
+        "file": "tz9-06-mobile-375.png",
+        "width": 375,
+        "height": 812,
+        "state": "Каталог control-A + вход на 375×812: мобильная навигация (.app-bar + nav), 9 ProductCard в 1 колонку, промо, фильтры; горизонтального скролла нет (scrollWidth 375 ≤ 375)",
+        "components": [
+          "Header (app-bar, #home, .nav-button[data-view=catalog], #search-form, Navigation 6 кнопок, #cart-badge, #auth-status)",
+          "ProductCard x9 (.card, .product-link, .quick)",
+          "Button",
+          "EmptyState",
+          "ProductDialog",
+          "Notification",
+          "Footer"
+        ],
+        "reused_in": {
+          "Header/Navigation": "все разделы (одна шапка ui.js); на 375 — компактная раскладка .app-bar и nav",
+          "ProductCard": "каталог; одинаковые на 375/768/1440 (1/2/4 колонки CSS ТЗ8)",
+          "Button/Notification/StatusBadge/EmptyState": "общие роли — каталог, корзина, кабинет, чекаут, история, банк, админка, аналитика"
+        }
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "K1",
+      "group": "K",
+      "title": "index.html: один module-скрипт main.js и один stylesheet main.css, без <style>/inline; Network main.js и все запросы 200/304, 0 ошибок",
+      "expected": "ровно 1 <script type=\"module\" src=\"./js/main.js\">, 1 <link rel=\"stylesheet\" href=\"./styles/main.css\">, 0 <style>, 0 inline style=/on*, 0 других скриптов; main.js 200, все локальные запросы 200/304, 0 console/pageerror/requestfailed",
+      "actual": "index.html: 1 script (main.js module), 1 link (./styles/main.css), <style> 0, inline style=/on* 0; Network control-A: 51 локальных запросов, все 200/304, main.js 200; console error/pageerror/requestfailed — 0",
+      "status": "PASS",
+      "fix": "T2: проверить index.html (только #app + main.js + main.css) и загрузку модулей по HTTP.",
+      "details": {
+        "scriptTags": [
+          "<script type=\"module\" src=\"./js/main.js\">"
+        ],
+        "stylesheetLinks": [
+          "./styles/main.css"
+        ],
+        "styleTags": 0,
+        "inlineStyle": 0,
+        "inlineOn": 0,
+        "requests": 51,
+        "nonOk": [],
+        "mainJsStatuses": [
+          200
+        ],
+        "consoleErrors": []
+      }
+    },
+    {
+      "id": "K2",
+      "group": "K",
+      "title": "Структура: components 19 / pages 8 / js top-level 14; index.html без старой разметки; ui.js без make*/draw*; стиль JS чистый; domain не импортирует UI",
+      "expected": "js/components = 19 файлов §5, js/pages = 8 §6, js/*.js = 14; index.html: #app и нет id=\"view-\"/nav-button/panel/admin-/product-dialog/cart-badge; ui.js без makeCard/makeCartRow/makeOrderCard/makeProductRow/makeAdminOrderCard/drawBankHistory/updateCartSummary/function make; components+pages+ui+main: 0 innerHTML/outerHTML/insertAdjacentHTML/document.write, 0 =>, 0 // и /*, 0 class <Name>; components/pages: 0 window/globalThis/self; ui.js window. только scrollTo; main.js только confirm; функциональные 12 модулей не импортируют components/pages/ui/main",
+      "actual": "дерево: components 19, pages 8, js/*.js 14; index.html — только #app (+ старых id/классов нет); ui.js без make*/draw*-реализаций; в components/pages/ui/main: 0 innerHTML/outerHTML/insertAdjacentHTML/document.write, 0 `=>`, 0 комментариев, 0 ES-классов; window только ui.js:scrollTo и main.js:confirm, в components/pages 0; 12 функциональных модулей не импортируют components/pages/ui/main",
+      "status": "PASS",
+      "fix": "T1/T2: привести дерево/код к контракту COMPONENTS_PLAN §4.1/§5/§6/§7 (файлы, запрещённые конструкции, направление зависимостей).",
+      "details": {
+        "components": [
+          "admin-product-row.js",
+          "bank-account-card.js",
+          "button.js",
+          "cart-item.js",
+          "cart-summary.js",
+          "dom.js",
+          "empty-state.js",
+          "footer.js",
+          "form-field.js",
+          "header.js",
+          "icons.js",
+          "metric-card.js",
+          "navigation.js",
+          "notification.js",
+          "order-card.js",
+          "product-card.js",
+          "product-dialog.js",
+          "status-badge.js",
+          "transaction-row.js"
+        ],
+        "pages": [
+          "account-page.js",
+          "admin-page.js",
+          "analytics-page.js",
+          "bank-page.js",
+          "cart-page.js",
+          "catalog-page.js",
+          "checkout-page.js",
+          "orders-page.js"
+        ],
+        "topLevel": [
+          "account.js",
+          "admin.js",
+          "analytics.js",
+          "bank.js",
+          "cart.js",
+          "catalog.js",
+          "constants.js",
+          "format.js",
+          "main.js",
+          "orders.js",
+          "storage.js",
+          "store.js",
+          "ui.js",
+          "validators.js"
+        ],
+        "htmlOldHits": [],
+        "uiOldHits": [],
+        "escapeHits": [],
+        "arrowHits": [],
+        "commentHits": [],
+        "classHits": [],
+        "windowHits": [],
+        "functionalBadImports": []
+      }
+    },
+    {
+      "id": "K3",
+      "group": "K",
+      "title": "Статическая карта 17 ролей (export + импортёры + вызовы) и живые экземпляры всех ролей в DOM",
+      "expected": "для каждой роли §5: export function create<Role> в ожидаемом файле, есть импортёры и вызовы create<Role>(; shell: Header/Footer импортируются в ui.js, Navigation в header.js; DOM: header.app-bar=1, nav[aria-label]=1, footer#app-footer=1, #catalog .card=9, .cart-row+.cart-summary в корзине, .order-card=3 в истории, .bank-card=2 и .bank-history-item=2, #products-body tr=9, .admin-order-card=3, .analytics-card=8",
+      "actual": "17 ролей §5: export create<Role> найден в своём файле, у каждой есть импортёры и вызовы; shell: Header/Footer — ui.js, Navigation — header.js; DOM: header.app-bar 1, nav 1, footer#app-footer 1, ProductCard 9, CartItem/CartSummary в корзине, OrderCard 3, BankAccountCard 2, TransactionRow 2, AdminProductRow 9, OrderCard-admin 3, MetricCard 8",
+      "status": "PASS",
+      "fix": "T1/T2: проверить экспорты/импорты компонентов и рендер ролей в страницах (COMPONENTS_PLAN §5–§6).",
+      "details": {
+        "roles": {
+          "Button": {
+            "file": "components/button.js",
+            "export": "createButton",
+            "exportFound": true,
+            "importers": [
+              "components/admin-product-row.js",
+              "components/cart-item.js",
+              "components/cart-summary.js",
+              "components/empty-state.js",
+              "components/header.js",
+              "components/navigation.js",
+              "components/notification.js",
+              "components/order-card.js",
+              "components/product-card.js",
+              "components/product-dialog.js",
+              "pages/account-page.js",
+              "pages/admin-page.js",
+              "pages/bank-page.js",
+              "pages/cart-page.js",
+              "pages/catalog-page.js",
+              "pages/checkout-page.js"
+            ],
+            "calls": 49
+          },
+          "StatusBadge": {
+            "file": "components/status-badge.js",
+            "export": "createStatusBadge",
+            "exportFound": true,
+            "importers": [
+              "components/admin-product-row.js",
+              "components/order-card.js"
+            ],
+            "calls": 6
+          },
+          "Notification": {
+            "file": "components/notification.js",
+            "export": "createNotification",
+            "exportFound": true,
+            "importers": [
+              "components/cart-summary.js",
+              "pages/account-page.js",
+              "pages/admin-page.js",
+              "pages/analytics-page.js",
+              "pages/bank-page.js",
+              "pages/cart-page.js",
+              "pages/catalog-page.js",
+              "pages/checkout-page.js",
+              "pages/orders-page.js",
+              "ui.js"
+            ],
+            "calls": 18
+          },
+          "EmptyState": {
+            "file": "components/empty-state.js",
+            "export": "createEmptyState",
+            "exportFound": true,
+            "importers": [
+              "pages/admin-page.js",
+              "pages/analytics-page.js",
+              "pages/bank-page.js",
+              "pages/cart-page.js",
+              "pages/catalog-page.js",
+              "pages/checkout-page.js",
+              "pages/orders-page.js"
+            ],
+            "calls": 13
+          },
+          "ProductCard": {
+            "file": "components/product-card.js",
+            "export": "createProductCard",
+            "exportFound": true,
+            "importers": [
+              "pages/catalog-page.js"
+            ],
+            "calls": 1
+          },
+          "CartItem": {
+            "file": "components/cart-item.js",
+            "export": "createCartItem",
+            "exportFound": true,
+            "importers": [
+              "pages/cart-page.js"
+            ],
+            "calls": 3
+          },
+          "CartSummary": {
+            "file": "components/cart-summary.js",
+            "export": "createCartSummary",
+            "exportFound": true,
+            "importers": [
+              "pages/cart-page.js"
+            ],
+            "calls": 2
+          },
+          "OrderCard": {
+            "file": "components/order-card.js",
+            "export": "createOrderCard",
+            "exportFound": true,
+            "importers": [
+              "pages/admin-page.js",
+              "pages/orders-page.js"
+            ],
+            "calls": 2
+          },
+          "FormField": {
+            "file": "components/form-field.js",
+            "export": "createFormField",
+            "exportFound": true,
+            "importers": [
+              "pages/account-page.js",
+              "pages/admin-page.js",
+              "pages/bank-page.js",
+              "pages/catalog-page.js",
+              "pages/checkout-page.js"
+            ],
+            "calls": 17
+          },
+          "BankAccountCard": {
+            "file": "components/bank-account-card.js",
+            "export": "createBankAccountCard",
+            "exportFound": true,
+            "importers": [
+              "pages/bank-page.js"
+            ],
+            "calls": 2
+          },
+          "TransactionRow": {
+            "file": "components/transaction-row.js",
+            "export": "createTransactionRow",
+            "exportFound": true,
+            "importers": [
+              "pages/bank-page.js"
+            ],
+            "calls": 1
+          },
+          "AdminProductRow": {
+            "file": "components/admin-product-row.js",
+            "export": "createAdminProductRow",
+            "exportFound": true,
+            "importers": [
+              "pages/admin-page.js"
+            ],
+            "calls": 1
+          },
+          "MetricCard": {
+            "file": "components/metric-card.js",
+            "export": "createMetricCard",
+            "exportFound": true,
+            "importers": [
+              "pages/analytics-page.js"
+            ],
+            "calls": 8
+          },
+          "Header": {
+            "file": "components/header.js",
+            "export": "createHeader",
+            "exportFound": true,
+            "importers": [
+              "ui.js"
+            ],
+            "calls": 1
+          },
+          "Navigation": {
+            "file": "components/navigation.js",
+            "export": "createNavigation",
+            "exportFound": true,
+            "importers": [
+              "components/header.js"
+            ],
+            "calls": 1
+          },
+          "Footer": {
+            "file": "components/footer.js",
+            "export": "createFooter",
+            "exportFound": true,
+            "importers": [
+              "ui.js"
+            ],
+            "calls": 1
+          },
+          "ProductDialog": {
+            "file": "components/product-dialog.js",
+            "export": "createProductDialog",
+            "exportFound": true,
+            "importers": [
+              "pages/catalog-page.js"
+            ],
+            "calls": 1
+          }
+        },
+        "dom": {
+          "header.app-bar": 1,
+          "nav[aria-label]": 1,
+          "footer#app-footer": 1,
+          "#catalog .card": 9,
+          "#cart .cart-row": 1,
+          ".cart-summary": 1,
+          "#history .order-card": 3,
+          ".bank-card": 2,
+          ".bank-history-item": 2,
+          "#products-body tr": 9,
+          ".admin-order-card": 3,
+          ".analytics-card": 8
+        }
+      }
+    },
+    {
+      "id": "K4",
+      "group": "K",
+      "title": "Граф импортов js/**: цели существуют, циклов нет; направление main → ui → pages → components; components/pages без window",
+      "expected": "все import-цели существуют; DFS-циклов нет; components импортируют только ./components/* и ../format.js; pages — ../components/*, ./* (pages), ../format.js; ui.js — components/pages/format; main.js — top-level; функциональные модули — только top-level; window/globalThis/self в components/pages = 0",
+      "actual": "граф из 41 модулей и 144 рёбер: все цели существуют, циклов нет; components → только components/* и ../format.js; pages → components/*, pages/*, ../format.js; ui.js → components/pages/format; main.js → только top-level; функциональные → только top-level; window/globalThis/self в components/pages — 0",
+      "status": "PASS",
+      "fix": "T1/T2: исправить импорты по направлению зависимостей COMPONENTS_PLAN §1/§4.1/§7.",
+      "details": {
+        "edges": {
+          "account.js": [
+            "constants.js",
+            "store.js",
+            "validators.js"
+          ],
+          "admin.js": [
+            "bank.js",
+            "catalog.js",
+            "constants.js",
+            "format.js",
+            "orders.js",
+            "store.js",
+            "validators.js"
+          ],
+          "analytics.js": [
+            "bank.js",
+            "constants.js",
+            "store.js"
+          ],
+          "bank.js": [
+            "constants.js",
+            "format.js",
+            "orders.js",
+            "store.js",
+            "validators.js"
+          ],
+          "cart.js": [
+            "catalog.js",
+            "store.js"
+          ],
+          "catalog.js": [
+            "store.js",
+            "validators.js"
+          ],
+          "components/admin-product-row.js": [
+            "components/button.js",
+            "components/dom.js",
+            "components/status-badge.js",
+            "format.js"
+          ],
+          "components/bank-account-card.js": [
+            "components/dom.js",
+            "format.js"
+          ],
+          "components/button.js": [],
+          "components/cart-item.js": [
+            "components/button.js",
+            "components/dom.js",
+            "format.js"
+          ],
+          "components/cart-summary.js": [
+            "components/button.js",
+            "components/dom.js",
+            "components/notification.js",
+            "format.js"
+          ],
+          "components/dom.js": [],
+          "components/empty-state.js": [
+            "components/button.js",
+            "components/dom.js"
+          ],
+          "components/footer.js": [],
+          "components/form-field.js": [],
+          "components/header.js": [
+            "components/button.js",
+            "components/dom.js",
+            "components/icons.js",
+            "components/navigation.js"
+          ],
+          "components/icons.js": [],
+          "components/metric-card.js": [
+            "components/dom.js"
+          ],
+          "components/navigation.js": [
+            "components/button.js",
+            "components/dom.js",
+            "components/icons.js"
+          ],
+          "components/notification.js": [
+            "components/button.js"
+          ],
+          "components/order-card.js": [
+            "components/button.js",
+            "components/dom.js",
+            "components/status-badge.js",
+            "format.js"
+          ],
+          "components/product-card.js": [
+            "components/button.js",
+            "components/dom.js",
+            "format.js"
+          ],
+          "components/product-dialog.js": [
+            "components/button.js"
+          ],
+          "components/status-badge.js": [
+            "components/dom.js"
+          ],
+          "components/transaction-row.js": [
+            "components/dom.js",
+            "format.js"
+          ],
+          "constants.js": [],
+          "format.js": [],
+          "main.js": [
+            "account.js",
+            "admin.js",
+            "analytics.js",
+            "bank.js",
+            "cart.js",
+            "catalog.js",
+            "constants.js",
+            "format.js",
+            "orders.js",
+            "storage.js",
+            "store.js",
+            "ui.js",
+            "validators.js"
+          ],
+          "orders.js": [
+            "cart.js",
+            "catalog.js",
+            "constants.js",
+            "format.js",
+            "store.js",
+            "validators.js"
+          ],
+          "pages/account-page.js": [
+            "components/button.js",
+            "components/dom.js",
+            "components/form-field.js",
+            "components/header.js",
+            "components/notification.js"
+          ],
+          "pages/admin-page.js": [
+            "components/admin-product-row.js",
+            "components/button.js",
+            "components/dom.js",
+            "components/empty-state.js",
+            "components/form-field.js",
+            "components/notification.js",
+            "components/order-card.js",
+            "pages/analytics-page.js"
+          ],
+          "pages/analytics-page.js": [
+            "components/dom.js",
+            "components/empty-state.js",
+            "components/metric-card.js",
+            "components/notification.js",
+            "format.js"
+          ],
+          "pages/bank-page.js": [
+            "components/bank-account-card.js",
+            "components/button.js",
+            "components/dom.js",
+            "components/empty-state.js",
+            "components/form-field.js",
+            "components/notification.js",
+            "components/transaction-row.js",
+            "format.js"
+          ],
+          "pages/cart-page.js": [
+            "components/button.js",
+            "components/cart-item.js",
+            "components/cart-summary.js",
+            "components/dom.js",
+            "components/empty-state.js",
+            "components/header.js",
+            "components/notification.js"
+          ],
+          "pages/catalog-page.js": [
+            "components/button.js",
+            "components/dom.js",
+            "components/empty-state.js",
+            "components/form-field.js",
+            "components/icons.js",
+            "components/notification.js",
+            "components/product-card.js",
+            "components/product-dialog.js",
+            "format.js"
+          ],
+          "pages/checkout-page.js": [
+            "components/button.js",
+            "components/dom.js",
+            "components/empty-state.js",
+            "components/form-field.js",
+            "components/notification.js",
+            "format.js"
+          ],
+          "pages/orders-page.js": [
+            "components/dom.js",
+            "components/empty-state.js",
+            "components/notification.js",
+            "components/order-card.js",
+            "format.js"
+          ],
+          "storage.js": [],
+          "store.js": [
+            "constants.js",
+            "storage.js",
+            "validators.js"
+          ],
+          "ui.js": [
+            "components/footer.js",
+            "components/header.js",
+            "components/notification.js",
+            "pages/account-page.js",
+            "pages/admin-page.js",
+            "pages/analytics-page.js",
+            "pages/bank-page.js",
+            "pages/cart-page.js",
+            "pages/catalog-page.js",
+            "pages/checkout-page.js",
+            "pages/orders-page.js"
+          ],
+          "validators.js": [
+            "constants.js"
+          ]
+        },
+        "cycles": []
+      }
+    },
+    {
+      "id": "K5",
+      "group": "K",
+      "title": "Два одинаковых вызова createButton/createProductCard/createStatusBadge → независимые видимые узлы в temp-контейнере; localStorage не меняется",
+      "expected": "a !== b для каждой пары; в #k5-temp 2 созданных Button (.btn), 2 .card (каждая с внутренним .quick .btn), 2 .state-badge; getClientRects().length > 0 у всех 6; document.querySelectorAll('#k5-temp').length === 1 до удаления и 0 после; storage_all до=после",
+      "actual": "control-A+вход: 2 createButton + 2 createProductCard + 2 createStatusBadge в #k5-temp: пары различны по ссылке, в temp 2 прямых .btn (+2 .quick внутри карточек = 4) / 2 .card / 2 .state-badge, оба экземпляра каждой пары одновременно видимы; localStorage (6 ключей) до=после; temp удалён (0)",
+      "status": "PASS",
+      "fix": "T1: компоненты должны быть чистыми фабриками (новый узел на вызов, без записи в данные/глобальные id).",
+      "details": {
+        "distinct": {
+          "button": true,
+          "productCard": true,
+          "statusBadge": true
+        },
+        "btn": 4,
+        "btnDirect": 2,
+        "cards": 2,
+        "badges": 2,
+        "visible": {
+          "button": true,
+          "productCard": true,
+          "statusBadge": true
+        },
+        "hostCount": 1,
+        "storageSame": true,
+        "beforeCount": 5,
+        "afterCount": 5
+      }
+    },
+    {
+      "id": "K6",
+      "group": "K",
+      "title": "Два ProductCard с id 2/9 в temp-контейнере: разные данные, callbacks onQuickAdd/onOpen получают верный id, до кликов не вызываются",
+      "expected": "name/цена/data-product-id различаются; лог до кликов пуст; .quick[0] → quick:2, .quick[1] → quick:9; .product-link[0] → open:2, [1] → open:9; temp удалён",
+      "actual": "2 ProductCard (ID 2 Футболка 1 500 ₽ / ID 9 Кружка 650 ₽) в #k6-temp: тексты/цены/data-product-id различаются, до кликов callbacks не вызваны; .quick → quick:2, quick:9; .product-link → open:2, open:9; temp удалён",
+      "status": "PASS",
+      "fix": "T1: ProductCard должен вешать клики на свои узлы и передавать именно свой id в actions (stopPropagation).",
+      "details": {
+        "cards": [
+          {
+            "id": "2",
+            "meta": "Тест • ID 2",
+            "name": "Футболка",
+            "price": "1 500 ₽"
+          },
+          {
+            "id": "9",
+            "meta": "Тест • ID 9",
+            "name": "Кружка",
+            "price": "650 ₽"
+          }
+        ],
+        "log": [
+          "quick:2",
+          "quick:9",
+          "open:2",
+          "open:9"
+        ]
+      }
+    },
+    {
+      "id": "K7",
+      "group": "K",
+      "title": "Замена btn-primary/btn-danger в копии button.js меняет все кнопки соответствующих вариантов, не трогая plain-кнопки; исходный проект не изменён",
+      "expected": "в temp-копии: .quick (9), .order-stage-button, .order-pay-button (история control-A/control-8) получают btn-probe-primary; #add-to-cart/#checkout-button/#apply и submit-кнопки форм — без probe; #add-to-cart/#checkout-button сохраняют primary; во втором прогоне .small-button.danger (корзина 1, админ-товары 9) получают btn-probe-danger; прочие кнопки — нет; temp-папки удалены",
+      "actual": "temp-копия TZ9 (button.js): btn-primary→btn-probe-primary: в каталоге 9 .quick с btn+btn-probe-primary, .order-stage-button в админ-заказах и .order-pay-button в истории (control-A и control-8) с btn-probe-primary; #add-to-cart/#checkout-button/#apply/submit-кнопки форм без probe (#add-to-cart и #checkout-button сохранили primary); btn-danger→btn-probe-danger: .small-button.danger корзины (1) и админ-товаров (9) с btn-probe-danger, прочие кнопки без него",
+      "status": "PASS",
+      "fix": "T1: варианты кнопок должны идти через createButton (btn-primary / btn-danger) в ProductCard/OrderCard/AdminProductRow/CartItem; plain-кнопки — variant:\"plain\" + legacy className.",
+      "details": {
+        "probe_primary": {
+          "occurrencesInButtonJs": 1,
+          "quick": [
+            {
+              "text": "В корзину",
+              "cls": "btn btn-probe-primary quick",
+              "id": ""
+            },
+            {
+              "text": "В корзину",
+              "cls": "btn btn-probe-primary quick",
+              "id": ""
+            }
+          ],
+          "plain": {
+            "#add-to-cart": "wide primary",
+            "#checkout-button": "primary",
+            "#apply": "primary"
+          },
+          "orderPayButtons": [
+            {
+              "text": "Оплатить",
+              "cls": "btn btn-probe-primary order-pay-button",
+              "id": ""
+            }
+          ],
+          "orderStageButtons": [
+            {
+              "text": "В обработку (PROCESSING)",
+              "cls": "btn btn-probe-primary order-stage-button",
+              "id": ""
+            },
+            {
+              "text": "В обработку (PROCESSING)",
+              "cls": "btn btn-probe-primary order-stage-button",
+              "id": ""
+            }
+          ],
+          "submitClasses": [
+            {
+              "id": "",
+              "text": "",
+              "cls": ""
+            },
+            {
+              "id": "apply",
+              "text": "Применить",
+              "cls": "primary"
+            },
+            {
+              "id": "",
+              "text": "Зарегистрироваться",
+              "cls": "wide primary"
+            },
+            {
+              "id": "",
+              "text": "Войти",
+              "cls": "wide"
+            },
+            {
+              "id": "",
+              "text": "Пополнить",
+              "cls": "primary wide"
+            },
+            {
+              "id": "",
+              "text": "Перевести",
+              "cls": "wide"
+            }
+          ],
+          "orderPayButtons8": [
+            {
+              "text": "Оплатить",
+              "cls": "btn btn-probe-primary order-pay-button",
+              "id": ""
+            }
+          ]
+        },
+        "probe_danger": {
+          "occurrencesInButtonJs": 1,
+          "cartDanger": [
+            {
+              "text": "Удалить",
+              "cls": "btn btn-probe-danger btn-sm small-button danger",
+              "id": ""
+            }
+          ],
+          "cartButtons": [
+            {
+              "text": "−",
+              "cls": "btn btn-sm small-button",
+              "id": ""
+            },
+            {
+              "text": "+",
+              "cls": "btn btn-sm small-button",
+              "id": ""
+            },
+            {
+              "text": "Удалить",
+              "cls": "btn btn-probe-danger btn-sm small-button danger",
+              "id": ""
+            },
+            {
+              "text": "Вернуться в каталог",
+              "cls": "",
+              "id": "continue"
+            },
+            {
+              "text": "Очистить корзину",
+              "cls": "",
+              "id": "clear-cart"
+            },
+            {
+              "text": "Оформить заказ",
+              "cls": "primary",
+              "id": "checkout-button"
+            }
+          ],
+          "adminDanger": [
+            {
+              "text": "Удалить",
+              "cls": "btn btn-probe-danger btn-sm small-button danger",
+              "id": ""
+            },
+            {
+              "text": "Удалить",
+              "cls": "btn btn-probe-danger btn-sm small-button danger",
+              "id": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "K8",
+      "group": "K",
+      "title": "Общие роли Button/StatusBadge/Notification/EmptyState: единственная реализация, импортёры и живые появления в ≥2 разделах",
+      "expected": "по 1 `export function create<Role>` в js/**; Button — ≥2 страницы-импортёра и .btn в ≥2 разделах (.btn-primary в каталоге, .btn-danger в корзине); StatusBadge — история/админ-заказы/админ-товары (.order-status/.stage-badge/.state-badge); Notification — #login-message/#register-message/#bank-message/#topup-message/#products-message/#orders-message/#checkout-message/#history-flash/#cart-message/#storage-message/#notice + остальные .message; EmptyState — каталог/корзина/история/аналитика/банк; .btn-элементы только через createButton, .message/.empty не формируются в pages вручную",
+      "actual": "роли единственны: createButton/createStatusBadge/createNotification/createEmptyState — по 1 реализации; импортёры: Button 6 страниц, StatusBadge ['components/admin-product-row.js', 'components/order-card.js'], Notification 10, EmptyState 7; .btn в разделах ['catalog_btn', 'cart_btn', 'history_btn', 'admin_products_btn', 'admin_orders_btn']; .message в 17 id (#storage-message…#notice role=status); StatusBadge в ['history', 'admin-orders', 'admin-products']; EmptyState в ['catalog_empty', 'cart_empty', 'history_guest', 'analytics_empty', 'bank_empty']",
+      "status": "PASS",
+      "fix": "T1/T2: проверить импорты и использования общих ролей в страницах (без дублирующих самодельных классов).",
+      "details": {
+        "static": {
+          "createButton": [
+            "components/button.js"
+          ],
+          "createStatusBadge": [
+            "components/status-badge.js"
+          ],
+          "createNotification": [
+            "components/notification.js"
+          ],
+          "createEmptyState": [
+            "components/empty-state.js"
+          ]
+        },
+        "importers": {
+          "createButton": [
+            "components/admin-product-row.js",
+            "components/cart-item.js",
+            "components/cart-summary.js",
+            "components/empty-state.js",
+            "components/header.js",
+            "components/navigation.js",
+            "components/notification.js",
+            "components/order-card.js",
+            "components/product-card.js",
+            "components/product-dialog.js",
+            "pages/account-page.js",
+            "pages/admin-page.js",
+            "pages/bank-page.js",
+            "pages/cart-page.js",
+            "pages/catalog-page.js",
+            "pages/checkout-page.js"
+          ],
+          "createStatusBadge": [
+            "components/admin-product-row.js",
+            "components/order-card.js"
+          ],
+          "createNotification": [
+            "components/cart-summary.js",
+            "pages/account-page.js",
+            "pages/admin-page.js",
+            "pages/analytics-page.js",
+            "pages/bank-page.js",
+            "pages/cart-page.js",
+            "pages/catalog-page.js",
+            "pages/checkout-page.js",
+            "pages/orders-page.js",
+            "ui.js"
+          ],
+          "createEmptyState": [
+            "pages/admin-page.js",
+            "pages/analytics-page.js",
+            "pages/bank-page.js",
+            "pages/cart-page.js",
+            "pages/catalog-page.js",
+            "pages/checkout-page.js",
+            "pages/orders-page.js"
+          ]
+        },
+        "dynamic": {
+          "catalog_btn": 9,
+          "catalog_btn_primary": 9,
+          "cart_btn": 3,
+          "cart_btn_danger": 1,
+          "checkout_btn": 0,
+          "account_btn": 0,
+          "history_btn": 1,
+          "history_order_status": 3,
+          "history_stage_badge": 3,
+          "bank_btn": 0,
+          "admin_products_btn": 27,
+          "admin_state_badge": 9,
+          "admin_orders_btn": 2,
+          "admin_order_status": 3,
+          "admin_stage_badge": 3,
+          "analytics_btn": 0,
+          "notice": {
+            "cls": "",
+            "role": "status",
+            "tag": "p"
+          },
+          "detailsMessage": {
+            "cls": "",
+            "role": "status"
+          },
+          "catalog_empty": {
+            "count": 1,
+            "text": "По вашему запросу ничего не найдено. Показать все товары"
+          },
+          "cart_empty": {
+            "count": 1,
+            "text": "Корзина пуста"
+          },
+          "history_guest": {
+            "count": 1,
+            "class": "empty",
+            "visible": true,
+            "text": "Войдите в личный кабинет, чтобы увидеть историю заказов. Войти"
+          },
+          "history_new": {
+            "empty": 1,
+            "text": "У вас пока нет заказов"
+          },
+          "analytics_empty": {
+            "count": 1,
+            "text": "Продаж пока нет"
+          },
+          "bank_empty": {
+            "count": 1,
+            "text": "Операций пока нет"
+          }
+        },
+        "messageIds": {
+          "storage-message": "message",
+          "login-message": "message",
+          "register-message": "message",
+          "bank-message": "message",
+          "topup-message": "message",
+          "products-message": "message",
+          "orders-message": "message",
+          "checkout-message": "message",
+          "history-flash": "message",
+          "cart-message": "message",
+          "filter-message": "message",
+          "credit-transfer-message": "message",
+          "repay-message": "message",
+          "admin-lock-message": "message",
+          "categories-message": "message",
+          "analytics-message": "message",
+          "cart-warning": "message"
+        }
+      }
+    },
+    {
+      "id": "K9",
+      "group": "K",
+      "title": "Повторные переключения раздела каталога не дублируют карточки и не меняют данные; создание компонентов не пишет в storage",
+      "expected": "после каждого из 5 переходов #catalog .card = 9; документ: 9 карточек (не 45); 6 ключей localStorage до=после идентичны; поиск → 1, сброс → 9; temp-компоненты storage не меняют",
+      "actual": "control-A+вход: 5× nav→catalog: #catalog .card = 9,9,9,9,9 (итого 9, не 45); 6 ключей localStorage до=после; поиск «лампа» → 1 карточка, сброс → 9; создание 2 карточек в temp-контейнере storage не меняет",
+      "status": "PASS",
+      "fix": "T2: renderCatalog должен делать replaceChildren; компоненты не должны писать в store/storage при создании.",
+      "details": {
+        "counts": [
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "total": 9,
+        "search": 1,
+        "afterReset": 9,
+        "storageBefore": [
+          "os_bank",
+          "os_cart",
+          "os_catalog",
+          "os_orders",
+          "os_profile"
+        ],
+        "storageAfter": [
+          "os_bank",
+          "os_cart",
+          "os_catalog",
+          "os_orders",
+          "os_profile"
+        ]
+      }
+    },
+    {
+      "id": "K10",
+      "group": "K",
+      "title": "Нет дублей id; поля форм с id+label.field; type=submit|button; data-* согласованы; двойной submit создаёт ровно один заказ; иконки с aria-label",
+      "expected": "0 дублей [id] в состояниях гость и вход+корзина+админка+чекаут; input/select формы (кроме radio payment — в label.payment-option) имеют id и непустой label.field (или, как #search в v8.0, aria-label); кнопки в <form> только type=submit|button; .cart-row[data-id] ↔ data-product-id, .admin-order-card[data-order-id] ↔ .order-stage-button, #products-body tr[data-product-id] ↔ кнопки; кнопки с пустым текстом имеют aria-label; двойной requestSubmit #checkout-form: os_orders 3→4, третий submit — без нового заказа",
+      "actual": "control-A+вход+корзина(7,9)+админка+чекаут: дублей id нет (141 id; гость: 141 id), все поля форм (кроме radio payment) имеют id и label.field, radios в label.payment-option, кнопки форм только submit/button (12 шт.); data-*: cart-row ↔ data-product-id, admin-order-card ↔ order-stage-button, products tr ↔ кнопки; кнопки-иконки с aria-label; двойной requestSubmit создал ровно 1 заказ (3→4), повтор — не создал",
+      "status": "PASS",
+      "fix": "T1/T2: уникальные id из §9, FormField для полей, type у кнопок, согласованные data-*, единственный submit-обработчик формы.",
+      "details": {
+        "ids": {
+          "total": 141,
+          "dupes": []
+        },
+        "fields": {
+          "fieldProblems": [],
+          "fieldCount": 15,
+          "radioCount": 2,
+          "ariaOnly": [
+            "search"
+          ],
+          "formButtons": 12,
+          "badButtons": []
+        },
+        "data": {
+          "cartRows": [
+            "7",
+            "9"
+          ],
+          "cartButtons": [
+            "7",
+            "7",
+            "7",
+            "9",
+            "9",
+            "9"
+          ],
+          "cartMismatch": [],
+          "adminOrderCards": [
+            "1",
+            "2",
+            "3"
+          ],
+          "stageButtons": [
+            "1",
+            "2"
+          ],
+          "stageMismatch": [],
+          "productRows": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "productButtons": [
+            "1",
+            "1",
+            "1",
+            "2",
+            "2",
+            "2",
+            "3",
+            "3",
+            "3",
+            "4",
+            "4",
+            "4",
+            "5",
+            "5",
+            "5",
+            "6",
+            "6",
+            "6",
+            "7",
+            "7",
+            "7",
+            "8",
+            "8",
+            "8",
+            "9",
+            "9",
+            "9"
+          ],
+          "productMismatch": [],
+          "iconButtonsNoLabel": []
+        },
+        "idsGuest": {
+          "total": 141,
+          "dupes": []
+        },
+        "doubleSubmit": {
+          "before": 3,
+          "after": 4,
+          "ids": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "id": "K11",
+      "group": "K",
+      "title": "5 переключений каталог↔корзина + один клик «В корзину» ID 2 → ровно одна позиция, суммы/бейдж/счётчики/страница совпадают",
+      "expected": "1 .cart-row data-id=2 «Футболка», .cart-meta содержит «1 500 ₽ × 1 = 1 500 ₽», #cart-positions «Позиций: 1», #cart-units «Единиц: 1», #cart-total «Итого: 1 500 ₽», #cart-badge «1», os_cart = [{productId:2,quantity:1}], повторных строк/карточек нет",
+      "actual": "control-A+вход: 5× catalog↔cart, затем 1 клик .quick[data-product-id=2]: в корзине 1 строка data-id=2 «Футболка», meta «ID 2 • 1 500 ₽ × 1 = 1 500 ₽», #cart-positions «Позиций: 1», #cart-units «Единиц: 1», #cart-total «Итого: 1 500 ₽», #cart-badge «1», os_cart=[{productId:2,quantity:1}], дублей строк нет",
+      "status": "PASS",
+      "fix": "T1/T2: клик .quick должен вызывать onQuickAdd один раз (stopPropagation + один слушатель), без дублей после перерисовок.",
+      "details": {
+        "rows": 1,
+        "rowId": "2",
+        "name": "Футболка",
+        "meta": "ID 2 • 1 500 ₽ × 1 = 1 500 ₽",
+        "positions": "Позиций: 1",
+        "units": "Единиц: 1",
+        "total": "Итого: 1 500 ₽",
+        "badge": "1",
+        "os_cart": [
+          {
+            "productId": 2,
+            "quantity": 1
+          }
+        ],
+        "catalog_cards": 9
+      }
+    },
+    {
+      "id": "K12",
+      "group": "K",
+      "title": "Сортировка меняет порядок; добавление по ID (7, 9) и удаление строки ID 7 оставляет ID 9 (не по индексу)",
+      "expected": "#sort=down включает сортировку, порядок data-product-id меняется; после добавления 7 и 9 в корзине 2 строки; клик remove в data-id=7 оставляет 1 строку data-id=9 «Кружка», #cart-total «Итого: 650 ₽», os_cart = [{productId:9,quantity:1}]",
+      "actual": "control-A+вход: сортировка «down» меняет порядок карточек ([1, 2, 3, 4, 5, 6, 7, 8, 9] → [1, 4, 5, 7, 6, 8, 3, 2, 9]); добавлены ID 7 и 9 (2 строки), удалена строка data-id=7 — осталась одна строка data-id=9 «Кружка», #cart-total «Итого: 650 ₽», os_cart=[{productId:9,quantity:1}] (удаление по ID, не по индексу)",
+      "status": "PASS",
+      "fix": "T1/T2: CartItem/CartPage должны передавать id строки в actions и удалять по id (cart.js removePosition).",
+      "details": {
+        "sort": "down",
+        "beforeIds": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "afterIds": [
+          1,
+          4,
+          5,
+          7,
+          6,
+          8,
+          3,
+          2,
+          9
+        ],
+        "rowsBefore": [
+          "7",
+          "9"
+        ],
+        "rowsCount": 2,
+        "rowsAfter": [
+          "9"
+        ],
+        "name": "Кружка",
+        "total": "Итого: 650 ₽",
+        "os_cart": [
+          {
+            "productId": 9,
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "K13",
+      "group": "K",
+      "title": "5 открытий банка + одно пополнение 100 ₽ → ровно одна операция TOP_UP, счета/история согласованы",
+      "expected": "#bank-debit «450 ₽», #bank-debt «1 650 ₽», #bank-available «28 350 ₽», #bank-limit «30 000 ₽», .bank-history-item = 3; os_bank debitBalance 450, creditDebt 1650, transactions 3: новая TOP_UP 100 (debitAfter 450, debtAfter 1650), остальные записи не изменились",
+      "actual": "control-A+вход: 5× bank, пополнение 100 ₽: Debit «450 ₽», долг «1 650 ₽», доступно «28 350 ₽», лимит «30 000 ₽», .bank-history-item 3; os_bank: debitBalance 450, creditDebt 1650, transactions 3 (новая TOP_UP 100, debitAfter 450, debtAfter 1650; прежние 2 не изменились)",
+      "status": "PASS",
+      "fix": "T2: проверить один submit-обработчик #topup-form и вывод истории операций (TransactionRow, renderBankPage).",
+      "details": {
+        "debit": "450 ₽",
+        "debt": "1 650 ₽",
+        "available": "28 350 ₽",
+        "limit": "30 000 ₽",
+        "ops": 3,
+        "debitBalance": 450,
+        "creditDebt": 1650,
+        "txCount": 3,
+        "lastTx": {
+          "id": 3,
+          "createdAt": "2026-12-25T23:40:48.491Z",
+          "type": "TOP_UP",
+          "amount": 100,
+          "interest": 0,
+          "orderId": null,
+          "debitAfter": 450,
+          "debtAfter": 1650
+        },
+        "prevTx": [
+          {
+            "id": 1,
+            "createdAt": "2026-12-18T21:09:10.805Z",
+            "type": "PAYMENT_DEBIT",
+            "amount": 9650,
+            "interest": 0,
+            "orderId": 1,
+            "debitAfter": 350,
+            "debtAfter": 0
+          },
+          {
+            "id": 2,
+            "createdAt": "2026-12-18T21:09:11.072Z",
+            "type": "PAYMENT_CREDIT",
+            "amount": 1500,
+            "interest": 150,
+            "orderId": 2,
+            "debitAfter": 350,
+            "debtAfter": 1650
+          }
+        ],
+        "prevTxBefore": [
+          {
+            "id": 1,
+            "createdAt": "2026-12-18T21:09:10.805Z",
+            "type": "PAYMENT_DEBIT",
+            "amount": 9650,
+            "interest": 0,
+            "orderId": 1,
+            "debitAfter": 350,
+            "debtAfter": 0
+          },
+          {
+            "id": 2,
+            "createdAt": "2026-12-18T21:09:11.072Z",
+            "type": "PAYMENT_CREDIT",
+            "amount": 1500,
+            "interest": 150,
+            "orderId": 2,
+            "debitAfter": 350,
+            "debtAfter": 1650
+          }
+        ],
+        "sameOther": true
+      }
+    },
+    {
+      "id": "K14",
+      "group": "K",
+      "title": "Фокус/ввод не теряется при обновлении: банк (ввод 50 в topup, отправка credit-transfer 100) и каталог (#search «лампа»)",
+      "expected": "после отправки #credit-transfer-form: #bank-debit «450 ₽», .bank-history-item 3, сообщение формы пусто/успех; #topup-amount.value остаётся «50» (после ввода «7» — «507»), focus на topup-amount возможен; #topup-form и #credit-transfer-form — те же DOM-узлы (маркер на узле); #search: value «лампа», activeElement #search, .card = 1 (Настольная лампа 3 900 ₽)",
+      "actual": "control-A+вход: фокус в #topup-amount, ввод «50»; фокус в #credit-transfer-amount, «100» + Enter → #bank-debit «450 ₽», операций 3, форма credit-transfer с пустым сообщением; #topup-form/#credit-transfer-form — те же узлы (маркер __k14), #topup-amount.value «50» сохранился и после ввода «7» → «507», фокус на topup-amount; каталог: ввод «лампа» в #search — значение и фокус сохранены, 1 карточка «Настольная лампа» 3 900 ₽",
+      "status": "PASS",
+      "fix": "T2: renderBankPage/renderCatalog не должны пересоздавать формы/поля (только значения/списки/сообщения; updateNotification in place).",
+      "details": {
+        "topupValueBefore": "50",
+        "topupValue": "507",
+        "activeAfterSubmit": "credit-transfer-amount",
+        "activeTopup": "topup-amount",
+        "topupSame": true,
+        "transferSame": true,
+        "debit": "450 ₽",
+        "ops": 3,
+        "transferMessage": "",
+        "transferMessageClass": "message",
+        "searchValue": "лампа",
+        "searchActive": "search",
+        "searchCards": 1,
+        "searchName": "Настольная лампа",
+        "searchPrice": "3 900 ₽"
+      }
+    },
+    {
+      "id": "K15",
+      "group": "K",
+      "title": "Текст «<b>Тест</b>» в форме товара и в компонентах не исполняется как HTML (textContent, innerHTML экранирован, нет элемента b)",
+      "expected": "сохранение ID 2 с именем «<b>Тест</b>»: в таблице td textContent === «<b>Тест</b>», внутри строки нет b, innerHTML содержит &lt;b&gt;, в каталоге .card-name textContent === «<b>Тест</b>», #catalog b = 0, os_catalog хранит строку; ИЛИ отказ: имя «Футболка», os_catalog не изменён, сообщение без success; в любом случае temp-компоненты (ProductCard/Notification/StatusBadge) с текстом «<b>Тест</b>» дают textContent-литерал и 0 вложенных b",
+      "actual": "control-A+вход+админка: ID 2 name → «<b>Тест</b>» → submit: сохранено: таблица/каталог/os_catalog показывают литерал «<b>Тест</b>», элемента b нет, innerHTML экранирован (&lt;b&gt;) (msg 'Товар ID 2 сохранён. Старые заказы не изменены.', class 'message success'); temp: ProductCard/Notification/StatusBadge с текстом «<b>Тест</b>» дают textContent-литерал и 0 вложенных b",
+      "status": "PASS",
+      "fix": "T1/T2: только textContent/createTextNode; проверить, что admin-page/компоненты не используют innerHTML при выводе имени товара.",
+      "details": {
+        "msgClass": "message success",
+        "msgText": "Товар ID 2 сохранён. Старые заказы не изменены.",
+        "catalogName2": "<b>Тест</b>",
+        "catalogChanged": true,
+        "branch": "saved",
+        "tdText": "<b>Тест</b>",
+        "rowB": 0,
+        "rowHtmlEscaped": true,
+        "cardName": "<b>Тест</b>",
+        "catalogB": 0,
+        "temp": {
+          "productCardText": "<b>Тест</b>",
+          "notificationText": "<b>Тест</b>",
+          "statusBadgeText": "<b>Тест</b>",
+          "bCount": 0
+        }
+      }
+    },
+    {
+      "id": "K16",
+      "group": "K",
+      "title": "Notification: ошибка входа (message, без success) и успех админки (message success) различаются; dismissible-уведомление закрывается",
+      "expected": "#login-message (неверный email) видим, текст непустой, class «message» без success; #products-message после успешного действия — class «message success», текст непустой; классы и тексты различаются; createNotification temp: error → message, success → message success; клик по .notification-close у dismissible → hidden/удалён, onClose вызван 1 раз",
+      "actual": "ошибка входа: #login-message видим, текст «Профиль не найден. Сначала зарегистрируйтесь.», класс «message» (не success); успех админки: #products-message «Товар ID 1 сохранён. Старые заказы не изменены.», класс «message success»; классы/тексты различаются; temp createNotification error/success: классы message / message success, dismissible: клик .notification-close → hidden, onClose вызван 1 раз",
+      "status": "PASS",
+      "fix": "T1/T2: updateNotification/createNotification должны выставлять message/message success и обрабатывать dismissible (onClose).",
+      "details": {
+        "errorMessage": {
+          "visible": true,
+          "text": "Профиль не найден. Сначала зарегистрируйтесь.",
+          "class": "message"
+        },
+        "successMessage": {
+          "visible": true,
+          "text": "Товар ID 1 сохранён. Старые заказы не изменены.",
+          "class": "message success"
+        },
+        "temp": {
+          "successClass": "message success",
+          "errorClass": "message",
+          "texts": {
+            "success": "Тест×",
+            "error": "Тест×"
+          },
+          "closeButtons": 2
+        },
+        "dismiss": {
+          "onClose": 1,
+          "nodes": [
+            {
+              "hidden": true,
+              "removed": false
+            },
+            {
+              "hidden": false,
+              "removed": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "K17",
+      "group": "K",
+      "title": "Пустые состояния каталога/корзины/истории/аналитики/гостя — через EmptyState, без фиктивных заказов",
+      "expected": "поиск «нетакоготовара» → #catalog .empty видим с «ничего не найдено» и кнопкой [data-action=reset-filters], клик → 9 .card; чистая корзина → #cart .empty «Корзина пуста», 0 .cart-row; новый профиль → #history .empty «нет заказов», 0 .order-card, os_orders пуст/нет; аналитика пустого профиля → #analytics-top .empty «Продаж пока нет»; гость → #history-login.empty с «Войдите…», 0 .order-card",
+      "actual": "EmptyState: каталог «По вашему запросу ничего не найдено. Показать все товары» + кнопка reset-filters → 9 карточек; корзина «Корзина пуста» (0 строк); новый профиль: история «У вас пока нет заказов» (0 карточек, os_orders пуст), аналитика «Продаж пока нет»; гость: #history-login.empty «Войдите в личный кабинет, чтобы увидеть историю заказов. Вой» (0 карточек)",
+      "status": "PASS",
+      "fix": "T1/T2: пустые состояния должны создаваться через createEmptyState с текстами v8.0 и не создавать записи в данных.",
+      "details": {
+        "catalogEmpty": {
+          "count": 1,
+          "visible": true,
+          "text": "По вашему запросу ничего не найдено. Показать все товары",
+          "resetButtons": 1,
+          "afterReset": 9
+        },
+        "cartEmpty": {
+          "count": 1,
+          "text": "Корзина пуста",
+          "rows": 0
+        },
+        "historyNew": {
+          "count": 1,
+          "text": "У вас пока нет заказов",
+          "cards": 0,
+          "os_orders": null
+        },
+        "analyticsEmpty": {
+          "count": 1,
+          "text": "Продаж пока нет"
+        },
+        "historyGuest": {
+          "count": 1,
+          "visible": true,
+          "text": "Войдите в личный кабинет, чтобы увидеть историю заказов. Войти",
+          "class": "empty",
+          "cards": 0
+        }
+      }
+    },
+    {
+      "id": "K18",
+      "group": "K",
+      "title": "Адаптив 375/768/1440 и неизменность стилей: styles/*.css = TZ8; каталог 1/2/4 колонки; нет горизонтального скролла/наложений .panel; #app-footer есть",
+      "expected": "sha256 всех 8 styles/*.css TZ9 == TZ8; на 375/768/1440 в catalog, cart (ID7+9), account (вход), history, bank, admin products, analytics: documentElement.scrollWidth ≤ innerWidth+1; #catalog колонки 1/2/4; .panel не пересекаются; видимые button/input/select имеют width>0 и не выходят за innerWidth (кроме .admin-table-wrap); #app-footer присутствует",
+      "actual": "sha256 styles/*.css (8 файлов) TZ9 == TZ8; ширины 375/768/1440: scrollWidth ≤ innerWidth+1 на catalog/cart/account/history/bank/admin-products/analytics, #catalog колонки 1/2/4, .panel без пересечений, видимые кнопки/поля width>0 и в пределах экрана (кроме .admin-table-wrap), #app-footer на месте",
+      "status": "PASS",
+      "fix": "T1/T2: проверить, что новые обёртки компонентов не ломают сетку/ширины и не добавлены правила CSS (styles/ = TZ8 байт-в-байт).",
+      "details": {
+        "stylesSha256Tz9": {
+          "base.css": "6035cfa6695b74e1b242ac90bf5f25e999ea7ab8dcd4cc651e00e4f7f977425d",
+          "components.css": "1b80505b2e123496f0a1d5a77c1398ab30ac37f84142846aaa4b283a9fded55f",
+          "layout.css": "19e537f942f8e5e3eaf21153507929a555131e27160f2592f307c435deb2dee2",
+          "main.css": "f879ad677fd0460f603936facddb8d844b66d04f0a26e7e783264ef8ddd1b911",
+          "pages.css": "07d67c15dd5f005c936a0c48d6f73820137a58e864635cdba09eae332fd9201c",
+          "responsive.css": "744cea3edb2fc8cb9f23c95fa8c139c63babfab7037a14a7048bde354a620289",
+          "tokens.css": "4043000d7aa791256ae607fb112c7fce5204bb5e018f7641fcab1e1fa6c251fb",
+          "utilities.css": "3a174a278bc97566a64c8a4b04c8d87be00803113fa4d6409b9929b60607e7c1"
+        },
+        "stylesSha256Tz8": {
+          "base.css": "6035cfa6695b74e1b242ac90bf5f25e999ea7ab8dcd4cc651e00e4f7f977425d",
+          "components.css": "1b80505b2e123496f0a1d5a77c1398ab30ac37f84142846aaa4b283a9fded55f",
+          "layout.css": "19e537f942f8e5e3eaf21153507929a555131e27160f2592f307c435deb2dee2",
+          "main.css": "f879ad677fd0460f603936facddb8d844b66d04f0a26e7e783264ef8ddd1b911",
+          "pages.css": "07d67c15dd5f005c936a0c48d6f73820137a58e864635cdba09eae332fd9201c",
+          "responsive.css": "744cea3edb2fc8cb9f23c95fa8c139c63babfab7037a14a7048bde354a620289",
+          "tokens.css": "4043000d7aa791256ae607fb112c7fce5204bb5e018f7641fcab1e1fa6c251fb",
+          "utilities.css": "3a174a278bc97566a64c8a4b04c8d87be00803113fa4d6409b9929b60607e7c1"
+        },
+        "widths": {
+          "375": {
+            "catalog": {
+              "cols": 1,
+              "scrollWidth": 375,
+              "innerWidth": 375
+            },
+            "cart": {
+              "scrollWidth": 375
+            },
+            "account": {
+              "scrollWidth": 375
+            },
+            "history": {
+              "scrollWidth": 375
+            },
+            "bank": {
+              "scrollWidth": 375
+            },
+            "admin-products": {
+              "scrollWidth": 375
+            },
+            "analytics": {
+              "scrollWidth": 375
+            }
+          },
+          "768": {
+            "catalog": {
+              "cols": 2,
+              "scrollWidth": 768,
+              "innerWidth": 768
+            },
+            "cart": {
+              "scrollWidth": 768
+            },
+            "account": {
+              "scrollWidth": 768
+            },
+            "history": {
+              "scrollWidth": 768
+            },
+            "bank": {
+              "scrollWidth": 768
+            },
+            "admin-products": {
+              "scrollWidth": 768
+            },
+            "analytics": {
+              "scrollWidth": 768
+            }
+          },
+          "1440": {
+            "catalog": {
+              "cols": 4,
+              "scrollWidth": 1440,
+              "innerWidth": 1440
+            },
+            "cart": {
+              "scrollWidth": 1440
+            },
+            "account": {
+              "scrollWidth": 1440
+            },
+            "history": {
+              "scrollWidth": 1440
+            },
+            "bank": {
+              "scrollWidth": 1440
+            },
+            "admin-products": {
+              "scrollWidth": 1440
+            },
+            "analytics": {
+              "scrollWidth": 1440
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "K19",
+      "group": "K",
+      "title": "Клавиатура 1440/375: Tab-фокус видим, Enter на навигации/«В корзину»/форме входа работает, Tab не попадает в скрытые секции",
+      "expected": "15 Tab в каталоге: activeElement видим (rects>0, не в [hidden]/скрытом view) и с видимым индикатором (outline-style != none и width ≥ 2px, либо form outline, либо border+box-shadow); Tab до .nav-button[data-view=history], Enter → #view-history виден; Tab до .quick, Enter → товар добавлен в корзину; в админ-режиме Tab не попадает в [hidden]/#admin-section-*; 375: focus #login-email + Enter → #account-card виден",
+      "actual": "1440 и 375: 15 Tab по каталогу — каждый фокус видим и с индикатором (outline ≥2px / ring/border); Tab до .nav-button history + Enter → #view-history виден; Tab до .quick + Enter → товар в корзине; в админ-режиме Tab не попадает в скрытые #admin-section-*/[hidden]; 375: Enter в #login-email → вход (#account-card виден)",
+      "status": "PASS",
+      "fix": "T1/T2: проверить :focus-visible (outline ≥2px), порядок Tab, [hidden] display:none!important, работу Enter на кнопках и submit форм.",
+      "details": {
+        "tab_catalog_1440": [
+          "input#search",
+          "button.Найти",
+          "button.nav-button",
+          "button.nav-button",
+          "button#nav-admin",
+          "button.nav-button",
+          "button.nav-button",
+          "button#promo-open",
+          "button#prev",
+          "button#next",
+          "button#filters",
+          "select#sort",
+          "button.cat",
+          "button.cat",
+          "button.cat"
+        ],
+        "quick_enter_1440": {
+          "before": [],
+          "after": [
+            {
+              "productId": 1,
+              "quantity": 1
+            }
+          ]
+        },
+        "tab_admin_1440": [
+          "button.admin-tab",
+          "button.admin-tab",
+          "button.admin-tab",
+          "button.admin-tab",
+          "button#admin-exit",
+          "button.btn",
+          "button.btn",
+          "button.btn",
+          "button.btn",
+          "button.btn",
+          "button.btn",
+          "button.btn",
+          "button.btn",
+          "button.btn",
+          "button.btn",
+          "button.btn"
+        ],
+        "tab_catalog_375": [
+          "input#search",
+          "button.Найти",
+          "button#mobile-home",
+          "button.nav-button",
+          "button.nav-button",
+          "button#nav-admin",
+          "button.nav-button",
+          "button.nav-button",
+          "button#promo-open",
+          "button#prev",
+          "button#next",
+          "button#filters",
+          "select#sort",
+          "button.cat",
+          "button.cat"
+        ],
+        "quick_enter_375": {
+          "before": [],
+          "after": [
+            {
+              "productId": 1,
+              "quantity": 1
+            }
+          ]
+        },
+        "tab_admin_375": [
+          "button.admin-tab",
+          "button.admin-tab",
+          "button.admin-tab",
+          "button.admin-tab",
+          "button#admin-exit",
+          "button.btn",
+          "button.btn",
+          "button.btn",
+          "button.btn",
+          "button.btn",
+          "button.btn",
+          "button.btn",
+          "button.btn",
+          "button.btn",
+          "button.btn",
+          "button.btn"
+        ],
+        "login_enter_375": {
+          "accountCardVisible": true
+        }
+      }
+    },
+    {
+      "id": "K20",
+      "group": "K",
+      "title": "Выход сбрасывает вход и админ-режим; гость видит замки банка/истории/админки, данные не меняются; повторный вход возвращает прежние данные",
+      "expected": "#logout-button → #auth-status «Гость», #admin-app hidden, #account-card hidden; bank: #bank-login видим, #bank-content hidden, #bank-debit не виден; history: #history-login видим, 0 .order-card; admin: #admin-lock видим, #admin-app hidden; storage_all до/после попыток равен; вход тем же email → #account-card видим, 3 .order-card, банк 350/1 650/28 350/30 000, #admin-app hidden до #admin-enter",
+      "actual": "control-A+вход+админ-режим → #logout-button: #auth-status «Гость», #admin-app и #account-card скрыты; банк: #bank-login видим, #bank-content скрыт, #bank-debit не виден; история: #history-login видим, .order-card 0; админка: #admin-lock видим, #admin-app скрыт; localStorage не изменился при попытках; повторный вход: 3 .order-card, Debit «350 ₽», долг «1 650 ₽», доступно «28 350 ₽», админ-режим выключен до #admin-enter",
+      "status": "PASS",
+      "fix": "T2: проверить logout (account.js/store.setLoggedIn) + renderAccountPage/renderOrdersPage/renderBankPage/renderAdminShell для гостя и выключение админ-режима при выходе/входе.",
+      "details": {
+        "authStatus": "Гость",
+        "adminAppHidden": true,
+        "accountCardHidden": true,
+        "bankLoginVisible": true,
+        "bankContentHidden": true,
+        "bankDebitVisible": false,
+        "historyLoginVisible": true,
+        "historyCards": 0,
+        "adminLockVisible": true,
+        "adminAppHiddenView": true,
+        "adminAppVisibleView": false,
+        "storageUnchanged": true,
+        "historyCardsAfterLogin": 3,
+        "bank": {
+          "debit": "350 ₽",
+          "limit": "30 000 ₽",
+          "debt": "1 650 ₽",
+          "available": "28 350 ₽"
+        },
+        "adminAppHiddenAfterLogin": true,
+        "adminLockVisibleAfterLogin": true
+      }
+    },
+    {
+      "id": "Ф1",
+      "group": "Ф",
+      "title": "Поиск «ЛАМПА» → 1 лампа; сброс; фильтр 1 500–4 500 + «Одежда» + сортировка по убыванию → ID 8 (3 200 ₽), ID 2 (1 500 ₽)",
+      "expected": "ожидание выполнено на TZ8 (до) и TZ9 (после) на одинаковой фикстуре; before == after (same=true)",
+      "actual": "Ожидание выполнено на TZ8 (до) и TZ9 (после); факты совпали (same=true)",
+      "status": "PASS",
+      "fix": "T2: проверить поиск/фильтры/сортировку каталога в price/catalog-модулях и catalog-page (значения совпадают с v8.0).",
+      "before": {
+        "search_cards": [
+          {
+            "id": 6,
+            "name": "Настольная лампа",
+            "meta": "Дом • ID 6",
+            "price": "3 900 ₽"
+          }
+        ],
+        "search_count": "1",
+        "reset_cards": 9,
+        "reset_search": "",
+        "sort_value": "down",
+        "filtered_cards": [
+          {
+            "id": 8,
+            "name": "Джинсы",
+            "meta": "Одежда • ID 8",
+            "price": "3 200 ₽"
+          },
+          {
+            "id": 2,
+            "name": "Футболка",
+            "meta": "Одежда • ID 2",
+            "price": "1 500 ₽"
+          }
+        ],
+        "filtered_count": "2"
+      },
+      "after": {
+        "search_cards": [
+          {
+            "id": 6,
+            "name": "Настольная лампа",
+            "meta": "Дом • ID 6",
+            "price": "3 900 ₽"
+          }
+        ],
+        "search_count": "1",
+        "reset_cards": 9,
+        "reset_search": "",
+        "sort_value": "down",
+        "filtered_cards": [
+          {
+            "id": 8,
+            "name": "Джинсы",
+            "meta": "Одежда • ID 8",
+            "price": "3 200 ₽"
+          },
+          {
+            "id": 2,
+            "name": "Футболка",
+            "meta": "Одежда • ID 2",
+            "price": "1 500 ₽"
+          }
+        ],
+        "filtered_count": "2"
+      },
+      "same": true,
+      "details": {
+        "fixture": "control-A",
+        "before": {
+          "search_cards": [
+            {
+              "id": 6,
+              "name": "Настольная лампа",
+              "meta": "Дом • ID 6",
+              "price": "3 900 ₽"
+            }
+          ],
+          "search_count": "1",
+          "reset_cards": 9,
+          "reset_search": "",
+          "sort_value": "down",
+          "filtered_cards": [
+            {
+              "id": 8,
+              "name": "Джинсы",
+              "meta": "Одежда • ID 8",
+              "price": "3 200 ₽"
+            },
+            {
+              "id": 2,
+              "name": "Футболка",
+              "meta": "Одежда • ID 2",
+              "price": "1 500 ₽"
+            }
+          ],
+          "filtered_count": "2"
+        },
+        "after": {
+          "search_cards": [
+            {
+              "id": 6,
+              "name": "Настольная лампа",
+              "meta": "Дом • ID 6",
+              "price": "3 900 ₽"
+            }
+          ],
+          "search_count": "1",
+          "reset_cards": 9,
+          "reset_search": "",
+          "sort_value": "down",
+          "filtered_cards": [
+            {
+              "id": 8,
+              "name": "Джинсы",
+              "meta": "Одежда • ID 8",
+              "price": "3 200 ₽"
+            },
+            {
+              "id": 2,
+              "name": "Футболка",
+              "meta": "Одежда • ID 2",
+              "price": "1 500 ₽"
+            }
+          ],
+          "filtered_count": "2"
+        },
+        "same": true
+      }
+    },
+    {
+      "id": "Ф2",
+      "group": "Ф",
+      "title": "ID 2 ×2 → корзина: 1 позиция, 2 единицы, 3 000 ₽, бейдж «2»; «−» → 1 единица, 1 500 ₽, бейдж «1»",
+      "expected": "ожидание выполнено на TZ8 (до) и TZ9 (после) на одинаковой фикстуре; before == after (same=true)",
+      "actual": "Ожидание выполнено на TZ8 (до) и TZ9 (после); факты совпали (same=true)",
+      "status": "PASS",
+      "fix": "T2: сверить CartSummary/Header badge и пересчёт количества после «−» (cart.js, cart-page).",
+      "before": {
+        "after_two": {
+          "positions": "Позиций: 1",
+          "units": "Единиц: 2",
+          "total": "Итого: 3 000 ₽",
+          "badge": "2",
+          "rows": 1,
+          "meta": "ID 2 • 1 500 ₽ × 2 = 3 000 ₽"
+        },
+        "after_minus": {
+          "positions": "Позиций: 1",
+          "units": "Единиц: 1",
+          "total": "Итого: 1 500 ₽",
+          "badge": "1",
+          "rows": 1,
+          "meta": "ID 2 • 1 500 ₽ × 1 = 1 500 ₽",
+          "os_cart": [
+            {
+              "productId": 2,
+              "quantity": 1
+            }
+          ]
+        }
+      },
+      "after": {
+        "after_two": {
+          "positions": "Позиций: 1",
+          "units": "Единиц: 2",
+          "total": "Итого: 3 000 ₽",
+          "badge": "2",
+          "rows": 1,
+          "meta": "ID 2 • 1 500 ₽ × 2 = 3 000 ₽"
+        },
+        "after_minus": {
+          "positions": "Позиций: 1",
+          "units": "Единиц: 1",
+          "total": "Итого: 1 500 ₽",
+          "badge": "1",
+          "rows": 1,
+          "meta": "ID 2 • 1 500 ₽ × 1 = 1 500 ₽",
+          "os_cart": [
+            {
+              "productId": 2,
+              "quantity": 1
+            }
+          ]
+        }
+      },
+      "same": true,
+      "details": {
+        "fixture": "control-A",
+        "before": {
+          "after_two": {
+            "positions": "Позиций: 1",
+            "units": "Единиц: 2",
+            "total": "Итого: 3 000 ₽",
+            "badge": "2",
+            "rows": 1,
+            "meta": "ID 2 • 1 500 ₽ × 2 = 3 000 ₽"
+          },
+          "after_minus": {
+            "positions": "Позиций: 1",
+            "units": "Единиц: 1",
+            "total": "Итого: 1 500 ₽",
+            "badge": "1",
+            "rows": 1,
+            "meta": "ID 2 • 1 500 ₽ × 1 = 1 500 ₽",
+            "os_cart": [
+              {
+                "productId": 2,
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        "after": {
+          "after_two": {
+            "positions": "Позиций: 1",
+            "units": "Единиц: 2",
+            "total": "Итого: 3 000 ₽",
+            "badge": "2",
+            "rows": 1,
+            "meta": "ID 2 • 1 500 ₽ × 2 = 3 000 ₽"
+          },
+          "after_minus": {
+            "positions": "Позиций: 1",
+            "units": "Единиц: 1",
+            "total": "Итого: 1 500 ₽",
+            "badge": "1",
+            "rows": 1,
+            "meta": "ID 2 • 1 500 ₽ × 1 = 1 500 ₽",
+            "os_cart": [
+              {
+                "productId": 2,
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        "same": true
+      }
+    },
+    {
+      "id": "Ф3",
+      "group": "Ф",
+      "title": "ID 3 → чекаут (адрес «Учебная, 10», Debit) → заказ №4 DEMO_CREATED 2 800 ₽; корзина пуста; счета прежние (350 / 1 650 / 28 350, 2 операции)",
+      "expected": "ожидание выполнено на TZ8 (до) и TZ9 (после) на одинаковой фикстуре; before == after (same=true)",
+      "actual": "Ожидание выполнено на TZ8 (до) и TZ9 (после); факты совпали (same=true)",
+      "status": "PASS",
+      "fix": "T2: сверить submit #checkout-form и refresh после заказа (orders.js, checkout-page, main).",
+      "before": {
+        "orders_count": 4,
+        "orders_ids": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "new_order": {
+          "id": 4,
+          "items": [
+            {
+              "productId": 3,
+              "name": "Чайник",
+              "price": 2800,
+              "quantity": 1
+            }
+          ],
+          "total": 2800,
+          "paymentMethod": "Debit",
+          "status": "DEMO_CREATED"
+        },
+        "cart_raw": "[]",
+        "badge": "0",
+        "bank": {
+          "debit": "350 ₽",
+          "debt": "1 650 ₽",
+          "available": "28 350 ₽",
+          "ops": 2
+        }
+      },
+      "after": {
+        "orders_count": 4,
+        "orders_ids": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "new_order": {
+          "id": 4,
+          "items": [
+            {
+              "productId": 3,
+              "name": "Чайник",
+              "price": 2800,
+              "quantity": 1
+            }
+          ],
+          "total": 2800,
+          "paymentMethod": "Debit",
+          "status": "DEMO_CREATED"
+        },
+        "cart_raw": "[]",
+        "badge": "0",
+        "bank": {
+          "debit": "350 ₽",
+          "debt": "1 650 ₽",
+          "available": "28 350 ₽",
+          "ops": 2
+        }
+      },
+      "same": true,
+      "details": {
+        "fixture": "control-A",
+        "before": {
+          "orders_count": 4,
+          "orders_ids": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "new_order": {
+            "id": 4,
+            "items": [
+              {
+                "productId": 3,
+                "name": "Чайник",
+                "price": 2800,
+                "quantity": 1
+              }
+            ],
+            "total": 2800,
+            "paymentMethod": "Debit",
+            "status": "DEMO_CREATED"
+          },
+          "cart_raw": "[]",
+          "badge": "0",
+          "bank": {
+            "debit": "350 ₽",
+            "debt": "1 650 ₽",
+            "available": "28 350 ₽",
+            "ops": 2
+          }
+        },
+        "after": {
+          "orders_count": 4,
+          "orders_ids": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "new_order": {
+            "id": 4,
+            "items": [
+              {
+                "productId": 3,
+                "name": "Чайник",
+                "price": 2800,
+                "quantity": 1
+              }
+            ],
+            "total": 2800,
+            "paymentMethod": "Debit",
+            "status": "DEMO_CREATED"
+          },
+          "cart_raw": "[]",
+          "badge": "0",
+          "bank": {
+            "debit": "350 ₽",
+            "debt": "1 650 ₽",
+            "available": "28 350 ₽",
+            "ops": 2
+          }
+        },
+        "same": true
+      }
+    },
+    {
+      "id": "Ф4",
+      "group": "Ф",
+      "title": "control-8: оплата №1 из истории → «Учебная оплата выполнена», DEMO_PAID, Debit 350, долг 0, 1 PAYMENT_DEBIT 9 650; повторная внедрённая кнопка → отказ, данные не изменились",
+      "expected": "ожидание выполнено на TZ8 (до) и TZ9 (после) на одинаковой фикстуре; before == after (same=true)",
+      "actual": "Ожидание выполнено на TZ8 (до) и TZ9 (после); факты совпали (same=true)",
+      "status": "PASS",
+      "fix": "T2: сверить OrderCard(onPay)/делегирование #history и guard повторной оплаты (bank.js payOrder, main).",
+      "before": {
+        "pay_buttons_before": 1,
+        "flash": "Учебная оплата выполнена.",
+        "status_after_pay": "DEMO_PAID",
+        "pay_buttons_after": 0,
+        "bank": {
+          "debit": 350,
+          "debt": 0,
+          "tx": [
+            {
+              "type": "PAYMENT_DEBIT",
+              "amount": 9650,
+              "interest": 0,
+              "orderId": 1
+            }
+          ]
+        },
+        "probe_flash": "Заказ уже оплачен — повторное списание запрещено.",
+        "probe_orders_unchanged": true,
+        "probe_bank_unchanged": true,
+        "probe_bank": {
+          "debit": 350,
+          "debt": 0,
+          "tx_count": 1
+        },
+        "probe_removed": true
+      },
+      "after": {
+        "pay_buttons_before": 1,
+        "flash": "Учебная оплата выполнена.",
+        "status_after_pay": "DEMO_PAID",
+        "pay_buttons_after": 0,
+        "bank": {
+          "debit": 350,
+          "debt": 0,
+          "tx": [
+            {
+              "type": "PAYMENT_DEBIT",
+              "amount": 9650,
+              "interest": 0,
+              "orderId": 1
+            }
+          ]
+        },
+        "probe_flash": "Заказ уже оплачен — повторное списание запрещено.",
+        "probe_orders_unchanged": true,
+        "probe_bank_unchanged": true,
+        "probe_bank": {
+          "debit": 350,
+          "debt": 0,
+          "tx_count": 1
+        },
+        "probe_removed": true
+      },
+      "same": true,
+      "details": {
+        "fixture": "control-8",
+        "before": {
+          "pay_buttons_before": 1,
+          "flash": "Учебная оплата выполнена.",
+          "status_after_pay": "DEMO_PAID",
+          "pay_buttons_after": 0,
+          "bank": {
+            "debit": 350,
+            "debt": 0,
+            "tx": [
+              {
+                "type": "PAYMENT_DEBIT",
+                "amount": 9650,
+                "interest": 0,
+                "orderId": 1
+              }
+            ]
+          },
+          "probe_flash": "Заказ уже оплачен — повторное списание запрещено.",
+          "probe_orders_unchanged": true,
+          "probe_bank_unchanged": true,
+          "probe_bank": {
+            "debit": 350,
+            "debt": 0,
+            "tx_count": 1
+          },
+          "probe_removed": true
+        },
+        "after": {
+          "pay_buttons_before": 1,
+          "flash": "Учебная оплата выполнена.",
+          "status_after_pay": "DEMO_PAID",
+          "pay_buttons_after": 0,
+          "bank": {
+            "debit": 350,
+            "debt": 0,
+            "tx": [
+              {
+                "type": "PAYMENT_DEBIT",
+                "amount": 9650,
+                "interest": 0,
+                "orderId": 1
+              }
+            ]
+          },
+          "probe_flash": "Заказ уже оплачен — повторное списание запрещено.",
+          "probe_orders_unchanged": true,
+          "probe_bank_unchanged": true,
+          "probe_bank": {
+            "debit": 350,
+            "debt": 0,
+            "tx_count": 1
+          },
+          "probe_removed": true
+        },
+        "same": true
+      }
+    },
+    {
+      "id": "Ф5",
+      "group": "Ф",
+      "title": "control-8 + оплата №1; ID 2 Credit 1 500 → оплата №2 → долг 1 650, Debit 350, доступно 28 350, 2 операции (PAYMENT_DEBIT №1, PAYMENT_CREDIT 1500/150 №2); №2 DEMO_PAID",
+      "expected": "ожидание выполнено на TZ8 (до) и TZ9 (после) на одинаковой фикстуре; before == after (same=true)",
+      "actual": "Ожидание выполнено на TZ8 (до) и TZ9 (после); факты совпали (same=true)",
+      "status": "PASS",
+      "fix": "T2: сверить payOrder для Credit, проценты и обновление истории/банка после оплаты.",
+      "before": {
+        "after_pay1": {
+          "debit": 350,
+          "debt": 0,
+          "tx_count": 1
+        },
+        "order2_status_before": "DEMO_CREATED",
+        "order2": {
+          "total": 1500,
+          "paymentMethod": "Credit",
+          "items": [
+            {
+              "productId": 2,
+              "name": "Футболка",
+              "price": 1500,
+              "quantity": 1
+            }
+          ]
+        },
+        "order2_status_after": "DEMO_PAID",
+        "bank_after": {
+          "debit": 350,
+          "creditDebt": 1650,
+          "available": 28350,
+          "tx": [
+            {
+              "type": "PAYMENT_DEBIT",
+              "amount": 9650,
+              "interest": 0,
+              "orderId": 1
+            },
+            {
+              "type": "PAYMENT_CREDIT",
+              "amount": 1500,
+              "interest": 150,
+              "orderId": 2
+            }
+          ]
+        },
+        "bank_ui": {
+          "debit": "350 ₽",
+          "debt": "1 650 ₽",
+          "available": "28 350 ₽",
+          "ops": 2
+        }
+      },
+      "after": {
+        "after_pay1": {
+          "debit": 350,
+          "debt": 0,
+          "tx_count": 1
+        },
+        "order2_status_before": "DEMO_CREATED",
+        "order2": {
+          "total": 1500,
+          "paymentMethod": "Credit",
+          "items": [
+            {
+              "productId": 2,
+              "name": "Футболка",
+              "price": 1500,
+              "quantity": 1
+            }
+          ]
+        },
+        "order2_status_after": "DEMO_PAID",
+        "bank_after": {
+          "debit": 350,
+          "creditDebt": 1650,
+          "available": 28350,
+          "tx": [
+            {
+              "type": "PAYMENT_DEBIT",
+              "amount": 9650,
+              "interest": 0,
+              "orderId": 1
+            },
+            {
+              "type": "PAYMENT_CREDIT",
+              "amount": 1500,
+              "interest": 150,
+              "orderId": 2
+            }
+          ]
+        },
+        "bank_ui": {
+          "debit": "350 ₽",
+          "debt": "1 650 ₽",
+          "available": "28 350 ₽",
+          "ops": 2
+        }
+      },
+      "same": true,
+      "details": {
+        "fixture": "control-8",
+        "before": {
+          "after_pay1": {
+            "debit": 350,
+            "debt": 0,
+            "tx_count": 1
+          },
+          "order2_status_before": "DEMO_CREATED",
+          "order2": {
+            "total": 1500,
+            "paymentMethod": "Credit",
+            "items": [
+              {
+                "productId": 2,
+                "name": "Футболка",
+                "price": 1500,
+                "quantity": 1
+              }
+            ]
+          },
+          "order2_status_after": "DEMO_PAID",
+          "bank_after": {
+            "debit": 350,
+            "creditDebt": 1650,
+            "available": 28350,
+            "tx": [
+              {
+                "type": "PAYMENT_DEBIT",
+                "amount": 9650,
+                "interest": 0,
+                "orderId": 1
+              },
+              {
+                "type": "PAYMENT_CREDIT",
+                "amount": 1500,
+                "interest": 150,
+                "orderId": 2
+              }
+            ]
+          },
+          "bank_ui": {
+            "debit": "350 ₽",
+            "debt": "1 650 ₽",
+            "available": "28 350 ₽",
+            "ops": 2
+          }
+        },
+        "after": {
+          "after_pay1": {
+            "debit": 350,
+            "debt": 0,
+            "tx_count": 1
+          },
+          "order2_status_before": "DEMO_CREATED",
+          "order2": {
+            "total": 1500,
+            "paymentMethod": "Credit",
+            "items": [
+              {
+                "productId": 2,
+                "name": "Футболка",
+                "price": 1500,
+                "quantity": 1
+              }
+            ]
+          },
+          "order2_status_after": "DEMO_PAID",
+          "bank_after": {
+            "debit": 350,
+            "creditDebt": 1650,
+            "available": 28350,
+            "tx": [
+              {
+                "type": "PAYMENT_DEBIT",
+                "amount": 9650,
+                "interest": 0,
+                "orderId": 1
+              },
+              {
+                "type": "PAYMENT_CREDIT",
+                "amount": 1500,
+                "interest": 150,
+                "orderId": 2
+              }
+            ]
+          },
+          "bank_ui": {
+            "debit": "350 ₽",
+            "debt": "1 650 ₽",
+            "available": "28 350 ₽",
+            "ops": 2
+          }
+        },
+        "same": true
+      }
+    },
+    {
+      "id": "Ф6",
+      "group": "Ф",
+      "title": "ID 2 в корзине; админка: цена ID 2 → 1 800 → корзина 1 800 ₽; заказ №2 в истории остаётся 1 500 ₽ (снимок)",
+      "expected": "ожидание выполнено на TZ8 (до) и TZ9 (после) на одинаковой фикстуре; before == after (same=true)",
+      "actual": "Ожидание выполнено на TZ8 (до) и TZ9 (после); факты совпали (same=true)",
+      "status": "PASS",
+      "fix": "T2: сверить FormField/AdminProductRow/пересчёт корзины и неизменность снимка заказа.",
+      "before": {
+        "message_class": "message success",
+        "message_text": "Товар ID 2 сохранён. Цена изменена: 1 500 ₽ → 1 800 ₽. Цена в корзине пересчитана по каталогу; старые заказы не изменены.",
+        "catalog_price2": 1800,
+        "cart_meta": "ID 2 • 1 800 ₽ × 1 = 1 800 ₽",
+        "cart_total": "Итого: 1 800 ₽",
+        "history2_item_sum": "1 500 ₽",
+        "history2_total": "Итого: 1 500 ₽",
+        "orders2_item_price": 1500,
+        "orders2_item_name": "Футболка"
+      },
+      "after": {
+        "message_class": "message success",
+        "message_text": "Товар ID 2 сохранён. Цена изменена: 1 500 ₽ → 1 800 ₽. Цена в корзине пересчитана по каталогу; старые заказы не изменены.",
+        "catalog_price2": 1800,
+        "cart_meta": "ID 2 • 1 800 ₽ × 1 = 1 800 ₽",
+        "cart_total": "Итого: 1 800 ₽",
+        "history2_item_sum": "1 500 ₽",
+        "history2_total": "Итого: 1 500 ₽",
+        "orders2_item_price": 1500,
+        "orders2_item_name": "Футболка"
+      },
+      "same": true,
+      "details": {
+        "fixture": "control-A",
+        "before": {
+          "message_class": "message success",
+          "message_text": "Товар ID 2 сохранён. Цена изменена: 1 500 ₽ → 1 800 ₽. Цена в корзине пересчитана по каталогу; старые заказы не изменены.",
+          "catalog_price2": 1800,
+          "cart_meta": "ID 2 • 1 800 ₽ × 1 = 1 800 ₽",
+          "cart_total": "Итого: 1 800 ₽",
+          "history2_item_sum": "1 500 ₽",
+          "history2_total": "Итого: 1 500 ₽",
+          "orders2_item_price": 1500,
+          "orders2_item_name": "Футболка"
+        },
+        "after": {
+          "message_class": "message success",
+          "message_text": "Товар ID 2 сохранён. Цена изменена: 1 500 ₽ → 1 800 ₽. Цена в корзине пересчитана по каталогу; старые заказы не изменены.",
+          "catalog_price2": 1800,
+          "cart_meta": "ID 2 • 1 800 ₽ × 1 = 1 800 ₽",
+          "cart_total": "Итого: 1 800 ₽",
+          "history2_item_sum": "1 500 ₽",
+          "history2_total": "Итого: 1 500 ₽",
+          "orders2_item_price": 1500,
+          "orders2_item_name": "Футболка"
+        },
+        "same": true
+      }
+    },
+    {
+      "id": "Ф7",
+      "group": "Ф",
+      "title": "ID 7 в корзине, архивация, оформление → отказ (сообщение про архив), os_orders/os_bank/os_cart не изменились, 3 заказа, 2 операции",
+      "expected": "ожидание выполнено на TZ8 (до) и TZ9 (после) на одинаковой фикстуре; before == after (same=true)",
+      "actual": "Ожидание выполнено на TZ8 (до) и TZ9 (после); факты совпали (same=true)",
+      "status": "PASS",
+      "fix": "T2: сверить AdminProductRow(archive) + StatusBadge archived и guard checkout по архивным товарам.",
+      "before": {
+        "archive_msg_class": "message success",
+        "archive_msg_text": "Товар ID 7 архивирован и скрыт из каталога покупателя. Он остался в корзине и помечен как недоступный: удалите позицию или восстановите товар. Старые заказы не изменены.",
+        "row7_state": "В архиве",
+        "p7_archived": true,
+        "checkout_visible": false,
+        "checkout_msg": "",
+        "cart_msg": "Товар «Наушники» (ID 7) в архиве и недоступен для покупки. Удалите позицию из корзины или восстановите товар.",
+        "orders_unchanged": true,
+        "bank_unchanged": true,
+        "cart_unchanged": true,
+        "orders_count": 3,
+        "cart_raw": "[{\"productId\":7,\"quantity\":1}]",
+        "p7_archived_after": true,
+        "bank_debit": "350 ₽",
+        "bank_ops": 2
+      },
+      "after": {
+        "archive_msg_class": "message success",
+        "archive_msg_text": "Товар ID 7 архивирован и скрыт из каталога покупателя. Он остался в корзине и помечен как недоступный: удалите позицию или восстановите товар. Старые заказы не изменены.",
+        "row7_state": "В архиве",
+        "p7_archived": true,
+        "checkout_visible": false,
+        "checkout_msg": "",
+        "cart_msg": "Товар «Наушники» (ID 7) в архиве и недоступен для покупки. Удалите позицию из корзины или восстановите товар.",
+        "orders_unchanged": true,
+        "bank_unchanged": true,
+        "cart_unchanged": true,
+        "orders_count": 3,
+        "cart_raw": "[{\"productId\":7,\"quantity\":1}]",
+        "p7_archived_after": true,
+        "bank_debit": "350 ₽",
+        "bank_ops": 2
+      },
+      "same": true,
+      "details": {
+        "fixture": "control-A",
+        "before": {
+          "archive_msg_class": "message success",
+          "archive_msg_text": "Товар ID 7 архивирован и скрыт из каталога покупателя. Он остался в корзине и помечен как недоступный: удалите позицию или восстановите товар. Старые заказы не изменены.",
+          "row7_state": "В архиве",
+          "p7_archived": true,
+          "checkout_visible": false,
+          "checkout_msg": "",
+          "cart_msg": "Товар «Наушники» (ID 7) в архиве и недоступен для покупки. Удалите позицию из корзины или восстановите товар.",
+          "orders_unchanged": true,
+          "bank_unchanged": true,
+          "cart_unchanged": true,
+          "orders_count": 3,
+          "cart_raw": "[{\"productId\":7,\"quantity\":1}]",
+          "p7_archived_after": true,
+          "bank_debit": "350 ₽",
+          "bank_ops": 2
+        },
+        "after": {
+          "archive_msg_class": "message success",
+          "archive_msg_text": "Товар ID 7 архивирован и скрыт из каталога покупателя. Он остался в корзине и помечен как недоступный: удалите позицию или восстановите товар. Старые заказы не изменены.",
+          "row7_state": "В архиве",
+          "p7_archived": true,
+          "checkout_visible": false,
+          "checkout_msg": "",
+          "cart_msg": "Товар «Наушники» (ID 7) в архиве и недоступен для покупки. Удалите позицию из корзины или восстановите товар.",
+          "orders_unchanged": true,
+          "bank_unchanged": true,
+          "cart_unchanged": true,
+          "orders_count": 3,
+          "cart_raw": "[{\"productId\":7,\"quantity\":1}]",
+          "p7_archived_after": true,
+          "bank_debit": "350 ₽",
+          "bank_ops": 2
+        },
+        "same": true
+      }
+    },
+    {
+      "id": "Ф8",
+      "group": "Ф",
+      "title": "Админ-заказы: №1 NEW→PROCESSING→SHIPPED→COMPLETED (stage-completed), №3 без кнопок стадии; внедрённая кнопка PROCESSING у №3 → отказ, стадия NEW",
+      "expected": "ожидание выполнено на TZ8 (до) и TZ9 (после) на одинаковой фикстуре; before == after (same=true)",
+      "actual": "Ожидание выполнено на TZ8 (до) и TZ9 (после); факты совпали (same=true)",
+      "status": "PASS",
+      "fix": "T2: сверить OrderCard(admin, onStage), AdminPage вкладку «Заказы» и fallback-делегирование #admin-orders-list.",
+      "before": {
+        "stages": [
+          "PROCESSING",
+          "SHIPPED",
+          "COMPLETED"
+        ],
+        "card1_badge_count": 1,
+        "card1_badge_text": "COMPLETED",
+        "card1_badge_class": "stage-badge stage-completed",
+        "card1_stage_buttons_left": 0,
+        "card3_stage_buttons": 0,
+        "card3_note": "Не оплачен: переход NEW → PROCESSING доступен только после оплаты.",
+        "probe_msg_class": "message",
+        "probe_msg": "Заказ №3 не оплачен (DEMO_CREATED). Переход NEW → PROCESSING разрешён только после оплаты в банке.",
+        "order_admin_unchanged": true,
+        "order_admin": [
+          {
+            "orderId": 1,
+            "fulfillmentStatus": "COMPLETED"
+          }
+        ],
+        "card3_badge_text": "NEW",
+        "probe_removed": true,
+        "card1_stage_buttons_after": 0
+      },
+      "after": {
+        "stages": [
+          "PROCESSING",
+          "SHIPPED",
+          "COMPLETED"
+        ],
+        "card1_badge_count": 1,
+        "card1_badge_text": "COMPLETED",
+        "card1_badge_class": "stage-badge stage-completed",
+        "card1_stage_buttons_left": 0,
+        "card3_stage_buttons": 0,
+        "card3_note": "Не оплачен: переход NEW → PROCESSING доступен только после оплаты.",
+        "probe_msg_class": "message",
+        "probe_msg": "Заказ №3 не оплачен (DEMO_CREATED). Переход NEW → PROCESSING разрешён только после оплаты в банке.",
+        "order_admin_unchanged": true,
+        "order_admin": [
+          {
+            "orderId": 1,
+            "fulfillmentStatus": "COMPLETED"
+          }
+        ],
+        "card3_badge_text": "NEW",
+        "probe_removed": true,
+        "card1_stage_buttons_after": 0
+      },
+      "same": true,
+      "details": {
+        "fixture": "control-A",
+        "before": {
+          "stages": [
+            "PROCESSING",
+            "SHIPPED",
+            "COMPLETED"
+          ],
+          "card1_badge_count": 1,
+          "card1_badge_text": "COMPLETED",
+          "card1_badge_class": "stage-badge stage-completed",
+          "card1_stage_buttons_left": 0,
+          "card3_stage_buttons": 0,
+          "card3_note": "Не оплачен: переход NEW → PROCESSING доступен только после оплаты.",
+          "probe_msg_class": "message",
+          "probe_msg": "Заказ №3 не оплачен (DEMO_CREATED). Переход NEW → PROCESSING разрешён только после оплаты в банке.",
+          "order_admin_unchanged": true,
+          "order_admin": [
+            {
+              "orderId": 1,
+              "fulfillmentStatus": "COMPLETED"
+            }
+          ],
+          "card3_badge_text": "NEW",
+          "probe_removed": true,
+          "card1_stage_buttons_after": 0
+        },
+        "after": {
+          "stages": [
+            "PROCESSING",
+            "SHIPPED",
+            "COMPLETED"
+          ],
+          "card1_badge_count": 1,
+          "card1_badge_text": "COMPLETED",
+          "card1_badge_class": "stage-badge stage-completed",
+          "card1_stage_buttons_left": 0,
+          "card3_stage_buttons": 0,
+          "card3_note": "Не оплачен: переход NEW → PROCESSING доступен только после оплаты.",
+          "probe_msg_class": "message",
+          "probe_msg": "Заказ №3 не оплачен (DEMO_CREATED). Переход NEW → PROCESSING разрешён только после оплаты в банке.",
+          "order_admin_unchanged": true,
+          "order_admin": [
+            {
+              "orderId": 1,
+              "fulfillmentStatus": "COMPLETED"
+            }
+          ],
+          "card3_badge_text": "NEW",
+          "probe_removed": true,
+          "card1_stage_buttons_after": 0
+        },
+        "same": true
+      }
+    },
+    {
+      "id": "Ф9",
+      "group": "Ф",
+      "title": "Аналитика: 11 150 ₽ / 5 575 ₽ / 4 единицы / 3 заказа (2 оплачено, 1 нет) / 9 активных / 0 архивных; топ-5 = 3 строки; история — 3 карточки",
+      "expected": "ожидание выполнено на TZ8 (до) и TZ9 (после) на одинаковой фикстуре; before == after (same=true)",
+      "actual": "Ожидание выполнено на TZ8 (до) и TZ9 (после); факты совпали (same=true)",
+      "status": "PASS",
+      "fix": "T2: сверить MetricCard/analytics-page и данные buildAnalytics (без изменений смысла).",
+      "before": {
+        "analytics": {
+          "active": "9",
+          "archived": "0",
+          "total": "3",
+          "paid": "2",
+          "unpaid": "1",
+          "sales": "11 150 ₽",
+          "average": "5 575 ₽",
+          "units": "4"
+        },
+        "top_rows": 3,
+        "history_cards": 3
+      },
+      "after": {
+        "analytics": {
+          "active": "9",
+          "archived": "0",
+          "total": "3",
+          "paid": "2",
+          "unpaid": "1",
+          "sales": "11 150 ₽",
+          "average": "5 575 ₽",
+          "units": "4"
+        },
+        "top_rows": 3,
+        "history_cards": 3
+      },
+      "same": true,
+      "details": {
+        "fixture": "control-A",
+        "before": {
+          "analytics": {
+            "active": "9",
+            "archived": "0",
+            "total": "3",
+            "paid": "2",
+            "unpaid": "1",
+            "sales": "11 150 ₽",
+            "average": "5 575 ₽",
+            "units": "4"
+          },
+          "top_rows": 3,
+          "history_cards": 3
+        },
+        "after": {
+          "analytics": {
+            "active": "9",
+            "archived": "0",
+            "total": "3",
+            "paid": "2",
+            "unpaid": "1",
+            "sales": "11 150 ₽",
+            "average": "5 575 ₽",
+            "units": "4"
+          },
+          "top_rows": 3,
+          "history_cards": 3
+        },
+        "same": true
+      }
+    },
+    {
+      "id": "Ф10",
+      "group": "Ф",
+      "title": "Выход + reload → гость (#account-forms виден, #account-card/#admin-app скрыты); вход снова → 3 заказа, банк 350/1 650/28 350, 2 операции; админ-режим выключен; os_orders/os_bank не изменились",
+      "expected": "ожидание выполнено на TZ8 (до) и TZ9 (после) на одинаковой фикстуре; before == after (same=true)",
+      "actual": "Ожидание выполнено на TZ8 (до) и TZ9 (после); факты совпали (same=true)",
+      "status": "PASS",
+      "fix": "T2: сверить logout/reload/вход (account.js logout, store.setLoggedIn, admin-page lock).",
+      "before": {
+        "admin_app_visible_before_logout": true,
+        "after_reload": {
+          "auth_status": "Гость",
+          "account_forms_hidden": false,
+          "account_card_hidden": true,
+          "admin_app_hidden": true
+        },
+        "history_cards": 3,
+        "bank": {
+          "debit": "350 ₽",
+          "limit": "30 000 ₽",
+          "debt": "1 650 ₽",
+          "available": "28 350 ₽"
+        },
+        "bank_history_items": 2,
+        "admin_app_hidden_after_login": true,
+        "storage": {
+          "os_orders": "[{\"id\":1,\"createdAt\":\"2026-12-18T21:09:10.738Z\",\"userEmail\":\"alexey.student.demo@gmail.com\",\"items\":[{\"productId\":7,\"name\":\"Наушники\",\"price\":4500,\"quantity\":2},{\"productId\":9,\"name\":\"Кружка\",\"price\":650,\"quantity\":1}],\"total\":9650,\"paymentMethod\":\"Debit\",\"status\":\"DEMO_CREATED\"},{\"id\":2,\"createdAt\":\"2026-12-18T21:09:11.037Z\",\"userEmail\":\"alexey.student.demo@gmail.com\",\"items\":[{\"productId\":2,\"name\":\"Футболка\",\"price\":1500,\"quantity\":1}],\"total\":1500,\"paymentMethod\":\"Credit\",\"status\":\"DEMO_CREATED\"},{\"id\":3,\"createdAt\":\"2026-12-18T21:09:11.321Z\",\"userEmail\":\"alexey.student.demo@gmail.com\",\"items\":[{\"productId\":3,\"name\":\"Чайник\",\"price\":2800,\"quantity\":1}],\"total\":2800,\"paymentMethod\":\"Debit\",\"status\":\"DEMO_CREATED\"}]",
+          "os_bank": "{\"userEmail\":\"alexey.student.demo@gmail.com\",\"debitBalance\":350,\"creditLimit\":30000,\"creditDebt\":1650,\"transactions\":[{\"id\":1,\"createdAt\":\"2026-12-18T21:09:10.805Z\",\"type\":\"PAYMENT_DEBIT\",\"amount\":9650,\"interest\":0,\"orderId\":1,\"debitAfter\":350,\"debtAfter\":0},{\"id\":2,\"createdAt\":\"2026-12-18T21:09:11.072Z\",\"type\":\"PAYMENT_CREDIT\",\"amount\":1500,\"interest\":150,\"orderId\":2,\"debitAfter\":350,\"debtAfter\":1650}]}"
+        },
+        "fixture_os_orders": "[{\"id\":1,\"createdAt\":\"2026-12-18T21:09:10.738Z\",\"userEmail\":\"alexey.student.demo@gmail.com\",\"items\":[{\"productId\":7,\"name\":\"Наушники\",\"price\":4500,\"quantity\":2},{\"productId\":9,\"name\":\"Кружка\",\"price\":650,\"quantity\":1}],\"total\":9650,\"paymentMethod\":\"Debit\",\"status\":\"DEMO_CREATED\"},{\"id\":2,\"createdAt\":\"2026-12-18T21:09:11.037Z\",\"userEmail\":\"alexey.student.demo@gmail.com\",\"items\":[{\"productId\":2,\"name\":\"Футболка\",\"price\":1500,\"quantity\":1}],\"total\":1500,\"paymentMethod\":\"Credit\",\"status\":\"DEMO_CREATED\"},{\"id\":3,\"createdAt\":\"2026-12-18T21:09:11.321Z\",\"userEmail\":\"alexey.student.demo@gmail.com\",\"items\":[{\"productId\":3,\"name\":\"Чайник\",\"price\":2800,\"quantity\":1}],\"total\":2800,\"paymentMethod\":\"Debit\",\"status\":\"DEMO_CREATED\"}]",
+        "fixture_os_bank": "{\"userEmail\":\"alexey.student.demo@gmail.com\",\"debitBalance\":350,\"creditLimit\":30000,\"creditDebt\":1650,\"transactions\":[{\"id\":1,\"createdAt\":\"2026-12-18T21:09:10.805Z\",\"type\":\"PAYMENT_DEBIT\",\"amount\":9650,\"interest\":0,\"orderId\":1,\"debitAfter\":350,\"debtAfter\":0},{\"id\":2,\"createdAt\":\"2026-12-18T21:09:11.072Z\",\"type\":\"PAYMENT_CREDIT\",\"amount\":1500,\"interest\":150,\"orderId\":2,\"debitAfter\":350,\"debtAfter\":1650}]}"
+      },
+      "after": {
+        "admin_app_visible_before_logout": true,
+        "after_reload": {
+          "auth_status": "Гость",
+          "account_forms_hidden": false,
+          "account_card_hidden": true,
+          "admin_app_hidden": true
+        },
+        "history_cards": 3,
+        "bank": {
+          "debit": "350 ₽",
+          "limit": "30 000 ₽",
+          "debt": "1 650 ₽",
+          "available": "28 350 ₽"
+        },
+        "bank_history_items": 2,
+        "admin_app_hidden_after_login": true,
+        "storage": {
+          "os_orders": "[{\"id\":1,\"createdAt\":\"2026-12-18T21:09:10.738Z\",\"userEmail\":\"alexey.student.demo@gmail.com\",\"items\":[{\"productId\":7,\"name\":\"Наушники\",\"price\":4500,\"quantity\":2},{\"productId\":9,\"name\":\"Кружка\",\"price\":650,\"quantity\":1}],\"total\":9650,\"paymentMethod\":\"Debit\",\"status\":\"DEMO_CREATED\"},{\"id\":2,\"createdAt\":\"2026-12-18T21:09:11.037Z\",\"userEmail\":\"alexey.student.demo@gmail.com\",\"items\":[{\"productId\":2,\"name\":\"Футболка\",\"price\":1500,\"quantity\":1}],\"total\":1500,\"paymentMethod\":\"Credit\",\"status\":\"DEMO_CREATED\"},{\"id\":3,\"createdAt\":\"2026-12-18T21:09:11.321Z\",\"userEmail\":\"alexey.student.demo@gmail.com\",\"items\":[{\"productId\":3,\"name\":\"Чайник\",\"price\":2800,\"quantity\":1}],\"total\":2800,\"paymentMethod\":\"Debit\",\"status\":\"DEMO_CREATED\"}]",
+          "os_bank": "{\"userEmail\":\"alexey.student.demo@gmail.com\",\"debitBalance\":350,\"creditLimit\":30000,\"creditDebt\":1650,\"transactions\":[{\"id\":1,\"createdAt\":\"2026-12-18T21:09:10.805Z\",\"type\":\"PAYMENT_DEBIT\",\"amount\":9650,\"interest\":0,\"orderId\":1,\"debitAfter\":350,\"debtAfter\":0},{\"id\":2,\"createdAt\":\"2026-12-18T21:09:11.072Z\",\"type\":\"PAYMENT_CREDIT\",\"amount\":1500,\"interest\":150,\"orderId\":2,\"debitAfter\":350,\"debtAfter\":1650}]}"
+        },
+        "fixture_os_orders": "[{\"id\":1,\"createdAt\":\"2026-12-18T21:09:10.738Z\",\"userEmail\":\"alexey.student.demo@gmail.com\",\"items\":[{\"productId\":7,\"name\":\"Наушники\",\"price\":4500,\"quantity\":2},{\"productId\":9,\"name\":\"Кружка\",\"price\":650,\"quantity\":1}],\"total\":9650,\"paymentMethod\":\"Debit\",\"status\":\"DEMO_CREATED\"},{\"id\":2,\"createdAt\":\"2026-12-18T21:09:11.037Z\",\"userEmail\":\"alexey.student.demo@gmail.com\",\"items\":[{\"productId\":2,\"name\":\"Футболка\",\"price\":1500,\"quantity\":1}],\"total\":1500,\"paymentMethod\":\"Credit\",\"status\":\"DEMO_CREATED\"},{\"id\":3,\"createdAt\":\"2026-12-18T21:09:11.321Z\",\"userEmail\":\"alexey.student.demo@gmail.com\",\"items\":[{\"productId\":3,\"name\":\"Чайник\",\"price\":2800,\"quantity\":1}],\"total\":2800,\"paymentMethod\":\"Debit\",\"status\":\"DEMO_CREATED\"}]",
+        "fixture_os_bank": "{\"userEmail\":\"alexey.student.demo@gmail.com\",\"debitBalance\":350,\"creditLimit\":30000,\"creditDebt\":1650,\"transactions\":[{\"id\":1,\"createdAt\":\"2026-12-18T21:09:10.805Z\",\"type\":\"PAYMENT_DEBIT\",\"amount\":9650,\"interest\":0,\"orderId\":1,\"debitAfter\":350,\"debtAfter\":0},{\"id\":2,\"createdAt\":\"2026-12-18T21:09:11.072Z\",\"type\":\"PAYMENT_CREDIT\",\"amount\":1500,\"interest\":150,\"orderId\":2,\"debitAfter\":350,\"debtAfter\":1650}]}"
+      },
+      "same": true,
+      "details": {
+        "fixture": "control-A",
+        "before": {
+          "admin_app_visible_before_logout": true,
+          "after_reload": {
+            "auth_status": "Гость",
+            "account_forms_hidden": false,
+            "account_card_hidden": true,
+            "admin_app_hidden": true
+          },
+          "history_cards": 3,
+          "bank": {
+            "debit": "350 ₽",
+            "limit": "30 000 ₽",
+            "debt": "1 650 ₽",
+            "available": "28 350 ₽"
+          },
+          "bank_history_items": 2,
+          "admin_app_hidden_after_login": true,
+          "storage": {
+            "os_orders": "[{\"id\":1,\"createdAt\":\"2026-12-18T21:09:10.738Z\",\"userEmail\":\"alexey.student.demo@gmail.com\",\"items\":[{\"productId\":7,\"name\":\"Наушники\",\"price\":4500,\"quantity\":2},{\"productId\":9,\"name\":\"Кружка\",\"price\":650,\"quantity\":1}],\"total\":9650,\"paymentMethod\":\"Debit\",\"status\":\"DEMO_CREATED\"},{\"id\":2,\"createdAt\":\"2026-12-18T21:09:11.037Z\",\"userEmail\":\"alexey.student.demo@gmail.com\",\"items\":[{\"productId\":2,\"name\":\"Футболка\",\"price\":1500,\"quantity\":1}],\"total\":1500,\"paymentMethod\":\"Credit\",\"status\":\"DEMO_CREATED\"},{\"id\":3,\"createdAt\":\"2026-12-18T21:09:11.321Z\",\"userEmail\":\"alexey.student.demo@gmail.com\",\"items\":[{\"productId\":3,\"name\":\"Чайник\",\"price\":2800,\"quantity\":1}],\"total\":2800,\"paymentMethod\":\"Debit\",\"status\":\"DEMO_CREATED\"}]",
+            "os_bank": "{\"userEmail\":\"alexey.student.demo@gmail.com\",\"debitBalance\":350,\"creditLimit\":30000,\"creditDebt\":1650,\"transactions\":[{\"id\":1,\"createdAt\":\"2026-12-18T21:09:10.805Z\",\"type\":\"PAYMENT_DEBIT\",\"amount\":9650,\"interest\":0,\"orderId\":1,\"debitAfter\":350,\"debtAfter\":0},{\"id\":2,\"createdAt\":\"2026-12-18T21:09:11.072Z\",\"type\":\"PAYMENT_CREDIT\",\"amount\":1500,\"interest\":150,\"orderId\":2,\"debitAfter\":350,\"debtAfter\":1650}]}"
+          },
+          "fixture_os_orders": "[{\"id\":1,\"createdAt\":\"2026-12-18T21:09:10.738Z\",\"userEmail\":\"alexey.student.demo@gmail.com\",\"items\":[{\"productId\":7,\"name\":\"Наушники\",\"price\":4500,\"quantity\":2},{\"productId\":9,\"name\":\"Кружка\",\"price\":650,\"quantity\":1}],\"total\":9650,\"paymentMethod\":\"Debit\",\"status\":\"DEMO_CREATED\"},{\"id\":2,\"createdAt\":\"2026-12-18T21:09:11.037Z\",\"userEmail\":\"alexey.student.demo@gmail.com\",\"items\":[{\"productId\":2,\"name\":\"Футболка\",\"price\":1500,\"quantity\":1}],\"total\":1500,\"paymentMethod\":\"Credit\",\"status\":\"DEMO_CREATED\"},{\"id\":3,\"createdAt\":\"2026-12-18T21:09:11.321Z\",\"userEmail\":\"alexey.student.demo@gmail.com\",\"items\":[{\"productId\":3,\"name\":\"Чайник\",\"price\":2800,\"quantity\":1}],\"total\":2800,\"paymentMethod\":\"Debit\",\"status\":\"DEMO_CREATED\"}]",
+          "fixture_os_bank": "{\"userEmail\":\"alexey.student.demo@gmail.com\",\"debitBalance\":350,\"creditLimit\":30000,\"creditDebt\":1650,\"transactions\":[{\"id\":1,\"createdAt\":\"2026-12-18T21:09:10.805Z\",\"type\":\"PAYMENT_DEBIT\",\"amount\":9650,\"interest\":0,\"orderId\":1,\"debitAfter\":350,\"debtAfter\":0},{\"id\":2,\"createdAt\":\"2026-12-18T21:09:11.072Z\",\"type\":\"PAYMENT_CREDIT\",\"amount\":1500,\"interest\":150,\"orderId\":2,\"debitAfter\":350,\"debtAfter\":1650}]}"
+        },
+        "after": {
+          "admin_app_visible_before_logout": true,
+          "after_reload": {
+            "auth_status": "Гость",
+            "account_forms_hidden": false,
+            "account_card_hidden": true,
+            "admin_app_hidden": true
+          },
+          "history_cards": 3,
+          "bank": {
+            "debit": "350 ₽",
+            "limit": "30 000 ₽",
+            "debt": "1 650 ₽",
+            "available": "28 350 ₽"
+          },
+          "bank_history_items": 2,
+          "admin_app_hidden_after_login": true,
+          "storage": {
+            "os_orders": "[{\"id\":1,\"createdAt\":\"2026-12-18T21:09:10.738Z\",\"userEmail\":\"alexey.student.demo@gmail.com\",\"items\":[{\"productId\":7,\"name\":\"Наушники\",\"price\":4500,\"quantity\":2},{\"productId\":9,\"name\":\"Кружка\",\"price\":650,\"quantity\":1}],\"total\":9650,\"paymentMethod\":\"Debit\",\"status\":\"DEMO_CREATED\"},{\"id\":2,\"createdAt\":\"2026-12-18T21:09:11.037Z\",\"userEmail\":\"alexey.student.demo@gmail.com\",\"items\":[{\"productId\":2,\"name\":\"Футболка\",\"price\":1500,\"quantity\":1}],\"total\":1500,\"paymentMethod\":\"Credit\",\"status\":\"DEMO_CREATED\"},{\"id\":3,\"createdAt\":\"2026-12-18T21:09:11.321Z\",\"userEmail\":\"alexey.student.demo@gmail.com\",\"items\":[{\"productId\":3,\"name\":\"Чайник\",\"price\":2800,\"quantity\":1}],\"total\":2800,\"paymentMethod\":\"Debit\",\"status\":\"DEMO_CREATED\"}]",
+            "os_bank": "{\"userEmail\":\"alexey.student.demo@gmail.com\",\"debitBalance\":350,\"creditLimit\":30000,\"creditDebt\":1650,\"transactions\":[{\"id\":1,\"createdAt\":\"2026-12-18T21:09:10.805Z\",\"type\":\"PAYMENT_DEBIT\",\"amount\":9650,\"interest\":0,\"orderId\":1,\"debitAfter\":350,\"debtAfter\":0},{\"id\":2,\"createdAt\":\"2026-12-18T21:09:11.072Z\",\"type\":\"PAYMENT_CREDIT\",\"amount\":1500,\"interest\":150,\"orderId\":2,\"debitAfter\":350,\"debtAfter\":1650}]}"
+          },
+          "fixture_os_orders": "[{\"id\":1,\"createdAt\":\"2026-12-18T21:09:10.738Z\",\"userEmail\":\"alexey.student.demo@gmail.com\",\"items\":[{\"productId\":7,\"name\":\"Наушники\",\"price\":4500,\"quantity\":2},{\"productId\":9,\"name\":\"Кружка\",\"price\":650,\"quantity\":1}],\"total\":9650,\"paymentMethod\":\"Debit\",\"status\":\"DEMO_CREATED\"},{\"id\":2,\"createdAt\":\"2026-12-18T21:09:11.037Z\",\"userEmail\":\"alexey.student.demo@gmail.com\",\"items\":[{\"productId\":2,\"name\":\"Футболка\",\"price\":1500,\"quantity\":1}],\"total\":1500,\"paymentMethod\":\"Credit\",\"status\":\"DEMO_CREATED\"},{\"id\":3,\"createdAt\":\"2026-12-18T21:09:11.321Z\",\"userEmail\":\"alexey.student.demo@gmail.com\",\"items\":[{\"productId\":3,\"name\":\"Чайник\",\"price\":2800,\"quantity\":1}],\"total\":2800,\"paymentMethod\":\"Debit\",\"status\":\"DEMO_CREATED\"}]",
+          "fixture_os_bank": "{\"userEmail\":\"alexey.student.demo@gmail.com\",\"debitBalance\":350,\"creditLimit\":30000,\"creditDebt\":1650,\"transactions\":[{\"id\":1,\"createdAt\":\"2026-12-18T21:09:10.805Z\",\"type\":\"PAYMENT_DEBIT\",\"amount\":9650,\"interest\":0,\"orderId\":1,\"debitAfter\":350,\"debtAfter\":0},{\"id\":2,\"createdAt\":\"2026-12-18T21:09:11.072Z\",\"type\":\"PAYMENT_CREDIT\",\"amount\":1500,\"interest\":150,\"orderId\":2,\"debitAfter\":350,\"debtAfter\":1650}]}"
+        },
+        "same": true
+      }
+    }
+  ],
+  "summary": {
+    "K": {
+      "total": 20,
+      "pass": 20,
+      "fail": 0
+    },
+    "Ф": {
+      "total": 10,
+      "pass": 10,
+      "fail": 0
+    },
+    "total": 30,
+    "pass": 30,
+    "fail": 0
+  }
+}

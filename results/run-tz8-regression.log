@@ -1,0 +1,9 @@
+
+=== TZ8 checks summary ===
+  C     : 20/20 PASS, 0 FAIL
+  Ф     : 10/10 PASS, 0 FAIL
+  PARITY: 3/3 PASS, 0 FAIL
+  STATIC: 7/7 PASS, 0 FAIL
+screenshots: 0 console_errors_total: 0
+JSON: /Users/alexanderguryanov/Desktop/Проекты/Учёба/docs/workflow/online-shopping-tz9/evidence/check-tz8-regression-results.json
+TZ8_EXIT=0

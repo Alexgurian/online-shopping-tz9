@@ -1,0 +1,3838 @@
+{
+  "meta": {
+    "tool": "check_tz8.py",
+    "schema": "TZ8 checks: C1-C20, Ф1-Ф10, PARITY-375/768/1440, STATIC-1..7",
+    "run_at": "2026-12-23T18:53:28+00:00",
+    "root": "/Users/alexanderguryanov/Desktop/Проекты/Учёба/База знаний по учёбе/OnlineShopping_TZ8",
+    "baseline_root": "/Users/alexanderguryanov/Desktop/Проекты/Учёба/База знаний по учёбе/OnlineShopping_TZ7",
+    "fixtures": "/Users/alexanderguryanov/Desktop/Проекты/Учёба/docs/workflow/online-shopping-tz8/evidence/fixtures",
+    "browser": "Google Chrome (Playwright sync, channel=chrome, headless)",
+    "widths": [
+      375,
+      768,
+      1440
+    ],
+    "sha256": {
+      "tz8_styles_tokens.css": "4043000d7aa791256ae607fb112c7fce5204bb5e018f7641fcab1e1fa6c251fb",
+      "tz8_styles_components.css": "1b80505b2e123496f0a1d5a77c1398ab30ac37f84142846aaa4b283a9fded55f",
+      "tz8_index.html": "ee0d038d8335da54f21c1737fbd25dafe4be59cf37a202a13f924222cb8d3f02",
+      "tz8_js_ui.js": "e563e60a6e057829ba914eaf0d029669397c1c7480ec17eb25c625f321f77cdd",
+      "tz8_old_style-v7.css": "083eaeddb530d957587151c93730e50e90d44026af53272a64e417e6697adc6b",
+      "tz7_style.css": "083eaeddb530d957587151c93730e50e90d44026af53272a64e417e6697adc6b"
+    },
+    "project_fingerprint_tz8": {
+      "before": "41c49154db8e476b236b936301a0a2b82b63c1a1e8fa2708a08e4d80efc54fcf",
+      "after": "41c49154db8e476b236b936301a0a2b82b63c1a1e8fa2708a08e4d80efc54fcf",
+      "files": 48
+    },
+    "project_fingerprint_tz7": {
+      "before": "0835e015f1d840e4726abcd866c9128014a80d8aa437abfd5518ffd5b0ec08db",
+      "after": "0835e015f1d840e4726abcd866c9128014a80d8aa437abfd5518ffd5b0ec08db",
+      "files": 40
+    },
+    "console_errors_total": 0,
+    "console_errors": [],
+    "screenshots": []
+  },
+  "checks": [
+    {
+      "id": "C1",
+      "group": "C",
+      "title": "Один <link> на ./styles/main.css; нет style.css/<style>/inline style=; styles/ = 8 файлов; main.css = 7 @import; 0 комментариев; Network без style.css, CSS/JS/products.png 200",
+      "expected": "1 link -> ./styles/main.css; <style> 0; style= 0; styles/ = ровно 8 файлов §3 (непустые); root/style.css отсутствует; old/style-v7.css есть; main.css = только 7 @import в порядке tokens, base, layout, components, pages, responsive, utilities; 0 `/*`; запросов style.css 0; все CSS/JS/products.png 200",
+      "actual": "index.html: 1 link на ./styles/main.css; <style> 0; inline style= 0; styles/ = 8 непустых файлов; style.css в корне нет; old/style-v7.css есть; main.css = 7 @import в порядке tokens→base→layout→components→pages→responsive→utilities, лишнего/комментариев 0; Network: style.css не запрашивается, CSS 8/8 и JS 14/14 и products.png — 200",
+      "status": "PASS",
+      "fix": "T1: исправить структуру подключения CSS/файлов (см. CSS_PLAN §1/§3/§5); проверить пути products.png от styles/.",
+      "details": {
+        "stylesheetLinks": [
+          "./styles/main.css"
+        ],
+        "stylesFiles": [
+          "base.css",
+          "components.css",
+          "layout.css",
+          "main.css",
+          "pages.css",
+          "responsive.css",
+          "tokens.css",
+          "utilities.css"
+        ],
+        "cssRequests": [
+          ":49184/styles/base.css",
+          ":49184/styles/components.css",
+          ":49184/styles/layout.css",
+          ":49184/styles/main.css",
+          ":49184/styles/pages.css",
+          ":49184/styles/responsive.css",
+          ":49184/styles/tokens.css",
+          ":49184/styles/utilities.css"
+        ],
+        "jsModules": 14,
+        "productsPngStatus": [
+          200
+        ],
+        "styleCssRequests": 0
+      }
+    },
+    {
+      "id": "C2",
+      "group": "C",
+      "title": "Console/pageerror/failed 0; styleSheets содержат правила (≥2 с учётом @import); body bg rgb(247,248,252); #catalog 9 .card на control-A",
+      "expected": "0 console error, 0 pageerror, 0 failed requests; styleSheets (main + imported) ≥ 2; getComputedStyle(body).backgroundColor == rgb(247, 248, 252); #catalog .card = 9",
+      "actual": "console errors 0, pageerror 0, failed requests 0; styleSheets: main + 7 вложенных imported = 8 (document.styleSheets.length=1); body background rgb(247, 248, 252); #catalog .card = 9 (control-A)",
+      "status": "PASS",
+      "fix": "T1: проверить подключение CSS (@import/пути) и загрузку каталога на control-A.",
+      "details": {
+        "styleSheetsTop": 1,
+        "styleSheetsRecursive": 8,
+        "bodyBg": "rgb(247, 248, 252)",
+        "cards": 9
+      }
+    },
+    {
+      "id": "C3",
+      "group": "C",
+      "title": "Маркеры файлов: tokens :root/--color-, base box-sizing, layout .wrap, components .panel, pages #promo/.bank-card, responsive @media, utilities [hidden]",
+      "expected": "во всех 7 файлах присутствуют указанные маркеры; дерево соответствует §3",
+      "actual": "маркеры найдены: tokens.css: :root, --color-; base.css: box-sizing; layout.css: .wrap; components.css: .panel; pages.css: #promo, .bank-card; responsive.css: @media; utilities.css: [hidden]",
+      "status": "PASS",
+      "fix": "T1: восстановить перенос правил по карте §5 (маркеры в соответствующих файлах).",
+      "details": {
+        "markers": {
+          "tokens.css": [
+            ":root",
+            "--color-"
+          ],
+          "base.css": [
+            "box-sizing"
+          ],
+          "layout.css": [
+            ".wrap"
+          ],
+          "components.css": [
+            ".panel"
+          ],
+          "pages.css": [
+            "#promo",
+            ".bank-card"
+          ],
+          "responsive.css": [
+            "@media"
+          ],
+          "utilities.css": [
+            "[hidden]"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C4",
+      "group": "C",
+      "title": "Токены: :root ≥12 (факт 85) по 4 группам; все использованы через var(); нет неопределённых var(); каждый из base/layout/components/pages/responsive/utilities содержит var(--",
+      "expected": "≥12 токенов; 4 группы непусты; каждый токен использован ≥1 в var() в остальных файлах; 0 неопределённых var(); var(-- есть в base, layout, components, pages, responsive, utilities",
+      "actual": "токенов в :root ровно 86 (≥12): цвета 44, типографика 14, отступы 7, форма/размеры/движение/слои 20; все 86 использованы в var() в остальных файлах; неопределённых var() нет; var( — в base/layout/components/pages/responsive/utilities (6/6)",
+      "status": "PASS",
+      "fix": "T1: добавить использование подходящего токена через var(-- в файлы без var (utilities.css: .wide { width: 100% } — нет совпадающего токена) или lead фиксирует задокументированное исключение.",
+      "details": {
+        "token_count": 86,
+        "groups": {
+          "colors": 44,
+          "typography": 14,
+          "spacing": 7,
+          "shape": 20
+        },
+        "used_tokens": 86,
+        "undefined_vars": [],
+        "files_with_var": [
+          "base.css",
+          "layout.css",
+          "components.css",
+          "pages.css",
+          "responsive.css",
+          "utilities.css"
+        ],
+        "files_without_var": []
+      }
+    },
+    {
+      "id": "C5",
+      "group": "C",
+      "title": "В temp-копии TZ8 правка токенов (--color-primary=#000000, --space-4=40px, --radius-2xl=0px) меняет primary-кнопки, .panel и поля; исходный tokens.css не изменён",
+      "expected": "в temp-копии: .quick/button.primary/#checkout-button background-color = rgb(0,0,0); .panel padding 40px / radius 0px; .field/панели изменились; sha256 исходного tokens.css до=после; temp удалена",
+      "actual": "В temp-копии заменены --color-primary=#000000, --space-4=40px, --radius-2xl=0px: .quick/button.primary(#add-to-cart)/#checkout-button background → rgb(0,0,0); .panel padding 32→40px, border-radius 18→0px; .account-grid gap 16→40px; поля изменились; исходный tokens.css TZ8 не изменён (sha256 совпал), temp-копия удалена",
+      "status": "PASS",
+      "fix": "T1: проверить, что цвета/отступы/радиусы .panel, .field и primary-кнопок берутся из токенов tokens.css через var().",
+      "details": {
+        "changed": {
+          ".quick": {
+            "background-color": {
+              "base": "rgb(40, 85, 233)",
+              "modified": "rgb(0, 0, 0)"
+            },
+            "border-top-color": {
+              "base": "rgb(40, 85, 233)",
+              "modified": "rgb(0, 0, 0)"
+            }
+          },
+          "#add-to-cart": {
+            "background-color": {
+              "base": "rgb(40, 85, 233)",
+              "modified": "rgb(0, 0, 0)"
+            },
+            "border-top-color": {
+              "base": "rgb(40, 85, 233)",
+              "modified": "rgb(0, 0, 0)"
+            }
+          },
+          "#checkout-button": {
+            "background-color": {
+              "base": "rgb(40, 85, 233)",
+              "modified": "rgb(0, 0, 0)"
+            },
+            "border-top-color": {
+              "base": "rgb(40, 85, 233)",
+              "modified": "rgb(0, 0, 0)"
+            }
+          },
+          "#view-cart > .panel": {
+            "border-radius": {
+              "base": "18px",
+              "modified": "0px"
+            },
+            "padding-top": {
+              "base": "32px",
+              "modified": "40px"
+            },
+            "padding-right": {
+              "base": "32px",
+              "modified": "40px"
+            },
+            "padding-bottom": {
+              "base": "32px",
+              "modified": "40px"
+            },
+            "padding-left": {
+              "base": "32px",
+              "modified": "40px"
+            },
+            "margin-bottom": {
+              "base": "16px",
+              "modified": "40px"
+            }
+          },
+          ".account-grid": {
+            "gap": {
+              "base": "16px",
+              "modified": "40px"
+            },
+            "row-gap": {
+              "base": "16px",
+              "modified": "40px"
+            },
+            "column-gap": {
+              "base": "16px",
+              "modified": "40px"
+            },
+            "height": {
+              "base": "583.797px",
+              "modified": "599.797px"
+            }
+          },
+          "#login-form .field": {
+            "width": {
+              "base": "534px",
+              "modified": "506px"
+            }
+          },
+          "#login-email": {
+            "width": {
+              "base": "534px",
+              "modified": "506px"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "C6",
+      "group": "C",
+      "title": "Роли в разных разделах (1440, control-A): primary, secondary, поля, панели, сообщения danger/success",
+      "expected": "primary: одинаковые background/border/color/radius; secondary: bg rgb(255,255,255), border rgb(207,214,230), color rgb(19,31,57); поля: height 44, radius 12, border rgb(207,214,230), padding 0 12, font 15 (селекты админки 14 — исключение); панели: radius 18, border, bg, padding (20px #admin-app .panel — исключение); message danger/success: разные bg/border/color, radius 10, font 13, border-left 3",
+      "actual": "primary (.quick/#add-to-cart/#checkout-button/submit checkout/#topup-form/#promo-open/#apply): одинаковые bg rgb(40, 85, 233), border rgb(40, 85, 233), color rgb(255, 255, 255), radius 12px; secondary (4 шт.): bg rgb(255,255,255), border rgb(207,214,230), color rgb(19,31,57); поля (7 шт.): height 44px, radius 12px, border rgb(207,214,230), padding 0 12px, font 15px (селекты админки 14px — исключение); панели: radius 18px, border rgb(227,231,241), bg #FFFFFF, padding 32px (20px у #admin-app .panel — исключение); messages: danger rgb(252,235,232)/rgb(161,38,24) vs success rgb(231,243,236)/rgb(24,99,58), radius 10px, font 13px, border-left 3px",
+      "status": "PASS",
+      "fix": "T1: свести роль в один набор свойств (components.css); проверить, что все разделы используют общие .btn-primary/button.primary, поля, .panel, .message.",
+      "details": {
+        "primary": {
+          ".quick": {
+            "background": "rgb(40, 85, 233)",
+            "borderTop": "rgb(40, 85, 233)",
+            "color": "rgb(255, 255, 255)",
+            "radius": "12px",
+            "minHeight": "39px",
+            "padding": "0px 14px",
+            "fontWeight": "600"
+          },
+          "#add-to-cart": {
+            "background": "rgb(40, 85, 233)",
+            "borderTop": "rgb(40, 85, 233)",
+            "color": "rgb(255, 255, 255)",
+            "radius": "12px",
+            "minHeight": "44px",
+            "padding": "0px 15px",
+            "fontWeight": "500"
+          },
+          "#checkout-button": {
+            "background": "rgb(40, 85, 233)",
+            "borderTop": "rgb(40, 85, 233)",
+            "color": "rgb(255, 255, 255)",
+            "radius": "12px",
+            "minHeight": "44px",
+            "padding": "0px 15px",
+            "fontWeight": "500"
+          },
+          "#checkout-form button[type=\"submit\"]": {
+            "background": "rgb(40, 85, 233)",
+            "borderTop": "rgb(40, 85, 233)",
+            "color": "rgb(255, 255, 255)",
+            "radius": "12px",
+            "minHeight": "44px",
+            "padding": "0px 15px",
+            "fontWeight": "500"
+          },
+          "#topup-form button[type=\"submit\"]": {
+            "background": "rgb(40, 85, 233)",
+            "borderTop": "rgb(40, 85, 233)",
+            "color": "rgb(255, 255, 255)",
+            "radius": "12px",
+            "minHeight": "44px",
+            "padding": "0px 15px",
+            "fontWeight": "500"
+          },
+          "#promo-open": {
+            "background": "rgb(40, 85, 233)",
+            "borderTop": "rgb(40, 85, 233)",
+            "color": "rgb(255, 255, 255)",
+            "radius": "12px",
+            "minHeight": "46px",
+            "padding": "0px 20px",
+            "fontWeight": "600"
+          },
+          "#apply": {
+            "background": "rgb(40, 85, 233)",
+            "borderTop": "rgb(40, 85, 233)",
+            "color": "rgb(255, 255, 255)",
+            "radius": "12px",
+            "minHeight": "44px",
+            "padding": "0px 15px",
+            "fontWeight": "600"
+          }
+        },
+        "secondary": {
+          "#google-signin": {
+            "background": "rgb(255, 255, 255)",
+            "borderTop": "rgb(207, 214, 230)",
+            "color": "rgb(19, 31, 57)"
+          },
+          "#back-to-cart": {
+            "background": "rgb(255, 255, 255)",
+            "borderTop": "rgb(207, 214, 230)",
+            "color": "rgb(19, 31, 57)"
+          },
+          "#login-form button[type=\"submit\"]": {
+            "background": "rgb(255, 255, 255)",
+            "borderTop": "rgb(207, 214, 230)",
+            "color": "rgb(19, 31, 57)"
+          },
+          "admin edit (Изменить)": {
+            "background": "rgb(255, 255, 255)",
+            "borderTop": "rgb(207, 214, 230)",
+            "color": "rgb(19, 31, 57)"
+          }
+        },
+        "fields": {
+          "#login-email": {
+            "height": "44px",
+            "radius": "12px",
+            "borderTop": "rgb(207, 214, 230)",
+            "padding": "0px 12px",
+            "fontSize": "15px"
+          },
+          "#checkout-address": {
+            "height": "44px",
+            "radius": "12px",
+            "borderTop": "rgb(207, 214, 230)",
+            "padding": "0px 12px",
+            "fontSize": "15px"
+          },
+          "#topup-amount": {
+            "height": "44px",
+            "radius": "12px",
+            "borderTop": "rgb(207, 214, 230)",
+            "padding": "0px 12px",
+            "fontSize": "15px"
+          },
+          "#product-name": {
+            "height": "44px",
+            "radius": "12px",
+            "borderTop": "rgb(207, 214, 230)",
+            "padding": "0px 12px",
+            "fontSize": "15px"
+          },
+          ".category-name-input": {
+            "height": "44px",
+            "radius": "12px",
+            "borderTop": "rgb(207, 214, 230)",
+            "padding": "0px 12px",
+            "fontSize": "15px"
+          },
+          "#product-category": {
+            "height": "44px",
+            "radius": "12px",
+            "borderTop": "rgb(207, 214, 230)",
+            "padding": "0px 12px",
+            "fontSize": "14px"
+          },
+          "#orders-filter-payment": {
+            "height": "44px",
+            "radius": "12px",
+            "borderTop": "rgb(207, 214, 230)",
+            "padding": "0px 12px",
+            "fontSize": "14px"
+          }
+        },
+        "panels": {
+          "#view-cart > .panel": {
+            "radius": "18px",
+            "borderTop": "rgb(227, 231, 241)",
+            "background": "rgb(255, 255, 255)",
+            "paddingTop": "32px"
+          },
+          "#view-account #account-forms > .panel": {
+            "radius": "18px",
+            "borderTop": "rgb(227, 231, 241)",
+            "background": "rgb(255, 255, 255)",
+            "paddingTop": "32px"
+          },
+          "#view-account #account-card": {
+            "radius": "18px",
+            "borderTop": "rgb(227, 231, 241)",
+            "background": "rgb(255, 255, 255)",
+            "paddingTop": "32px"
+          },
+          "#view-bank > .panel": {
+            "radius": "18px",
+            "borderTop": "rgb(227, 231, 241)",
+            "background": "rgb(255, 255, 255)",
+            "paddingTop": "32px"
+          },
+          "#view-history > .panel": {
+            "radius": "18px",
+            "borderTop": "rgb(227, 231, 241)",
+            "background": "rgb(255, 255, 255)",
+            "paddingTop": "32px"
+          },
+          "#view-checkout > .panel": {
+            "radius": "18px",
+            "borderTop": "rgb(227, 231, 241)",
+            "background": "rgb(255, 255, 255)",
+            "paddingTop": "32px"
+          },
+          "#view-admin .admin-top": {
+            "radius": "18px",
+            "borderTop": "rgb(227, 231, 241)",
+            "background": "rgb(255, 255, 255)",
+            "paddingTop": "20px"
+          },
+          "#admin-section-products": {
+            "radius": "18px",
+            "borderTop": "rgb(227, 231, 241)",
+            "background": "rgb(255, 255, 255)",
+            "paddingTop": "20px"
+          },
+          "#admin-section-categories": {
+            "radius": "18px",
+            "borderTop": "rgb(227, 231, 241)",
+            "background": "rgb(255, 255, 255)",
+            "paddingTop": "20px"
+          },
+          "#admin-section-orders": {
+            "radius": "18px",
+            "borderTop": "rgb(227, 231, 241)",
+            "background": "rgb(255, 255, 255)",
+            "paddingTop": "20px"
+          },
+          "#admin-section-analytics": {
+            "radius": "18px",
+            "borderTop": "rgb(227, 231, 241)",
+            "background": "rgb(255, 255, 255)",
+            "paddingTop": "20px"
+          }
+        },
+        "messages": {
+          "danger": {
+            "background": "rgb(252, 235, 232)",
+            "borderLeft": "rgb(161, 38, 24)",
+            "color": "rgb(108, 29, 20)",
+            "radius": "10px",
+            "fontSize": "13px",
+            "borderLeftWidth": "3px"
+          },
+          "success": {
+            "background": "rgb(231, 243, 236)",
+            "borderLeft": "rgb(24, 99, 58)",
+            "color": "rgb(23, 77, 48)",
+            "radius": "10px",
+            "fontSize": "13px",
+            "borderLeftWidth": "3px"
+          }
+        },
+        "documented_exceptions": [
+          "#product-category/#orders-filter-payment: font-size 14px (.admin-section select) — точечное исключение, не FAIL",
+          "#admin-app .panel: padding 20px на 1440 (17px на ≤640) — исключение по специфичности id",
+          "primary: размеры (min-height/padding/font-weight) различаются по месту — в цвет роли не входят"
+        ]
+      }
+    },
+    {
+      "id": "C7",
+      "group": "C",
+      "title": "Каскад: нет дублирующих правил; !important ровно 5 в разрешённых местах; CSSOM-победители .panel (1440 32px/375 16px/radius 18), #admin-app .panel (20/17), button.primary",
+      "expected": "0 дублей (селектор+свойства); !important 5 (utilities 1, base 4); .panel: 1440 padding 32px, 375 padding 16px, radius 18px; #admin-app .panel: 20px (1440), 17px (375); button.primary background rgb(40,85,233), radius 12px",
+      "actual": "статически: 0 правил с одинаковым селектором+свойствами, !important ровно 5 (utilities 1 + base 4); CSSOM: .panel 1440 padding 32px / 375 padding 16px / radius 18px (победитель 32px / 16px); #admin-app .panel 20px (1440) и 17px (375); button.primary (#checkout-button) background rgb(40, 85, 233), radius 12px, padding 0px 15px (победители None)",
+      "status": "PASS",
+      "fix": "T1: убрать дубли и лишние !important; восстановить итоговые значения .panel/#admin-app .panel/button.primary по CSS_PLAN §6.",
+      "details": {
+        "duplicate_rules": [],
+        "important_total": 5,
+        "important_by_file": {
+          "base.css": 4,
+          "utilities.css": 1
+        },
+        "cssom_1440_panel": {
+          "class": "panel",
+          "computed": {
+            "padding": "32px",
+            "padding-top": "32px",
+            "border-radius": "18px",
+            "background-color": "rgb(255, 255, 255)",
+            "color": "rgb(19, 31, 57)"
+          },
+          "winners": {
+            "padding": ".panel",
+            "padding-top": null,
+            "border-radius": ".panel",
+            "background-color": null,
+            "color": null
+          }
+        },
+        "cssom_375_panel": {
+          "class": "panel",
+          "computed": {
+            "padding": "16px",
+            "padding-top": "16px",
+            "border-radius": "18px",
+            "background-color": "rgb(255, 255, 255)",
+            "color": "rgb(19, 31, 57)"
+          },
+          "winners": {
+            "padding": ".panel",
+            "padding-top": null,
+            "border-radius": ".panel",
+            "background-color": null,
+            "color": null
+          }
+        },
+        "cssom_1440_admin_panel": {
+          "class": "panel admin-top",
+          "computed": {
+            "padding": "20px",
+            "padding-top": "20px",
+            "border-radius": "18px",
+            "background-color": "rgb(255, 255, 255)",
+            "color": "rgb(19, 31, 57)"
+          },
+          "winners": {
+            "padding": "#admin-app .panel",
+            "padding-top": "#admin-app .panel",
+            "border-radius": ".panel",
+            "background-color": null,
+            "color": null
+          }
+        },
+        "cssom_375_admin_panel": {
+          "class": "panel admin-top",
+          "computed": {
+            "padding": "17px",
+            "padding-top": "17px",
+            "border-radius": "18px",
+            "background-color": "rgb(255, 255, 255)",
+            "color": "rgb(19, 31, 57)"
+          },
+          "winners": {
+            "padding": "#admin-app .panel",
+            "padding-top": "#admin-app .panel",
+            "border-radius": ".panel",
+            "background-color": null,
+            "color": null
+          }
+        },
+        "cssom_1440_button_primary": {
+          "class": "primary",
+          "computed": {
+            "padding": "0px 15px",
+            "padding-top": "0px",
+            "border-radius": "12px",
+            "background-color": "rgb(40, 85, 233)",
+            "color": "rgb(255, 255, 255)"
+          },
+          "winners": {
+            "padding": "button, .btn",
+            "padding-top": "button, .btn",
+            "border-radius": "button, .btn",
+            "background-color": null,
+            "color": ".btn-primary, button.primary, .order-pay-button, .order-stage-button, .quick, #apply, #promo-open, .app-bar > .nav-button"
+          }
+        },
+        "cssom_375_button_primary": {
+          "class": "primary",
+          "computed": {
+            "padding": "0px 15px",
+            "padding-top": "0px",
+            "border-radius": "12px",
+            "background-color": "rgb(40, 85, 233)",
+            "color": "rgb(255, 255, 255)"
+          },
+          "winners": {
+            "padding": "button, .btn",
+            "padding-top": "button, .btn",
+            "border-radius": "button, .btn",
+            "background-color": null,
+            "color": ".btn-primary, button.primary, .order-pay-button, .order-stage-button, .quick, #apply, #promo-open, .app-bar > .nav-button"
+          }
+        }
+      }
+    },
+    {
+      "id": "C8",
+      "group": "C",
+      "title": "inline style= 0; inline on*= 0; !important ровно 5 (utilities [hidden] + 4 reduced-motion); JS без style.*",
+      "expected": "style= 0, on*= 0, !important 5 (перечислены в details), 0 присваиваний style. в js/*.js",
+      "actual": "inline style= 0; inline on*= 0; !important ровно 5 (utilities 1 + base reduced-motion 4); в js/*.js присваиваний style. нет",
+      "status": "PASS",
+      "fix": "T1: убрать лишние inline-стили/обработчики/!important/JS style.*.",
+      "details": {
+        "important": {
+          "total": 5,
+          "by_file": {
+            "base.css": 4,
+            "utilities.css": 1
+          },
+          "allowed": [
+            "styles/utilities.css: [hidden], .hidden { display: none !important }",
+            "styles/base.css @media (prefers-reduced-motion: reduce): scroll-behavior !important",
+            "styles/base.css @media (prefers-reduced-motion: reduce): animation-duration !important",
+            "styles/base.css @media (prefers-reduced-motion: reduce): animation-iteration-count !important",
+            "styles/base.css @media (prefers-reduced-motion: reduce): transition !important"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C9",
+      "group": "C",
+      "title": "После загрузки (1440, control-A): карточка .quick.btn.btn-primary работает; корзина .cart-row/.cart-actions/.small-button.btn.btn-sm (+/−/Удалить, .btn-danger.danger); заказы/админка .btn*",
+      "expected": "первая .card содержит .quick.btn.btn-primary и клик добавляет товар; .cart-row с .cart-actions и .small-button.btn.btn-sm (remove + .btn-danger.danger); +/−/Удалить работают; data-product-id/data-action сохранены; админ-строка .admin-row-actions с .small-button.btn.btn-sm; order-pay-button/order-stage-button с .btn.btn-primary",
+      "actual": "первая .card: .quick.btn.btn-primary (data-action=quick-add) — клик добавил товар, badge 0→1; корзина: .cart-row .cart-actions с кнопками .small-button.btn.btn-sm (remove — .btn-danger.danger), +/−/Удалить меняют корзину; заказы: .order-pay-button.btn.btn-primary; админка: .admin-row-actions с .small-button.btn.btn-sm и .order-stage-button.btn.btn-primary; data-product-id/data-action на месте; #add-to-cart='wide primary'",
+      "status": "PASS",
+      "fix": "T1: проверить className-строки ui.js по §8 и группы селекторов кнопок в components.css.",
+      "details": {
+        "quick": {
+          "classes": [
+            "btn",
+            "btn-primary",
+            "quick"
+          ],
+          "id": 1
+        },
+        "cart_buttons": {
+          "minus": [
+            "btn",
+            "btn-sm",
+            "small-button"
+          ],
+          "plus": [
+            "btn",
+            "btn-sm",
+            "small-button"
+          ],
+          "remove": [
+            "btn",
+            "btn-danger",
+            "btn-sm",
+            "danger",
+            "small-button"
+          ]
+        },
+        "admin_row_actions": {
+          "edit": [
+            "btn",
+            "btn-sm",
+            "small-button"
+          ],
+          "archive": [
+            "btn",
+            "btn-sm",
+            "small-button"
+          ],
+          "delete": [
+            "btn",
+            "btn-sm",
+            "danger",
+            "small-button"
+          ]
+        },
+        "category_buttons": {
+          "rename": [
+            "btn",
+            "btn-sm",
+            "small-button"
+          ],
+          "delete": [
+            "btn",
+            "btn-sm",
+            "danger",
+            "small-button"
+          ]
+        },
+        "add_to_cart_classes": [
+          "wide",
+          "primary"
+        ],
+        "submit_classes": {
+          "checkout": [
+            "primary"
+          ],
+          "topup": [
+            "primary",
+            "wide"
+          ]
+        },
+        "pay_button_classes": [
+          "btn",
+          "btn-primary",
+          "order-pay-button"
+        ],
+        "stage_button_classes": [
+          "btn",
+          "btn-primary",
+          "order-stage-button"
+        ],
+        "note": "#add-to-cart class='wide primary' (без .btn) — роль primary через legacy-класс .primary, не FAIL; JS-кнопки имеют .btn/.btn-primary/.btn-danger/.btn-sm"
+      }
+    },
+    {
+      "id": "C10",
+      "group": "C",
+      "title": "Вход/админ-режим/переключение разделов/выход/ресайз 1440→375→1440: один активный .view и .nav-button.active; скрытые панели display:none",
+      "expected": "#account-card видим после входа; #admin-app:not([hidden]); ровно 1 .nav-button.active и 1 .view:not([hidden]); скрытые .view display:none; после #admin-exit/#logout-button #admin-app/#account-card скрыты (display:none); ресайз не открывает скрытое",
+      "actual": "вход → #account-card видим; админ-режим (#admin-enter → #admin-app:not([hidden])); активных .view ровно 1, .nav-button.active ровно 1, скрытые .view display:none; #admin-exit → #admin-app скрыт (view-admin display:none); выход → Гость, #account-card hidden+display:none, #admin-app скрыт; админка без режима: #admin-app hidden + display:none (не побеждён flex/grid); ресайз 1440→375→1440 после выхода/входа/lock не открывает скрытые панели",
+      "status": "PASS",
+      "fix": "T1: проверить [hidden] (utilities) и отсутствие display:flex/grid, побеждающих скрытие; проверить классы active у nav.",
+      "details": {
+        "after_login": {
+          "activeCount": 1,
+          "active": [
+            "view-account"
+          ],
+          "hiddenNotNone": [],
+          "activeNav": 1,
+          "adminApp": {
+            "hiddenAttr": true,
+            "display": "none",
+            "rendered": false,
+            "hidden": true
+          },
+          "adminViewDisplay": "none",
+          "adminLockRendered": false,
+          "accountCard": {
+            "hiddenAttr": false,
+            "display": "block",
+            "rendered": true,
+            "hidden": false
+          },
+          "accountForms": {
+            "hiddenAttr": true,
+            "display": "none",
+            "rendered": false,
+            "hidden": true
+          },
+          "auth": "Алексей"
+        },
+        "after_admin": {
+          "activeCount": 1,
+          "active": [
+            "view-admin"
+          ],
+          "hiddenNotNone": [],
+          "activeNav": 1,
+          "adminApp": {
+            "hiddenAttr": false,
+            "display": "block",
+            "rendered": true,
+            "hidden": false
+          },
+          "adminViewDisplay": "block",
+          "adminLockRendered": false,
+          "accountCard": {
+            "hiddenAttr": false,
+            "display": "block",
+            "rendered": false,
+            "hidden": true
+          },
+          "accountForms": {
+            "hiddenAttr": true,
+            "display": "none",
+            "rendered": false,
+            "hidden": true
+          },
+          "auth": "Алексей"
+        },
+        "after_admin_exit": {
+          "activeCount": 1,
+          "active": [
+            "view-account"
+          ],
+          "hiddenNotNone": [],
+          "activeNav": 1,
+          "adminApp": {
+            "hiddenAttr": false,
+            "display": "block",
+            "rendered": false,
+            "hidden": true
+          },
+          "adminViewDisplay": "none",
+          "adminLockRendered": false,
+          "accountCard": {
+            "hiddenAttr": false,
+            "display": "block",
+            "rendered": true,
+            "hidden": false
+          },
+          "accountForms": {
+            "hiddenAttr": true,
+            "display": "none",
+            "rendered": false,
+            "hidden": true
+          },
+          "auth": "Алексей"
+        },
+        "after_logout": {
+          "activeCount": 1,
+          "active": [
+            "view-account"
+          ],
+          "hiddenNotNone": [],
+          "activeNav": 1,
+          "adminApp": {
+            "hiddenAttr": false,
+            "display": "block",
+            "rendered": false,
+            "hidden": true
+          },
+          "adminViewDisplay": "none",
+          "adminLockRendered": false,
+          "accountCard": {
+            "hiddenAttr": true,
+            "display": "none",
+            "rendered": false,
+            "hidden": true
+          },
+          "accountForms": {
+            "hiddenAttr": false,
+            "display": "grid",
+            "rendered": true,
+            "hidden": false
+          },
+          "auth": "Гость"
+        },
+        "admin_lock": {
+          "activeCount": 1,
+          "active": [
+            "view-admin"
+          ],
+          "hiddenNotNone": [],
+          "activeNav": 1,
+          "adminApp": {
+            "hiddenAttr": true,
+            "display": "none",
+            "rendered": false,
+            "hidden": true
+          },
+          "adminViewDisplay": "block",
+          "adminLockRendered": true,
+          "accountCard": {
+            "hiddenAttr": true,
+            "display": "none",
+            "rendered": false,
+            "hidden": true
+          },
+          "accountForms": {
+            "hiddenAttr": false,
+            "display": "grid",
+            "rendered": false,
+            "hidden": true
+          },
+          "auth": "Гость"
+        },
+        "resize": {
+          "lock-375": {
+            "active": [
+              "view-admin"
+            ],
+            "activeNav": 1,
+            "hiddenNotNone": [],
+            "adminApp": {
+              "hiddenAttr": true,
+              "display": "none",
+              "rendered": false,
+              "hidden": true
+            },
+            "accountCard": {
+              "hiddenAttr": true,
+              "display": "none",
+              "rendered": false,
+              "hidden": true
+            },
+            "accountForms": {
+              "hiddenAttr": false,
+              "display": "grid",
+              "rendered": false,
+              "hidden": true
+            }
+          },
+          "lock-1440": {
+            "active": [
+              "view-admin"
+            ],
+            "activeNav": 1,
+            "hiddenNotNone": [],
+            "adminApp": {
+              "hiddenAttr": true,
+              "display": "none",
+              "rendered": false,
+              "hidden": true
+            },
+            "accountCard": {
+              "hiddenAttr": true,
+              "display": "none",
+              "rendered": false,
+              "hidden": true
+            },
+            "accountForms": {
+              "hiddenAttr": false,
+              "display": "grid",
+              "rendered": false,
+              "hidden": true
+            }
+          },
+          "login-375": {
+            "active": [
+              "view-account"
+            ],
+            "activeNav": 1,
+            "hiddenNotNone": [],
+            "adminApp": {
+              "hiddenAttr": true,
+              "display": "none",
+              "rendered": false,
+              "hidden": true
+            },
+            "accountCard": {
+              "hiddenAttr": false,
+              "display": "block",
+              "rendered": true,
+              "hidden": false
+            },
+            "accountForms": {
+              "hiddenAttr": true,
+              "display": "none",
+              "rendered": false,
+              "hidden": true
+            }
+          },
+          "login-1440": {
+            "active": [
+              "view-account"
+            ],
+            "activeNav": 1,
+            "hiddenNotNone": [],
+            "adminApp": {
+              "hiddenAttr": true,
+              "display": "none",
+              "rendered": false,
+              "hidden": true
+            },
+            "accountCard": {
+              "hiddenAttr": false,
+              "display": "block",
+              "rendered": true,
+              "hidden": false
+            },
+            "accountForms": {
+              "hiddenAttr": true,
+              "display": "none",
+              "rendered": false,
+              "hidden": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "C11",
+      "group": "C",
+      "title": "Ширина 375×812: все разделы без горизонтального скролла; #catalog 1 колонка; без пересечений/переполнений",
+      "expected": "375: scrollWidth ≤ innerWidth+1 во всех состояниях; #catalog 1 колонка; панели не пересекаются; интерактивные в экране; кнопки ≥36px; font-size действий ≥12px",
+      "actual": "ширина 375×812: все разделы (каталог/корзина/кабинет/чекаут/история/банк/админка 4 вкладки) — scrollWidth ≤ innerWidth+1, #catalog колонок 1, пересечений панелей нет, интерактивные в экране, кнопки ≥36px, font-size ≥12px; console 0",
+      "status": "PASS",
+      "fix": "T1: поправить адаптив (responsive.css/layout.css/components.css): сетка #catalog 1 на 375, переносы/ширины, min-width:0.",
+      "details": {
+        "catalog": {
+          "cols": 1,
+          "scrollWidth": 375,
+          "innerWidth": 375,
+          "wrapWidth": 375
+        },
+        "cart": {
+          "scrollWidth": 375,
+          "items": 9
+        },
+        "account": {
+          "scrollWidth": 375
+        },
+        "checkout": {
+          "scrollWidth": 375
+        },
+        "history": {
+          "scrollWidth": 375
+        },
+        "bank": {
+          "scrollWidth": 375
+        },
+        "admin-products": {
+          "scrollWidth": 375
+        },
+        "admin-categories": {
+          "scrollWidth": 375
+        },
+        "admin-orders": {
+          "scrollWidth": 375
+        },
+        "admin-analytics": {
+          "scrollWidth": 375
+        }
+      }
+    },
+    {
+      "id": "C12",
+      "group": "C",
+      "title": "Ширина 768×1024: все разделы без горизонтального скролла; #catalog 2 колонки; кнопки ≥36px, font-size ≥12px",
+      "expected": "768: scrollWidth ≤ innerWidth+1; #catalog 2 колонки; панели не пересекаются; интерактивные в экране; кнопки ≥36px; font-size ≥12px",
+      "actual": "ширина 768×1024: все разделы (каталог/корзина/кабинет/чекаут/история/банк/админка 4 вкладки) — scrollWidth ≤ innerWidth+1, #catalog колонок 2, пересечений панелей нет, интерактивные в экране, кнопки ≥36px, font-size ≥12px; console 0",
+      "status": "PASS",
+      "fix": "T1: поправить адаптив (responsive.css/layout.css/components.css): сетка #catalog 2 на 768, переносы/ширины, min-width:0.",
+      "details": {
+        "catalog": {
+          "cols": 2,
+          "scrollWidth": 768,
+          "innerWidth": 768,
+          "wrapWidth": 768
+        },
+        "cart": {
+          "scrollWidth": 768,
+          "items": 9
+        },
+        "account": {
+          "scrollWidth": 768
+        },
+        "checkout": {
+          "scrollWidth": 768
+        },
+        "history": {
+          "scrollWidth": 768
+        },
+        "bank": {
+          "scrollWidth": 768
+        },
+        "admin-products": {
+          "scrollWidth": 768
+        },
+        "admin-categories": {
+          "scrollWidth": 768
+        },
+        "admin-orders": {
+          "scrollWidth": 768
+        },
+        "admin-analytics": {
+          "scrollWidth": 768
+        }
+      }
+    },
+    {
+      "id": "C13",
+      "group": "C",
+      "title": "Ширина 1440×900: все разделы без горизонтального скролла; #catalog 4 колонки; .wrap ≤ 1280",
+      "expected": "1440: scrollWidth ≤ innerWidth+1; #catalog 4 колонки; .wrap ≤ 1280; панели не пересекаются; интерактивные в экране; кнопки ≥36px; font-size ≥12px",
+      "actual": "ширина 1440×900: все разделы (каталог/корзина/кабинет/чекаут/история/банк/админка 4 вкладки) — scrollWidth ≤ innerWidth+1, #catalog колонок 4, пересечений панелей нет, интерактивные в экране, кнопки ≥36px, font-size ≥12px, .wrap ≤ 1280; console 0",
+      "status": "PASS",
+      "fix": "T1: поправить адаптив (responsive.css/layout.css/components.css): сетка #catalog 4 на 1440, переносы/ширины, min-width:0.",
+      "details": {
+        "catalog": {
+          "cols": 4,
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "wrapWidth": 1280
+        },
+        "cart": {
+          "scrollWidth": 1440,
+          "items": 9
+        },
+        "account": {
+          "scrollWidth": 1440
+        },
+        "checkout": {
+          "scrollWidth": 1440
+        },
+        "history": {
+          "scrollWidth": 1440
+        },
+        "bank": {
+          "scrollWidth": 1440
+        },
+        "admin-products": {
+          "scrollWidth": 1440
+        },
+        "admin-categories": {
+          "scrollWidth": 1440
+        },
+        "admin-orders": {
+          "scrollWidth": 1440
+        },
+        "admin-analytics": {
+          "scrollWidth": 1440
+        }
+      }
+    },
+    {
+      "id": "C14",
+      "group": "C",
+      "title": "Sweep 19 ширин (320…1920): #catalog 1/2/3/4 колонки по порогам; scrollWidth ≤ innerWidth+1 в каталоге/корзине/банке/админке; состояние и localStorage не меняются; 0 ошибок",
+      "expected": "колонки: ≤600→1, 601–850→2, 851–1050→3, ≥1051→4; scrollWidth ≤ innerWidth+1 (каталог/корзина/банк/админка-товары) на всех 19 ширинах; localStorage, число позиций и #cart-total до=после; 0 новых console/pageerror",
+      "actual": "ширины [320, 360, 375, 414, 520, 600, 601, 640, 641, 768, 850, 851, 920, 1024, 1050, 1051, 1280, 1440, 1920]: колонки #catalog 1/1/1/1/1/1/2/2/2/2/2/3/3/3/3/4/4/4/4 (1/2/3/4 по порогам 600/850/1050); каталог/корзина/банк/админка — scrollWidth ≤ innerWidth+1; localStorage (5 ключей) и корзина (Позиций: 2, Итого: 5 150 ₽) не изменились; 0 новых console/pageerror",
+      "status": "PASS",
+      "fix": "T1: проверить @media responsive.css (пороги 600/850/1050) и отсутствие фиксированных ширин, ломающих промежуточные ширины.",
+      "details": {
+        "sweep": [
+          {
+            "width": 320,
+            "cols": 1,
+            "expected_cols": 1,
+            "scroll_catalog": [
+              320,
+              320
+            ],
+            "scroll_cart": [
+              320,
+              320
+            ],
+            "scroll_bank": [
+              320,
+              320
+            ],
+            "scroll_admin": [
+              320,
+              320
+            ]
+          },
+          {
+            "width": 360,
+            "cols": 1,
+            "expected_cols": 1,
+            "scroll_catalog": [
+              360,
+              360
+            ],
+            "scroll_cart": [
+              360,
+              360
+            ],
+            "scroll_bank": [
+              360,
+              360
+            ],
+            "scroll_admin": [
+              360,
+              360
+            ]
+          },
+          {
+            "width": 375,
+            "cols": 1,
+            "expected_cols": 1,
+            "scroll_catalog": [
+              375,
+              375
+            ],
+            "scroll_cart": [
+              375,
+              375
+            ],
+            "scroll_bank": [
+              375,
+              375
+            ],
+            "scroll_admin": [
+              375,
+              375
+            ]
+          },
+          {
+            "width": 414,
+            "cols": 1,
+            "expected_cols": 1,
+            "scroll_catalog": [
+              414,
+              414
+            ],
+            "scroll_cart": [
+              414,
+              414
+            ],
+            "scroll_bank": [
+              414,
+              414
+            ],
+            "scroll_admin": [
+              414,
+              414
+            ]
+          },
+          {
+            "width": 520,
+            "cols": 1,
+            "expected_cols": 1,
+            "scroll_catalog": [
+              520,
+              520
+            ],
+            "scroll_cart": [
+              520,
+              520
+            ],
+            "scroll_bank": [
+              520,
+              520
+            ],
+            "scroll_admin": [
+              520,
+              520
+            ]
+          },
+          {
+            "width": 600,
+            "cols": 1,
+            "expected_cols": 1,
+            "scroll_catalog": [
+              600,
+              600
+            ],
+            "scroll_cart": [
+              600,
+              600
+            ],
+            "scroll_bank": [
+              600,
+              600
+            ],
+            "scroll_admin": [
+              600,
+              600
+            ]
+          },
+          {
+            "width": 601,
+            "cols": 2,
+            "expected_cols": 2,
+            "scroll_catalog": [
+              601,
+              601
+            ],
+            "scroll_cart": [
+              601,
+              601
+            ],
+            "scroll_bank": [
+              601,
+              601
+            ],
+            "scroll_admin": [
+              601,
+              601
+            ]
+          },
+          {
+            "width": 640,
+            "cols": 2,
+            "expected_cols": 2,
+            "scroll_catalog": [
+              640,
+              640
+            ],
+            "scroll_cart": [
+              640,
+              640
+            ],
+            "scroll_bank": [
+              640,
+              640
+            ],
+            "scroll_admin": [
+              640,
+              640
+            ]
+          },
+          {
+            "width": 641,
+            "cols": 2,
+            "expected_cols": 2,
+            "scroll_catalog": [
+              641,
+              641
+            ],
+            "scroll_cart": [
+              641,
+              641
+            ],
+            "scroll_bank": [
+              641,
+              641
+            ],
+            "scroll_admin": [
+              641,
+              641
+            ]
+          },
+          {
+            "width": 768,
+            "cols": 2,
+            "expected_cols": 2,
+            "scroll_catalog": [
+              768,
+              768
+            ],
+            "scroll_cart": [
+              768,
+              768
+            ],
+            "scroll_bank": [
+              768,
+              768
+            ],
+            "scroll_admin": [
+              768,
+              768
+            ]
+          },
+          {
+            "width": 850,
+            "cols": 2,
+            "expected_cols": 2,
+            "scroll_catalog": [
+              850,
+              850
+            ],
+            "scroll_cart": [
+              850,
+              850
+            ],
+            "scroll_bank": [
+              850,
+              850
+            ],
+            "scroll_admin": [
+              850,
+              850
+            ]
+          },
+          {
+            "width": 851,
+            "cols": 3,
+            "expected_cols": 3,
+            "scroll_catalog": [
+              851,
+              851
+            ],
+            "scroll_cart": [
+              851,
+              851
+            ],
+            "scroll_bank": [
+              851,
+              851
+            ],
+            "scroll_admin": [
+              851,
+              851
+            ]
+          },
+          {
+            "width": 920,
+            "cols": 3,
+            "expected_cols": 3,
+            "scroll_catalog": [
+              920,
+              920
+            ],
+            "scroll_cart": [
+              920,
+              920
+            ],
+            "scroll_bank": [
+              920,
+              920
+            ],
+            "scroll_admin": [
+              920,
+              920
+            ]
+          },
+          {
+            "width": 1024,
+            "cols": 3,
+            "expected_cols": 3,
+            "scroll_catalog": [
+              1024,
+              1024
+            ],
+            "scroll_cart": [
+              1024,
+              1024
+            ],
+            "scroll_bank": [
+              1024,
+              1024
+            ],
+            "scroll_admin": [
+              1024,
+              1024
+            ]
+          },
+          {
+            "width": 1050,
+            "cols": 3,
+            "expected_cols": 3,
+            "scroll_catalog": [
+              1050,
+              1050
+            ],
+            "scroll_cart": [
+              1050,
+              1050
+            ],
+            "scroll_bank": [
+              1050,
+              1050
+            ],
+            "scroll_admin": [
+              1050,
+              1050
+            ]
+          },
+          {
+            "width": 1051,
+            "cols": 4,
+            "expected_cols": 4,
+            "scroll_catalog": [
+              1051,
+              1051
+            ],
+            "scroll_cart": [
+              1051,
+              1051
+            ],
+            "scroll_bank": [
+              1051,
+              1051
+            ],
+            "scroll_admin": [
+              1051,
+              1051
+            ]
+          },
+          {
+            "width": 1280,
+            "cols": 4,
+            "expected_cols": 4,
+            "scroll_catalog": [
+              1280,
+              1280
+            ],
+            "scroll_cart": [
+              1280,
+              1280
+            ],
+            "scroll_bank": [
+              1280,
+              1280
+            ],
+            "scroll_admin": [
+              1280,
+              1280
+            ]
+          },
+          {
+            "width": 1440,
+            "cols": 4,
+            "expected_cols": 4,
+            "scroll_catalog": [
+              1440,
+              1440
+            ],
+            "scroll_cart": [
+              1440,
+              1440
+            ],
+            "scroll_bank": [
+              1440,
+              1440
+            ],
+            "scroll_admin": [
+              1440,
+              1440
+            ]
+          },
+          {
+            "width": 1920,
+            "cols": 4,
+            "expected_cols": 4,
+            "scroll_catalog": [
+              1920,
+              1920
+            ],
+            "scroll_cart": [
+              1920,
+              1920
+            ],
+            "scroll_bank": [
+              1920,
+              1920
+            ],
+            "scroll_admin": [
+              1920,
+              1920
+            ]
+          }
+        ],
+        "storage_keys": [
+          "os_bank",
+          "os_cart",
+          "os_catalog",
+          "os_orders",
+          "os_profile"
+        ],
+        "storage_equal": true,
+        "cart_positions": "Позиций: 2",
+        "cart_total": "Итого: 5 150 ₽"
+      }
+    },
+    {
+      "id": "C15",
+      "group": "C",
+      "title": "375: админ-таблица прокручивается в .admin-table-wrap до «Действия», «Изменить» кликабельна; заказы/банк 375 без переполнения страницы (таблиц нет — списки/карточки)",
+      "expected": "wrap overflow-x auto/scroll и scrollWidth > clientWidth; после scrollLeft=max видна последняя колонка «Действия»; клик «Изменить» в первой строке заполняет #product-editing-id/#product-name; scrollWidth страницы ≤ innerWidth+1; заказы/банк: все кнопки/суммы в экране",
+      "actual": "375 админка «Товары»: #products-table-wrap overflow-x=auto, scrollWidth 760 > clientWidth 313; после scrollLeft=scrollWidth колонка «Действия» и ячейки видны в обёртке; «Изменить» в первой строке кликабельна → форма заполнена (ID 1 сохраняется при редактировании, вручную ID не меняется., товар «Ноутбук»); scrollWidth страницы 375 ≤ 375+1; заказы/банк 375: таблиц нет (списки/карточки), все кнопки/суммы внутри экрана, горизонтального скролла страницы нет",
+      "status": "PASS",
+      "fix": "T1: проверить .admin-table-wrap (overflow-x:auto, min-width таблицы), кликабельность кнопок строки и отсутствие переполнения страницы.",
+      "details": {
+        "wrap": {
+          "overflowX": "auto",
+          "scrollWidth": 760,
+          "clientWidth": 313
+        },
+        "visibility": {
+          "lastThText": "Действия",
+          "lastThVisible": true,
+          "lastCellVisible": true,
+          "actionsVisible": true,
+          "scrollLeft": 447
+        },
+        "editing_id": "ID 1 сохраняется при редактировании, вручную ID не меняется.",
+        "form_title": "Изменение товара ID 1",
+        "name_value": "Ноутбук",
+        "no_tables_note": "в #view-history и #view-bank таблиц нет (списки/карточки)",
+        "history": {
+          "tables": 0,
+          "bad": []
+        },
+        "bank": {
+          "tables": 0,
+          "bad": []
+        }
+      }
+    },
+    {
+      "id": "C16",
+      "group": "C",
+      "title": "C16 (temp-копия): длинное имя (120+ символов со слитным токеном) и большая цена/сумма — нет горизонтального скролла, имена и суммы переносятся; оригинал не изменён",
+      "expected": "375/768/1440: scrollWidth страницы ≤ innerWidth+1 в каталоге/корзине/чекауте/истории; .card-name/.cart-name/.checkout-item-name/.order-item-name scrollWidth ≤ clientWidth+1; суммы (.card-price/.total-sum/.checkout-total strong/.order-total) видны (scrollWidth ≤ clientWidth+1 или скролл-контейнер); исходный TZ8 не изменён",
+      "actual": "temp-копия TZ8 + данные localStorage (товар ID 1: имя 139 символов со слитным токеном, цена 999999999; корзина ID 1 ×10; заказ №4 на 9999999990): на 375/768/1440 в каталоге/корзине/чекауте/истории scrollWidth ≤ innerWidth+1, имена и суммы переносятся (scrollWidth ≤ clientWidth+1 или собственный скролл), исходный проект не изменён, копия удалена",
+      "status": "PASS",
+      "fix": "T1: проверить C16-защиты (overflow-wrap:anywhere / white-space:normal / min-width:0) в pages.css/components.css.",
+      "details": {
+        "widths": {
+          "375": {
+            "card_count": 9,
+            "long_name_len": 139,
+            "checked": {
+              "catalog": {
+                "counts": {
+                  "names": 9,
+                  "sums": 9
+                },
+                "check": true
+              },
+              "cart": {
+                "counts": {
+                  "names": 1,
+                  "sums": 1
+                },
+                "check": true
+              },
+              "checkout": {
+                "counts": {
+                  "names": 1,
+                  "sums": 1
+                },
+                "check": true
+              },
+              "history": {
+                "counts": {
+                  "names": 5,
+                  "sums": 4
+                },
+                "check": true
+              }
+            }
+          },
+          "768": {
+            "card_count": 9,
+            "long_name_len": 139,
+            "checked": {
+              "catalog": {
+                "counts": {
+                  "names": 9,
+                  "sums": 9
+                },
+                "check": true
+              },
+              "cart": {
+                "counts": {
+                  "names": 1,
+                  "sums": 1
+                },
+                "check": true
+              },
+              "checkout": {
+                "counts": {
+                  "names": 1,
+                  "sums": 1
+                },
+                "check": true
+              },
+              "history": {
+                "counts": {
+                  "names": 5,
+                  "sums": 4
+                },
+                "check": true
+              }
+            }
+          },
+          "1440": {
+            "card_count": 9,
+            "long_name_len": 139,
+            "checked": {
+              "catalog": {
+                "counts": {
+                  "names": 9,
+                  "sums": 9
+                },
+                "check": true
+              },
+              "cart": {
+                "counts": {
+                  "names": 1,
+                  "sums": 1
+                },
+                "check": true
+              },
+              "checkout": {
+                "counts": {
+                  "names": 1,
+                  "sums": 1
+                },
+                "check": true
+              },
+              "history": {
+                "counts": {
+                  "names": 5,
+                  "sums": 4
+                },
+                "check": true
+              }
+            }
+          }
+        },
+        "long_name_len": 139,
+        "price": 999999999,
+        "huge_total": 9999999990,
+        "cart_quantity": 10,
+        "original_fingerprint_equal": true
+      }
+    },
+    {
+      "id": "C17",
+      "group": "C",
+      "title": "Клавиатура 1440/375: Tab 15 + Shift+Tab 5 в каталоге — фокус видим и индикатор виден; в чекауте/админке Tab не попадает в скрытое, поля/кнопки достижимы",
+      "expected": "каждый document.activeElement видим (getClientRects>0, не в [hidden]/скрытом view) и имеет видимый фокус-индикатор (outline ≥2px или border ink + box-shadow ring, или outline #search-form); Tab в чекауте достигает #checkout-name/#checkout-address/радио/#back-to-cart; в #admin-app при выключенном режиме не попадает; в админке поля/вкладки достижимы",
+      "actual": "Табуляция: каталог 1440 и 375 — 15 Tab + 5 Shift+Tab: каждый фокус видим (не [hidden]/скрытый view), индикатор есть (у кнопок outline 2px ink, у полей border rgb(19,31,57)+ring rgb(20,20,19), у #search — outline #search-form); checkout и админка: Tab не попадает в скрытые view/[hidden]/#admin-app при выключенном режиме, поля и кнопки форм достижимы (admin on: вкладки, #product-edit-id, #product-name за 60 Tab)",
+      "status": "PASS",
+      "fix": "T1: проверить :focus-visible (outline 2px ink), поля :focus (border ink + ring), [hidden] display:none!important (utilities) и порядок табуляции.",
+      "details": {
+        "catalog_1440": {
+          "forward": [
+            "button#home",
+            "button:Каталог",
+            "input#search",
+            "button:Найти",
+            "button:Заказы",
+            "button:Банк",
+            "button#nav-admin",
+            "button:Личный кабинет",
+            "button:Корзина\n0",
+            "button#promo-open",
+            "button#prev",
+            "button#next",
+            "button#filters",
+            "select#sort",
+            "button:Все товары"
+          ],
+          "shift": [
+            "select#sort",
+            "button#filters",
+            "button#next",
+            "button#prev",
+            "button#promo-open"
+          ]
+        },
+        "catalog_375": {
+          "forward": [
+            "button#home",
+            "button:Каталог",
+            "input#search",
+            "button:Найти",
+            "button#mobile-home",
+            "button:Заказы",
+            "button:Банк",
+            "button#nav-admin",
+            "button:Личный кабинет",
+            "button:Корзина\n0",
+            "button#promo-open",
+            "button#prev",
+            "button#next",
+            "button#filters",
+            "select#sort"
+          ],
+          "shift": [
+            "button#filters",
+            "button#next",
+            "button#prev",
+            "button#promo-open",
+            "button:Корзина\n0"
+          ]
+        },
+        "admin_off_1440": {
+          "tabs": [
+            "button.nav-button",
+            "button.nav-button",
+            "button#admin-lock-button[button]",
+            "button#home",
+            "button.nav-button",
+            "input#search[search]",
+            "button",
+            "button.nav-button",
+            "button.nav-button",
+            "button#nav-admin.nav-button",
+            "button.nav-button",
+            "button.nav-button",
+            "button#admin-lock-button[button]"
+          ],
+          "admin_app_display": "none"
+        },
+        "admin_off_375": {
+          "tabs": [
+            "button.nav-button",
+            "button.nav-button",
+            "button#admin-lock-button[button]",
+            "button#home",
+            "button.nav-button",
+            "input#search[search]",
+            "button",
+            "button#mobile-home.nav-button",
+            "button.nav-button",
+            "button.nav-button",
+            "button#nav-admin.nav-button",
+            "button.nav-button",
+            "button.nav-button"
+          ],
+          "admin_app_display": "none"
+        },
+        "checkout_1440": {
+          "tabs": [
+            "input#checkout-name[text]",
+            "input#checkout-address[text]",
+            "input[radio]",
+            "button[submit].primary",
+            "button#back-to-cart[button]",
+            "button#home",
+            "button.nav-button",
+            "input#search[search]",
+            "button",
+            "button.nav-button",
+            "button.nav-button",
+            "button#nav-admin.nav-button",
+            "button.nav-button",
+            "button.nav-button",
+            "input#checkout-name[text]",
+            "input#checkout-address[text]",
+            "input[radio]",
+            "button[submit].primary",
+            "button#back-to-cart[button]",
+            "button#home",
+            "button.nav-button",
+            "input#search[search]",
+            "button"
+          ],
+          "reached": {
+            "#checkout-name": true,
+            "#checkout-address": true,
+            "#back-to-cart": true
+          },
+          "radio": true,
+          "submit": true
+        },
+        "admin_on_1440": {
+          "tabs": [
+            "button[button].admin-tab",
+            "button[button].admin-tab",
+            "button[button].admin-tab",
+            "button[button].admin-tab",
+            "button#admin-exit[button]",
+            "button[button].btn",
+            "button[button].btn",
+            "button[button].btn",
+            "button[button].btn",
+            "button[button].btn",
+            "button[button].btn",
+            "button[button].btn",
+            "button[button].btn",
+            "button[button].btn",
+            "button[button].btn",
+            "button[button].btn"
+          ],
+          "count": 59
+        }
+      }
+    },
+    {
+      "id": "C18",
+      "group": "C",
+      "title": "Состояния normal/hover/focus/disabled: primary/secondary/danger — hover заметно меняет фон/рамку, keyboard focus видим; disabled — opacity 0.55, cursor not-allowed, клик не создаёт заказ",
+      "expected": "hover у primary (#checkout-button), secondary (#back-to-cart), danger (.small-button.danger в корзине) меняет background-color или border-color; keyboard focus даёт видимый outline ≥2px; disabled #checkout-button: opacity 0.55, cursor not-allowed, клик не меняет os_orders/историю",
+      "actual": "primary (#checkout-button): hover меняет background rgb(40,85,233)→rgb(22, 63, 195), focus — outline solid 2px; secondary (#back-to-cart): hover меняет border/bg (rgb(255, 255, 255)→rgb(237, 241, 251)), focus — outline 2px; danger (.cart-actions .small-button.danger): hover bg rgb(255, 255, 255)→rgb(252, 235, 232); disabled (temp-копия): opacity 0.55, cursor not-allowed, клик не создал заказ (os_orders не изменён, карточек истории 3); temp-копия удалена",
+      "status": "PASS",
+      "fix": "T1: проверить :hover/:focus-visible/:disabled правила в components.css (opacity .55, cursor not-allowed, hover primary-hover/danger-bg).",
+      "details": {
+        "primary_hover": {
+          "normal": {
+            "background": "rgb(40, 85, 233)",
+            "borderTop": "rgb(40, 85, 233)",
+            "color": "rgb(255, 255, 255)",
+            "opacity": "1",
+            "cursor": "pointer",
+            "outlineStyle": "none",
+            "outlineWidth": "3px",
+            "outlineColor": "rgb(255, 255, 255)"
+          },
+          "hover": {
+            "background": "rgb(22, 63, 195)",
+            "borderTop": "rgb(22, 63, 195)",
+            "color": "rgb(255, 255, 255)",
+            "opacity": "1",
+            "cursor": "pointer",
+            "outlineStyle": "none",
+            "outlineWidth": "3px",
+            "outlineColor": "rgb(255, 255, 255)"
+          }
+        },
+        "primary_focus": {
+          "isBody": false,
+          "tag": "button",
+          "id": "checkout-button",
+          "cls": "primary",
+          "type": "button",
+          "label": "Оформить заказ",
+          "rects": 1,
+          "hiddenAncestor": null,
+          "viewId": "view-cart",
+          "viewHidden": false,
+          "inAdminApp": false,
+          "inHiddenAdminSection": false,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(19, 31, 57)",
+          "borderColor": "rgb(40, 85, 233)",
+          "boxShadow": "none",
+          "formOutlineStyle": "",
+          "formOutlineWidth": "",
+          "formOutlineColor": "",
+          "rect": {
+            "x": 1155.28125,
+            "y": 478.6875,
+            "w": 139.71875,
+            "h": 44
+          }
+        },
+        "danger_hover": {
+          "normal": {
+            "background": "rgb(255, 255, 255)",
+            "borderTop": "rgba(0, 0, 0, 0)",
+            "color": "rgb(161, 38, 24)",
+            "opacity": "1",
+            "cursor": "pointer",
+            "outlineStyle": "none",
+            "outlineWidth": "3px",
+            "outlineColor": "rgb(161, 38, 24)"
+          },
+          "hover": {
+            "background": "rgb(252, 235, 232)",
+            "borderTop": "rgb(161, 38, 24)",
+            "color": "rgb(161, 38, 24)",
+            "opacity": "1",
+            "cursor": "pointer",
+            "outlineStyle": "none",
+            "outlineWidth": "3px",
+            "outlineColor": "rgb(161, 38, 24)"
+          }
+        },
+        "danger_focus": {
+          "isBody": false,
+          "tag": "button",
+          "id": "",
+          "cls": "btn btn-sm btn-danger small-button danger",
+          "type": "",
+          "label": "Удалить",
+          "rects": 1,
+          "hiddenAncestor": null,
+          "viewId": "view-cart",
+          "viewHidden": false,
+          "inAdminApp": false,
+          "inHiddenAdminSection": false,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(19, 31, 57)",
+          "borderColor": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "formOutlineStyle": "",
+          "formOutlineWidth": "",
+          "formOutlineColor": "",
+          "rect": {
+            "x": 1223.359375,
+            "y": 203.796875,
+            "w": 69.640625,
+            "h": 42
+          }
+        },
+        "disabled": {
+          "background": "rgb(40, 85, 233)",
+          "borderTop": "rgb(40, 85, 233)",
+          "color": "rgb(255, 255, 255)",
+          "opacity": "0.55",
+          "cursor": "not-allowed",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(255, 255, 255)"
+        },
+        "after_disabled_click": {
+          "orders_dom": 3,
+          "orders_storage_unchanged": true
+        },
+        "secondary_hover": {
+          "normal": {
+            "background": "rgb(255, 255, 255)",
+            "borderTop": "rgb(207, 214, 230)",
+            "color": "rgb(19, 31, 57)",
+            "opacity": "1",
+            "cursor": "pointer",
+            "outlineStyle": "none",
+            "outlineWidth": "3px",
+            "outlineColor": "rgb(19, 31, 57)"
+          },
+          "hover": {
+            "background": "rgb(237, 241, 251)",
+            "borderTop": "rgb(19, 31, 57)",
+            "color": "rgb(19, 31, 57)",
+            "opacity": "1",
+            "cursor": "pointer",
+            "outlineStyle": "none",
+            "outlineWidth": "3px",
+            "outlineColor": "rgb(19, 31, 57)"
+          }
+        },
+        "secondary_focus": {
+          "isBody": false,
+          "tag": "button",
+          "id": "back-to-cart",
+          "cls": "",
+          "type": "button",
+          "label": "Назад в корзину",
+          "rects": 1,
+          "hiddenAncestor": null,
+          "viewId": "view-checkout",
+          "viewHidden": false,
+          "inAdminApp": false,
+          "inHiddenAdminSection": false,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(19, 31, 57)",
+          "borderColor": "rgb(207, 214, 230)",
+          "boxShadow": "none",
+          "formOutlineStyle": "",
+          "formOutlineWidth": "",
+          "formOutlineColor": "",
+          "rect": {
+            "x": 895.9375,
+            "y": 702.296875,
+            "w": 138,
+            "h": 44
+          }
+        }
+      }
+    },
+    {
+      "id": "C19",
+      "group": "C",
+      "title": "Ошибка (неверный email): #login-message видим с текстом ошибки и не пересекает поля; успех (регистрация→заказ): .message.success зелёная гамма, читаем, не перекрывает элементы",
+      "expected": "неверный email wrong@example.com → #login-message непустой, видим, bbox не пересекается с #login-email/кнопкой; регистрация Алексей/alexey.student.demo@gmail.com → #account-card видим; .message.success (после заказа #history-flash): bg rgb(231,243,236), border-left rgb(24,99,58), текст читаем, bbox не перекрывает поля/кнопки",
+      "actual": "ошибка: неверный email → #login-message непустой и видим («Профиль не найден.»), bbox не пересекает поле/кнопку (0/0 px²); успех: регистрация → #account-card видим; после оформления заказа #history-flash.message.success видим, bg rgb(231,243,236), border-left rgb(24,99,58), текст «Заказ №1 на 4 500 ₽ создан. Для оплаты нажмите «Оплатить».», не перекрывает кнопки/поля",
+      "status": "PASS",
+      "fix": "T1: проверить .message/.message.success и размещение сообщений в потоке (без наложений) в components.css/pages.css.",
+      "details": {
+        "error": {
+          "text": "Профиль не найден.",
+          "visible": true,
+          "bg": "rgb(252, 235, 232)",
+          "borderLeft": "rgb(161, 38, 24)",
+          "color": "rgb(108, 29, 20)",
+          "overlapEmail": 0,
+          "overlapButton": 0,
+          "rect": {
+            "x": 761,
+            "y": 369.796875,
+            "w": 534,
+            "h": 40.84375
+          }
+        },
+        "success": {
+          "className": "message success",
+          "text": "Заказ №1 на 4 500 ₽ создан. Для оплаты нажмите «Оплатить».",
+          "visible": true,
+          "bg": "rgb(231, 243, 236)",
+          "borderLeft": "rgb(24, 99, 58)",
+          "color": "rgb(23, 77, 48)",
+          "radius": "10px",
+          "fontSize": "13px",
+          "borderLeftWidth": "3px",
+          "overlaps": [],
+          "width": 1150,
+          "right": 1295,
+          "innerWidth": 1440
+        }
+      }
+    },
+    {
+      "id": "C20",
+      "group": "C",
+      "title": "Пустые состояния (поиск/корзина/история гостя/новая история) и статусы (order-status, stage-badge new/processing/shipped/completed, state-badge archived) — текст + различимые bg/color/border",
+      "expected": "поиск «нетакоготовара» → #catalog .empty с «ничего не найдено» и кнопкой reset-filters (клик → 9 .card); чистая корзина → «Корзина пуста»; история гостя → #history-login «Войдите…»; новый профиль → история «нет заказов»; статусы: .order-status / .order-status.paid / .stage-badge.stage-new/processing/shipped/completed / .state-badge.archived — непустой текст и различимые computed bg/color/border (warn/info/success/neutral)",
+      "actual": "(1) поиск «нетакоготовара» → #catalog .empty «По вашему запросу ничего не найдено. Показать все товары…» + кнопка «Показать все товары», сброс вернул 9 карточек; (2) чистая корзина → «Корзина пуста»; история гостя → «Войдите в личный кабинет, чтобы увидеть историю заказов. Войти…»; (3) новый профиль → история «У вас пока нет заказов»; (4) статусы: неоплаченный/оплаченный .order-status, стадии new/processing/shipped/completed (тексты ['PROCESSING', 'SHIPPED', 'COMPLETED']), архивный .state-badge.archived «В архиве» — у всех непустой текст и 4 различимые палитры (warn/info/success/neutral)",
+      "status": "PASS",
+      "fix": "T1: проверить тексты пустых состояний в ui.js и палитры статусов в components.css (order-status/stage-badge/state-badge).",
+      "details": {
+        "empty_search": {
+          "text": "По вашему запросу ничего не найдено. Показать все товары",
+          "visible": true,
+          "hasReset": true,
+          "resetText": "Показать все товары",
+          "cards_after_reset": 9
+        },
+        "empty_cart": {
+          "text": "Корзина пуста",
+          "visible": true
+        },
+        "history_guest": {
+          "text": "Войдите в личный кабинет, чтобы увидеть историю заказов. Войти",
+          "visible": true,
+          "cards": 0
+        },
+        "history_new_profile": {
+          "text": "У вас пока нет заказов",
+          "visible": true,
+          "cards": 0
+        },
+        "statuses": {
+          "archived": {
+            "className": "state-badge archived",
+            "text": "В архиве",
+            "bg": "rgb(237, 241, 251)",
+            "color": "rgb(88, 101, 124)",
+            "border": "rgb(227, 231, 241)"
+          },
+          "admin": {
+            "1": {
+              "status": {
+                "className": "order-status paid",
+                "text": "DEMO_PAID",
+                "bg": "rgb(231, 243, 236)",
+                "color": "rgb(24, 99, 58)",
+                "border": "rgb(183, 215, 195)"
+              },
+              "stage": {
+                "className": "stage-badge stage-new",
+                "text": "NEW",
+                "bg": "rgb(253, 242, 214)",
+                "color": "rgb(124, 82, 0)",
+                "border": "rgb(232, 209, 156)"
+              }
+            },
+            "2": {
+              "status": {
+                "className": "order-status paid",
+                "text": "DEMO_PAID",
+                "bg": "rgb(231, 243, 236)",
+                "color": "rgb(24, 99, 58)",
+                "border": "rgb(183, 215, 195)"
+              },
+              "stage": {
+                "className": "stage-badge stage-new",
+                "text": "NEW",
+                "bg": "rgb(253, 242, 214)",
+                "color": "rgb(124, 82, 0)",
+                "border": "rgb(232, 209, 156)"
+              }
+            },
+            "3": {
+              "status": {
+                "className": "order-status",
+                "text": "DEMO_CREATED",
+                "bg": "rgb(253, 242, 214)",
+                "color": "rgb(124, 82, 0)",
+                "border": "rgb(232, 209, 156)"
+              },
+              "stage": {
+                "className": "stage-badge stage-new",
+                "text": "NEW",
+                "bg": "rgb(253, 242, 214)",
+                "color": "rgb(124, 82, 0)",
+                "border": "rgb(232, 209, 156)"
+              }
+            }
+          },
+          "stage_progression": [
+            {
+              "className": "stage-badge stage-processing",
+              "text": "PROCESSING",
+              "bg": "rgb(232, 240, 250)",
+              "color": "rgb(29, 75, 130)",
+              "border": "rgb(185, 203, 225)"
+            },
+            {
+              "className": "stage-badge stage-shipped",
+              "text": "SHIPPED",
+              "bg": "rgb(232, 240, 250)",
+              "color": "rgb(29, 75, 130)",
+              "border": "rgb(185, 203, 225)"
+            },
+            {
+              "className": "stage-badge stage-completed",
+              "text": "COMPLETED",
+              "bg": "rgb(231, 243, 236)",
+              "color": "rgb(24, 99, 58)",
+              "border": "rgb(183, 215, 195)"
+            }
+          ],
+          "history": {
+            "Заказ №3": {
+              "className": "order-status",
+              "text": "DEMO_CREATED",
+              "bg": "rgb(253, 242, 214)",
+              "color": "rgb(124, 82, 0)",
+              "border": "rgb(232, 209, 156)"
+            },
+            "Заказ №2": {
+              "className": "order-status paid",
+              "text": "DEMO_PAID",
+              "bg": "rgb(231, 243, 236)",
+              "color": "rgb(24, 99, 58)",
+              "border": "rgb(183, 215, 195)"
+            },
+            "Заказ №1": {
+              "className": "order-status paid",
+              "text": "DEMO_PAID",
+              "bg": "rgb(231, 243, 236)",
+              "color": "rgb(24, 99, 58)",
+              "border": "rgb(183, 215, 195)"
+            }
+          }
+        },
+        "palette": {
+          "warn": [
+            "rgb(253, 242, 214)",
+            "rgb(124, 82, 0)",
+            "rgb(232, 209, 156)"
+          ],
+          "info": [
+            "rgb(232, 240, 250)",
+            "rgb(29, 75, 130)",
+            "rgb(185, 203, 225)"
+          ],
+          "success": [
+            "rgb(231, 243, 236)",
+            "rgb(24, 99, 58)",
+            "rgb(183, 215, 195)"
+          ],
+          "neutral": [
+            "rgb(237, 241, 251)",
+            "rgb(88, 101, 124)",
+            "rgb(227, 231, 241)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "Ф1",
+      "group": "Ф",
+      "title": "Поиск «ЛАМПА» → 1 товар (Настольная лампа, ID 6, 3 900 ₽); сброс; фильтр 1500–4500 + «Одежда» + «сначала дороже» → ID 8 (Джинсы, 3 200 ₽), затем ID 2 (Футболка, 1 500 ₽)",
+      "expected": "ожидание выполнено на TZ7 (baseline) и TZ8; факты before == after (same=true)",
+      "actual": "Ожидание выполнено на TZ7 и TZ8; факты совпали (same=true)",
+      "status": "PASS",
+      "fix": "Проверить поиск/сброс/фильтры каталога после CSS-рефакторинга; ожидания — DOM-контракт JS.",
+      "before": {
+        "search": [
+          {
+            "id": 6,
+            "name": "Настольная лампа",
+            "meta": "Дом • ID 6",
+            "price": "3 900 ₽"
+          }
+        ],
+        "after_reset_count": 9,
+        "filtered": [
+          {
+            "id": 8,
+            "name": "Джинсы",
+            "meta": "Одежда • ID 8",
+            "price": "3 200 ₽"
+          },
+          {
+            "id": 2,
+            "name": "Футболка",
+            "meta": "Одежда • ID 2",
+            "price": "1 500 ₽"
+          }
+        ]
+      },
+      "after": {
+        "search": [
+          {
+            "id": 6,
+            "name": "Настольная лампа",
+            "meta": "Дом • ID 6",
+            "price": "3 900 ₽"
+          }
+        ],
+        "after_reset_count": 9,
+        "filtered": [
+          {
+            "id": 8,
+            "name": "Джинсы",
+            "meta": "Одежда • ID 8",
+            "price": "3 200 ₽"
+          },
+          {
+            "id": 2,
+            "name": "Футболка",
+            "meta": "Одежда • ID 2",
+            "price": "1 500 ₽"
+          }
+        ]
+      },
+      "same": true,
+      "before_error": null,
+      "after_error": null,
+      "details": {
+        "before": {
+          "search": [
+            {
+              "id": 6,
+              "name": "Настольная лампа",
+              "meta": "Дом • ID 6",
+              "price": "3 900 ₽"
+            }
+          ],
+          "after_reset_count": 9,
+          "filtered": [
+            {
+              "id": 8,
+              "name": "Джинсы",
+              "meta": "Одежда • ID 8",
+              "price": "3 200 ₽"
+            },
+            {
+              "id": 2,
+              "name": "Футболка",
+              "meta": "Одежда • ID 2",
+              "price": "1 500 ₽"
+            }
+          ]
+        },
+        "after": {
+          "search": [
+            {
+              "id": 6,
+              "name": "Настольная лампа",
+              "meta": "Дом • ID 6",
+              "price": "3 900 ₽"
+            }
+          ],
+          "after_reset_count": 9,
+          "filtered": [
+            {
+              "id": 8,
+              "name": "Джинсы",
+              "meta": "Одежда • ID 8",
+              "price": "3 200 ₽"
+            },
+            {
+              "id": 2,
+              "name": "Футболка",
+              "meta": "Одежда • ID 2",
+              "price": "1 500 ₽"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "Ф2",
+      "group": "Ф",
+      "title": "На A добавить ID 2 дважды → корзина: позиций 1, единиц 2, итого 3 000 ₽; − до 1 → 1 500 ₽",
+      "expected": "ожидание выполнено на TZ7 (baseline) и TZ8; факты before == after (same=true)",
+      "actual": "Ожидание выполнено на TZ7 и TZ8; факты совпали (same=true)",
+      "status": "PASS",
+      "fix": "Проверить кнопку «В корзину» и кнопки −/+ корзины (.btn/.btn-sm/.small-button).",
+      "before": {
+        "after_add": {
+          "positions": "Позиций: 1",
+          "units": "Единиц: 2",
+          "total": "Итого: 3 000 ₽"
+        },
+        "after_minus": {
+          "positions": "Позиций: 1",
+          "units": "Единиц: 1",
+          "total": "Итого: 1 500 ₽"
+        },
+        "cart_storage": [
+          {
+            "productId": 2,
+            "quantity": 1
+          }
+        ]
+      },
+      "after": {
+        "after_add": {
+          "positions": "Позиций: 1",
+          "units": "Единиц: 2",
+          "total": "Итого: 3 000 ₽"
+        },
+        "after_minus": {
+          "positions": "Позиций: 1",
+          "units": "Единиц: 1",
+          "total": "Итого: 1 500 ₽"
+        },
+        "cart_storage": [
+          {
+            "productId": 2,
+            "quantity": 1
+          }
+        ]
+      },
+      "same": true,
+      "before_error": null,
+      "after_error": null,
+      "details": {
+        "before": {
+          "after_add": {
+            "positions": "Позиций: 1",
+            "units": "Единиц: 2",
+            "total": "Итого: 3 000 ₽"
+          },
+          "after_minus": {
+            "positions": "Позиций: 1",
+            "units": "Единиц: 1",
+            "total": "Итого: 1 500 ₽"
+          },
+          "cart_storage": [
+            {
+              "productId": 2,
+              "quantity": 1
+            }
+          ]
+        },
+        "after": {
+          "after_add": {
+            "positions": "Позиций: 1",
+            "units": "Единиц: 2",
+            "total": "Итого: 3 000 ₽"
+          },
+          "after_minus": {
+            "positions": "Позиций: 1",
+            "units": "Единиц: 1",
+            "total": "Итого: 1 500 ₽"
+          },
+          "cart_storage": [
+            {
+              "productId": 2,
+              "quantity": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "Ф3",
+      "group": "Ф",
+      "title": "На A добавить ID 3 → чекаут: адрес «Учебная, 10», Debit → новый заказ DEMO_CREATED на 2 800 ₽; корзина пуста; счета прежние (Debit 350, долг 1 650, доступно 28 350, 2 операции)",
+      "expected": "ожидание выполнено на TZ7 (baseline) и TZ8; факты before == after (same=true)",
+      "actual": "Ожидание выполнено на TZ7 и TZ8; факты совпали (same=true)",
+      "status": "PASS",
+      "fix": "Проверить оформление заказа; счета и история не должны меняться.",
+      "before": {
+        "order": {
+          "id": 4,
+          "total": 2800,
+          "paymentMethod": "Debit",
+          "status": "DEMO_CREATED",
+          "items": [
+            {
+              "productId": 3,
+              "name": "Чайник",
+              "price": 2800,
+              "quantity": 1
+            }
+          ]
+        },
+        "cart": [],
+        "bank_dom": {
+          "debit": "350 ₽",
+          "limit": "30 000 ₽",
+          "debt": "1 650 ₽",
+          "available": "28 350 ₽"
+        },
+        "transactions": 2,
+        "flash": "Заказ №4 на 2 800 ₽ создан. Для оплаты нажмите «Оплатить»."
+      },
+      "after": {
+        "order": {
+          "id": 4,
+          "total": 2800,
+          "paymentMethod": "Debit",
+          "status": "DEMO_CREATED",
+          "items": [
+            {
+              "productId": 3,
+              "name": "Чайник",
+              "price": 2800,
+              "quantity": 1
+            }
+          ]
+        },
+        "cart": [],
+        "bank_dom": {
+          "debit": "350 ₽",
+          "limit": "30 000 ₽",
+          "debt": "1 650 ₽",
+          "available": "28 350 ₽"
+        },
+        "transactions": 2,
+        "flash": "Заказ №4 на 2 800 ₽ создан. Для оплаты нажмите «Оплатить»."
+      },
+      "same": true,
+      "before_error": null,
+      "after_error": null,
+      "details": {
+        "before": {
+          "order": {
+            "id": 4,
+            "total": 2800,
+            "paymentMethod": "Debit",
+            "status": "DEMO_CREATED",
+            "items": [
+              {
+                "productId": 3,
+                "name": "Чайник",
+                "price": 2800,
+                "quantity": 1
+              }
+            ]
+          },
+          "cart": [],
+          "bank_dom": {
+            "debit": "350 ₽",
+            "limit": "30 000 ₽",
+            "debt": "1 650 ₽",
+            "available": "28 350 ₽"
+          },
+          "transactions": 2,
+          "flash": "Заказ №4 на 2 800 ₽ создан. Для оплаты нажмите «Оплатить»."
+        },
+        "after": {
+          "order": {
+            "id": 4,
+            "total": 2800,
+            "paymentMethod": "Debit",
+            "status": "DEMO_CREATED",
+            "items": [
+              {
+                "productId": 3,
+                "name": "Чайник",
+                "price": 2800,
+                "quantity": 1
+              }
+            ]
+          },
+          "cart": [],
+          "bank_dom": {
+            "debit": "350 ₽",
+            "limit": "30 000 ₽",
+            "debt": "1 650 ₽",
+            "available": "28 350 ₽"
+          },
+          "transactions": 2,
+          "flash": "Заказ №4 на 2 800 ₽ создан. Для оплаты нажмите «Оплатить»."
+        }
+      }
+    },
+    {
+      "id": "Ф4",
+      "group": "Ф",
+      "title": "На control-8 история → №1 «Оплатить» → Debit 350, ровно одна операция PAYMENT_DEBIT 9 650; заказ №1 оплачен; повтор невозможен (кнопки нет), операции/счета не изменились",
+      "expected": "ожидание выполнено на TZ7 (baseline) и TZ8; факты before == after (same=true)",
+      "actual": "Ожидание выполнено на TZ7 и TZ8; факты совпали (same=true)",
+      "status": "PASS",
+      "fix": "Проверить оплату заказа и исчезновение кнопки «Оплатить».",
+      "before": {
+        "status_before": "DEMO_CREATED",
+        "debit": 350,
+        "credit_debt": 0,
+        "transactions": [
+          {
+            "type": "PAYMENT_DEBIT",
+            "amount": 9650,
+            "orderId": 1,
+            "interest": 0,
+            "debitAfter": 350
+          }
+        ],
+        "status_after": "DEMO_PAID",
+        "status_class": "order-status paid",
+        "pay_buttons_after": 0,
+        "repeat_possible": false,
+        "flash": "Учебная оплата выполнена.",
+        "bank_dom": {
+          "debit": "350 ₽",
+          "limit": "30 000 ₽",
+          "debt": "0 ₽",
+          "available": "30 000 ₽"
+        },
+        "storage_keys": [
+          "os_bank",
+          "os_cart",
+          "os_catalog",
+          "os_orders",
+          "os_profile"
+        ]
+      },
+      "after": {
+        "status_before": "DEMO_CREATED",
+        "debit": 350,
+        "credit_debt": 0,
+        "transactions": [
+          {
+            "type": "PAYMENT_DEBIT",
+            "amount": 9650,
+            "orderId": 1,
+            "interest": 0,
+            "debitAfter": 350
+          }
+        ],
+        "status_after": "DEMO_PAID",
+        "status_class": "order-status paid",
+        "pay_buttons_after": 0,
+        "repeat_possible": false,
+        "flash": "Учебная оплата выполнена.",
+        "bank_dom": {
+          "debit": "350 ₽",
+          "limit": "30 000 ₽",
+          "debt": "0 ₽",
+          "available": "30 000 ₽"
+        },
+        "storage_keys": [
+          "os_bank",
+          "os_cart",
+          "os_catalog",
+          "os_orders",
+          "os_profile"
+        ]
+      },
+      "same": true,
+      "before_error": null,
+      "after_error": null,
+      "details": {
+        "before": {
+          "status_before": "DEMO_CREATED",
+          "debit": 350,
+          "credit_debt": 0,
+          "transactions": [
+            {
+              "type": "PAYMENT_DEBIT",
+              "amount": 9650,
+              "orderId": 1,
+              "interest": 0,
+              "debitAfter": 350
+            }
+          ],
+          "status_after": "DEMO_PAID",
+          "status_class": "order-status paid",
+          "pay_buttons_after": 0,
+          "repeat_possible": false,
+          "flash": "Учебная оплата выполнена.",
+          "bank_dom": {
+            "debit": "350 ₽",
+            "limit": "30 000 ₽",
+            "debt": "0 ₽",
+            "available": "30 000 ₽"
+          },
+          "storage_keys": [
+            "os_bank",
+            "os_cart",
+            "os_catalog",
+            "os_orders",
+            "os_profile"
+          ]
+        },
+        "after": {
+          "status_before": "DEMO_CREATED",
+          "debit": 350,
+          "credit_debt": 0,
+          "transactions": [
+            {
+              "type": "PAYMENT_DEBIT",
+              "amount": 9650,
+              "orderId": 1,
+              "interest": 0,
+              "debitAfter": 350
+            }
+          ],
+          "status_after": "DEMO_PAID",
+          "status_class": "order-status paid",
+          "pay_buttons_after": 0,
+          "repeat_possible": false,
+          "flash": "Учебная оплата выполнена.",
+          "bank_dom": {
+            "debit": "350 ₽",
+            "limit": "30 000 ₽",
+            "debt": "0 ₽",
+            "available": "30 000 ₽"
+          },
+          "storage_keys": [
+            "os_bank",
+            "os_cart",
+            "os_catalog",
+            "os_orders",
+            "os_profile"
+          ]
+        }
+      }
+    },
+    {
+      "id": "Ф5",
+      "group": "Ф",
+      "title": "На A банк → пополнить Debit на 100 → Debit 450, долг 1 650, доступно 28 350, операций 3 (новая TOP_UP 100), 3 записи #bank-history",
+      "expected": "ожидание выполнено на TZ7 (baseline) и TZ8; факты before == after (same=true)",
+      "actual": "Ожидание выполнено на TZ7 и TZ8; факты совпали (same=true)",
+      "status": "PASS",
+      "fix": "Проверить форму пополнения и историю операций банка.",
+      "before": {
+        "bank_dom": {
+          "debit": "450 ₽",
+          "limit": "30 000 ₽",
+          "debt": "1 650 ₽",
+          "available": "28 350 ₽"
+        },
+        "transactions": 3,
+        "new_tx": {
+          "type": "TOP_UP",
+          "amount": 100,
+          "orderId": null
+        },
+        "bank_history_items": 3
+      },
+      "after": {
+        "bank_dom": {
+          "debit": "450 ₽",
+          "limit": "30 000 ₽",
+          "debt": "1 650 ₽",
+          "available": "28 350 ₽"
+        },
+        "transactions": 3,
+        "new_tx": {
+          "type": "TOP_UP",
+          "amount": 100,
+          "orderId": null
+        },
+        "bank_history_items": 3
+      },
+      "same": true,
+      "before_error": null,
+      "after_error": null,
+      "details": {
+        "before": {
+          "bank_dom": {
+            "debit": "450 ₽",
+            "limit": "30 000 ₽",
+            "debt": "1 650 ₽",
+            "available": "28 350 ₽"
+          },
+          "transactions": 3,
+          "new_tx": {
+            "type": "TOP_UP",
+            "amount": 100,
+            "orderId": null
+          },
+          "bank_history_items": 3
+        },
+        "after": {
+          "bank_dom": {
+            "debit": "450 ₽",
+            "limit": "30 000 ₽",
+            "debt": "1 650 ₽",
+            "available": "28 350 ₽"
+          },
+          "transactions": 3,
+          "new_tx": {
+            "type": "TOP_UP",
+            "amount": 100,
+            "orderId": null
+          },
+          "bank_history_items": 3
+        }
+      }
+    },
+    {
+      "id": "Ф6",
+      "group": "Ф",
+      "title": "На A добавить ID 7 → админка архивирует ID 7 → оформить заказ → отказ с сообщением, заказ не создан, счета/заказы прежние, os_cart не изменён",
+      "expected": "ожидание выполнено на TZ7 (baseline) и TZ8; факты before == after (same=true)",
+      "actual": "Ожидание выполнено на TZ7 и TZ8; факты совпали (same=true)",
+      "status": "PASS",
+      "fix": "Проверить блокировку оформления архивного товара.",
+      "before": {
+        "archived_id7": true,
+        "message": "Товар «Наушники» (ID 7) в архиве и недоступен для покупки. Удалите позицию из корзины или восстановите товар.",
+        "orders_count": 3,
+        "orders_unchanged": true,
+        "bank_dom": {
+          "debit": "350 ₽",
+          "limit": "30 000 ₽",
+          "debt": "1 650 ₽",
+          "available": "28 350 ₽"
+        },
+        "bank_unchanged": true,
+        "cart_storage": [
+          {
+            "productId": 7,
+            "quantity": 1
+          }
+        ]
+      },
+      "after": {
+        "archived_id7": true,
+        "message": "Товар «Наушники» (ID 7) в архиве и недоступен для покупки. Удалите позицию из корзины или восстановите товар.",
+        "orders_count": 3,
+        "orders_unchanged": true,
+        "bank_dom": {
+          "debit": "350 ₽",
+          "limit": "30 000 ₽",
+          "debt": "1 650 ₽",
+          "available": "28 350 ₽"
+        },
+        "bank_unchanged": true,
+        "cart_storage": [
+          {
+            "productId": 7,
+            "quantity": 1
+          }
+        ]
+      },
+      "same": true,
+      "before_error": null,
+      "after_error": null,
+      "details": {
+        "before": {
+          "archived_id7": true,
+          "message": "Товар «Наушники» (ID 7) в архиве и недоступен для покупки. Удалите позицию из корзины или восстановите товар.",
+          "orders_count": 3,
+          "orders_unchanged": true,
+          "bank_dom": {
+            "debit": "350 ₽",
+            "limit": "30 000 ₽",
+            "debt": "1 650 ₽",
+            "available": "28 350 ₽"
+          },
+          "bank_unchanged": true,
+          "cart_storage": [
+            {
+              "productId": 7,
+              "quantity": 1
+            }
+          ]
+        },
+        "after": {
+          "archived_id7": true,
+          "message": "Товар «Наушники» (ID 7) в архиве и недоступен для покупки. Удалите позицию из корзины или восстановите товар.",
+          "orders_count": 3,
+          "orders_unchanged": true,
+          "bank_dom": {
+            "debit": "350 ₽",
+            "limit": "30 000 ₽",
+            "debt": "1 650 ₽",
+            "available": "28 350 ₽"
+          },
+          "bank_unchanged": true,
+          "cart_storage": [
+            {
+              "productId": 7,
+              "quantity": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "Ф7",
+      "group": "Ф",
+      "title": "На A админка → заказы: №1 NEW → PROCESSING → SHIPPED → COMPLETED; №3 остаётся NEW (кнопки нет / переход отклонён)",
+      "expected": "ожидание выполнено на TZ7 (baseline) и TZ8; факты before == after (same=true)",
+      "actual": "Ожидание выполнено на TZ7 и TZ8; факты совпали (same=true)",
+      "status": "PASS",
+      "fix": "Проверить кнопки стадий заказа и os_order_admin.",
+      "before": {
+        "order1_steps": [
+          {
+            "clicked": "В обработку (PROCESSING)",
+            "stage": "PROCESSING"
+          },
+          {
+            "clicked": "Отправить (SHIPPED)",
+            "stage": "SHIPPED"
+          },
+          {
+            "clicked": "Завершить (COMPLETED)",
+            "stage": "COMPLETED"
+          }
+        ],
+        "order1_final_stage": "COMPLETED",
+        "order3_buttons": [],
+        "order3_note": "Не оплачен: переход NEW → PROCESSING доступен только после оплаты.",
+        "order3_declined_message": null,
+        "order3_stage": "NEW",
+        "order_admin": [
+          {
+            "orderId": 1,
+            "fulfillmentStatus": "COMPLETED"
+          }
+        ]
+      },
+      "after": {
+        "order1_steps": [
+          {
+            "clicked": "В обработку (PROCESSING)",
+            "stage": "PROCESSING"
+          },
+          {
+            "clicked": "Отправить (SHIPPED)",
+            "stage": "SHIPPED"
+          },
+          {
+            "clicked": "Завершить (COMPLETED)",
+            "stage": "COMPLETED"
+          }
+        ],
+        "order1_final_stage": "COMPLETED",
+        "order3_buttons": [],
+        "order3_note": "Не оплачен: переход NEW → PROCESSING доступен только после оплаты.",
+        "order3_declined_message": null,
+        "order3_stage": "NEW",
+        "order_admin": [
+          {
+            "orderId": 1,
+            "fulfillmentStatus": "COMPLETED"
+          }
+        ]
+      },
+      "same": true,
+      "before_error": null,
+      "after_error": null,
+      "details": {
+        "before": {
+          "order1_steps": [
+            {
+              "clicked": "В обработку (PROCESSING)",
+              "stage": "PROCESSING"
+            },
+            {
+              "clicked": "Отправить (SHIPPED)",
+              "stage": "SHIPPED"
+            },
+            {
+              "clicked": "Завершить (COMPLETED)",
+              "stage": "COMPLETED"
+            }
+          ],
+          "order1_final_stage": "COMPLETED",
+          "order3_buttons": [],
+          "order3_note": "Не оплачен: переход NEW → PROCESSING доступен только после оплаты.",
+          "order3_declined_message": null,
+          "order3_stage": "NEW",
+          "order_admin": [
+            {
+              "orderId": 1,
+              "fulfillmentStatus": "COMPLETED"
+            }
+          ]
+        },
+        "after": {
+          "order1_steps": [
+            {
+              "clicked": "В обработку (PROCESSING)",
+              "stage": "PROCESSING"
+            },
+            {
+              "clicked": "Отправить (SHIPPED)",
+              "stage": "SHIPPED"
+            },
+            {
+              "clicked": "Завершить (COMPLETED)",
+              "stage": "COMPLETED"
+            }
+          ],
+          "order1_final_stage": "COMPLETED",
+          "order3_buttons": [],
+          "order3_note": "Не оплачен: переход NEW → PROCESSING доступен только после оплаты.",
+          "order3_declined_message": null,
+          "order3_stage": "NEW",
+          "order_admin": [
+            {
+              "orderId": 1,
+              "fulfillmentStatus": "COMPLETED"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "Ф8",
+      "group": "Ф",
+      "title": "На A аналитика: продажи 11 150 ₽, средний чек 5 575 ₽, 4 единицы; история — 3 заказа",
+      "expected": "ожидание выполнено на TZ7 (baseline) и TZ8; факты before == after (same=true)",
+      "actual": "Ожидание выполнено на TZ7 и TZ8; факты совпали (same=true)",
+      "status": "PASS",
+      "fix": "Проверить аналитику и историю заказов.",
+      "before": {
+        "analytics": {
+          "active": "9",
+          "archived": "0",
+          "total": "3",
+          "paid": "2",
+          "unpaid": "1",
+          "sales": "11 150 ₽",
+          "average": "5 575 ₽",
+          "units": "4"
+        },
+        "history_cards": 3
+      },
+      "after": {
+        "analytics": {
+          "active": "9",
+          "archived": "0",
+          "total": "3",
+          "paid": "2",
+          "unpaid": "1",
+          "sales": "11 150 ₽",
+          "average": "5 575 ₽",
+          "units": "4"
+        },
+        "history_cards": 3
+      },
+      "same": true,
+      "before_error": null,
+      "after_error": null,
+      "details": {
+        "before": {
+          "analytics": {
+            "active": "9",
+            "archived": "0",
+            "total": "3",
+            "paid": "2",
+            "unpaid": "1",
+            "sales": "11 150 ₽",
+            "average": "5 575 ₽",
+            "units": "4"
+          },
+          "history_cards": 3
+        },
+        "after": {
+          "analytics": {
+            "active": "9",
+            "archived": "0",
+            "total": "3",
+            "paid": "2",
+            "unpaid": "1",
+            "sales": "11 150 ₽",
+            "average": "5 575 ₽",
+            "units": "4"
+          },
+          "history_cards": 3
+        }
+      }
+    },
+    {
+      "id": "Ф9",
+      "group": "Ф",
+      "title": "На A выход → reload → гость (#account-forms видим, #admin-app скрыт); вход → данные A (3 заказа, Debit 350/долг 1 650), админ-режим выключен",
+      "expected": "ожидание выполнено на TZ7 (baseline) и TZ8; факты before == after (same=true)",
+      "actual": "Ожидание выполнено на TZ7 и TZ8; факты совпали (same=true)",
+      "status": "PASS",
+      "fix": "Проверить сохранение данных после reload и сброс админ-режима.",
+      "before": {
+        "after_reload": {
+          "auth": "Гость",
+          "account_forms_hidden": false,
+          "account_card_hidden": true,
+          "admin_app_hidden": true
+        },
+        "history_cards": 3,
+        "orders_count": 3,
+        "bank_dom": {
+          "debit": "350 ₽",
+          "limit": "30 000 ₽",
+          "debt": "1 650 ₽",
+          "available": "28 350 ₽"
+        },
+        "admin_app_hidden": true
+      },
+      "after": {
+        "after_reload": {
+          "auth": "Гость",
+          "account_forms_hidden": false,
+          "account_card_hidden": true,
+          "admin_app_hidden": true
+        },
+        "history_cards": 3,
+        "orders_count": 3,
+        "bank_dom": {
+          "debit": "350 ₽",
+          "limit": "30 000 ₽",
+          "debt": "1 650 ₽",
+          "available": "28 350 ₽"
+        },
+        "admin_app_hidden": true
+      },
+      "same": true,
+      "before_error": null,
+      "after_error": null,
+      "details": {
+        "before": {
+          "after_reload": {
+            "auth": "Гость",
+            "account_forms_hidden": false,
+            "account_card_hidden": true,
+            "admin_app_hidden": true
+          },
+          "history_cards": 3,
+          "orders_count": 3,
+          "bank_dom": {
+            "debit": "350 ₽",
+            "limit": "30 000 ₽",
+            "debt": "1 650 ₽",
+            "available": "28 350 ₽"
+          },
+          "admin_app_hidden": true
+        },
+        "after": {
+          "after_reload": {
+            "auth": "Гость",
+            "account_forms_hidden": false,
+            "account_card_hidden": true,
+            "admin_app_hidden": true
+          },
+          "history_cards": 3,
+          "orders_count": 3,
+          "bank_dom": {
+            "debit": "350 ₽",
+            "limit": "30 000 ₽",
+            "debt": "1 650 ₽",
+            "available": "28 350 ₽"
+          },
+          "admin_app_hidden": true
+        }
+      }
+    },
+    {
+      "id": "Ф10",
+      "group": "Ф",
+      "title": "На A банк → пополнить на −100 → отказ «целое положительное»; счета/долг/история (2 операции) и localStorage не изменились",
+      "expected": "ожидание выполнено на TZ7 (baseline) и TZ8; факты before == after (same=true)",
+      "actual": "Ожидание выполнено на TZ7 и TZ8; факты совпали (same=true)",
+      "status": "PASS",
+      "fix": "Проверить валидацию суммы пополнения.",
+      "before": {
+        "message": "Введите целое положительное число рублей, например 5000.",
+        "bank_dom": {
+          "debit": "350 ₽",
+          "limit": "30 000 ₽",
+          "debt": "1 650 ₽",
+          "available": "28 350 ₽"
+        },
+        "transactions": 2,
+        "bank_history_items": 2,
+        "storage_unchanged": true,
+        "storage_keys": [
+          "os_bank",
+          "os_cart",
+          "os_catalog",
+          "os_orders",
+          "os_profile"
+        ]
+      },
+      "after": {
+        "message": "Введите целое положительное число рублей, например 5000.",
+        "bank_dom": {
+          "debit": "350 ₽",
+          "limit": "30 000 ₽",
+          "debt": "1 650 ₽",
+          "available": "28 350 ₽"
+        },
+        "transactions": 2,
+        "bank_history_items": 2,
+        "storage_unchanged": true,
+        "storage_keys": [
+          "os_bank",
+          "os_cart",
+          "os_catalog",
+          "os_orders",
+          "os_profile"
+        ]
+      },
+      "same": true,
+      "before_error": null,
+      "after_error": null,
+      "details": {
+        "before": {
+          "message": "Введите целое положительное число рублей, например 5000.",
+          "bank_dom": {
+            "debit": "350 ₽",
+            "limit": "30 000 ₽",
+            "debt": "1 650 ₽",
+            "available": "28 350 ₽"
+          },
+          "transactions": 2,
+          "bank_history_items": 2,
+          "storage_unchanged": true,
+          "storage_keys": [
+            "os_bank",
+            "os_cart",
+            "os_catalog",
+            "os_orders",
+            "os_profile"
+          ]
+        },
+        "after": {
+          "message": "Введите целое положительное число рублей, например 5000.",
+          "bank_dom": {
+            "debit": "350 ₽",
+            "limit": "30 000 ₽",
+            "debt": "1 650 ₽",
+            "available": "28 350 ₽"
+          },
+          "transactions": 2,
+          "bank_history_items": 2,
+          "storage_unchanged": true,
+          "storage_keys": [
+            "os_bank",
+            "os_cart",
+            "os_catalog",
+            "os_orders",
+            "os_profile"
+          ]
+        }
+      }
+    },
+    {
+      "id": "PARITY-375",
+      "group": "PARITY",
+      "title": "Паритет computed-стилей TZ8 vs TZ7 на ширине 375 (5 состояний, 48 селекторов × 76 свойств); допустимы только отличия §7.4",
+      "expected": "0 запрещённых отличий; допустимы: колонка каталога на 375, C16 overflow-wrap/white-space у сумм/имён, :disabled (нет в DOM), снятый primary (значения совпадают), удалённые мёртвые правила",
+      "actual": "0 запрещённых отличий (сравнено 25156 значений computed-стилей; допустимых отличий §7.4: 23 — C16 overflow-wrap/white-space и колонка каталога 375; пропущено отсутствующих селекторов: 25)",
+      "status": "PASS",
+      "fix": "Не требуется: значения совпадают с эталоном TZ7 (кроме §7.4).",
+      "details": {
+        "states": [
+          "catalog",
+          "cart",
+          "checkout",
+          "bank",
+          "admin-products"
+        ],
+        "compared_values": 25156,
+        "allowed_count": 23,
+        "forbidden_count": 0,
+        "forbidden": [],
+        "allowed_sample": [
+          {
+            "state": "catalog",
+            "selector": ".wrap",
+            "index": 0,
+            "property": "height",
+            "tz7": "2019.34px",
+            "tz8": "3805.48px",
+            "allowed": true,
+            "reason": "§7.4-1 высота .wrap от 1 колонки каталога"
+          },
+          {
+            "state": "catalog",
+            "selector": ".card",
+            "index": 0,
+            "property": "width",
+            "tz7": "170.5px",
+            "tz8": "351px",
+            "allowed": true,
+            "reason": "§7.4-1 колонка каталога 375"
+          },
+          {
+            "state": "catalog",
+            "selector": ".card",
+            "index": 0,
+            "property": "height",
+            "tz7": "280.547px",
+            "tz8": "349.875px",
+            "allowed": true,
+            "reason": "§7.4-1 колонка каталога 375"
+          },
+          {
+            "state": "catalog",
+            "selector": ".card",
+            "index": 1,
+            "property": "width",
+            "tz7": "170.5px",
+            "tz8": "351px",
+            "allowed": true,
+            "reason": "§7.4-1 колонка каталога 375"
+          },
+          {
+            "state": "catalog",
+            "selector": ".card",
+            "index": 1,
+            "property": "height",
+            "tz7": "280.547px",
+            "tz8": "349.875px",
+            "allowed": true,
+            "reason": "§7.4-1 колонка каталога 375"
+          },
+          {
+            "state": "catalog",
+            "selector": ".quick",
+            "index": 0,
+            "property": "width",
+            "tz7": "148.5px",
+            "tz8": "329px",
+            "allowed": true,
+            "reason": "§7.4-1 колонка каталога 375"
+          },
+          {
+            "state": "catalog",
+            "selector": ".quick",
+            "index": 1,
+            "property": "width",
+            "tz7": "148.5px",
+            "tz8": "329px",
+            "allowed": true,
+            "reason": "§7.4-1 колонка каталога 375"
+          },
+          {
+            "state": "catalog",
+            "selector": ".buy",
+            "index": 0,
+            "property": "width",
+            "tz7": "148.5px",
+            "tz8": "329px",
+            "allowed": true,
+            "reason": "§7.4-1 колонка каталога 375"
+          },
+          {
+            "state": "catalog",
+            "selector": ".buy",
+            "index": 1,
+            "property": "width",
+            "tz7": "148.5px",
+            "tz8": "329px",
+            "allowed": true,
+            "reason": "§7.4-1 колонка каталога 375"
+          },
+          {
+            "state": "catalog",
+            "selector": ".photo",
+            "index": 1,
+            "property": "margin-right",
+            "tz7": "8.92188px",
+            "tz8": "64.5px",
+            "allowed": true,
+            "reason": "§7.4-1 колонка каталога 375"
+          },
+          {
+            "state": "catalog",
+            "selector": ".photo",
+            "index": 1,
+            "property": "margin-left",
+            "tz7": "8.90625px",
+            "tz8": "64.5px",
+            "allowed": true,
+            "reason": "§7.4-1 колонка каталога 375"
+          },
+          {
+            "state": "catalog",
+            "selector": ".photo",
+            "index": 1,
+            "property": "width",
+            "tz7": "130.672px",
+            "tz8": "200px",
+            "allowed": true,
+            "reason": "§7.4-1 колонка каталога 375"
+          },
+          {
+            "state": "catalog",
+            "selector": ".photo",
+            "index": 1,
+            "property": "height",
+            "tz7": "130.672px",
+            "tz8": "200px",
+            "allowed": true,
+            "reason": "§7.4-1 колонка каталога 375"
+          },
+          {
+            "state": "catalog",
+            "selector": "button.primary",
+            "property": "element-count",
+            "tz7": 12,
+            "tz8": 10,
+            "allowed": true,
+            "reason": "§7.4-4 снят primary у 2 банковских submit (значения сверяются по их селекторам)"
+          },
+          {
+            "state": "catalog",
+            "selector": ".total-sum",
+            "index": 0,
+            "property": "overflow-wrap",
+            "tz7": "normal",
+            "tz8": "anywhere",
+            "allowed": true,
+            "reason": "§7.4-2 C16"
+          }
+        ],
+        "skipped": [
+          "catalog/.message.success",
+          "catalog/.small-button",
+          "catalog/.small-button.danger",
+          "catalog/.cart-row",
+          "catalog/.cart-actions",
+          "catalog/.order-card",
+          "catalog/.order-status",
+          "catalog/.stage-badge",
+          "catalog/.bank-history-item",
+          "catalog/.admin-table td",
+          "catalog/.analytics-top-row",
+          "cart/.message.success",
+          "cart/.order-card",
+          "cart/.order-status",
+          "cart/.stage-badge",
+          "cart/.bank-history-item",
+          "cart/.admin-table td",
+          "cart/.analytics-top-row",
+          "checkout/.message.success",
+          "checkout/.admin-table td",
+          "checkout/.analytics-top-row",
+          "bank/.message.success",
+          "bank/.admin-table td",
+          "bank/.analytics-top-row",
+          "admin-products/.message.success"
+        ],
+        "allowed_breakdown": {
+          "c16_props": 5,
+          "catalog_375": 13,
+          "primary_removed": 5
+        }
+      }
+    },
+    {
+      "id": "PARITY-768",
+      "group": "PARITY",
+      "title": "Паритет computed-стилей TZ8 vs TZ7 на ширине 768 (5 состояний, 48 селекторов × 76 свойств); допустимы только отличия §7.4",
+      "expected": "0 запрещённых отличий; допустимы: колонка каталога на 375, C16 overflow-wrap/white-space у сумм/имён, :disabled (нет в DOM), снятый primary (значения совпадают), удалённые мёртвые правила",
+      "actual": "0 запрещённых отличий (сравнено 25156 значений computed-стилей; допустимых отличий §7.4: 10 — C16 overflow-wrap/white-space и колонка каталога 375; пропущено отсутствующих селекторов: 25)",
+      "status": "PASS",
+      "fix": "Не требуется: значения совпадают с эталоном TZ7 (кроме §7.4).",
+      "details": {
+        "states": [
+          "catalog",
+          "cart",
+          "checkout",
+          "bank",
+          "admin-products"
+        ],
+        "compared_values": 25156,
+        "allowed_count": 10,
+        "forbidden_count": 0,
+        "forbidden": [],
+        "allowed_sample": [
+          {
+            "state": "catalog",
+            "selector": "button.primary",
+            "property": "element-count",
+            "tz7": 12,
+            "tz8": 10,
+            "allowed": true,
+            "reason": "§7.4-4 снят primary у 2 банковских submit (значения сверяются по их селекторам)"
+          },
+          {
+            "state": "catalog",
+            "selector": ".total-sum",
+            "index": 0,
+            "property": "overflow-wrap",
+            "tz7": "normal",
+            "tz8": "anywhere",
+            "allowed": true,
+            "reason": "§7.4-2 C16"
+          },
+          {
+            "state": "cart",
+            "selector": "button.primary",
+            "property": "element-count",
+            "tz7": 12,
+            "tz8": 10,
+            "allowed": true,
+            "reason": "§7.4-4 снят primary у 2 банковских submit (значения сверяются по их селекторам)"
+          },
+          {
+            "state": "cart",
+            "selector": ".total-sum",
+            "index": 0,
+            "property": "overflow-wrap",
+            "tz7": "normal",
+            "tz8": "anywhere",
+            "allowed": true,
+            "reason": "§7.4-2 C16"
+          },
+          {
+            "state": "checkout",
+            "selector": "button.primary",
+            "property": "element-count",
+            "tz7": 12,
+            "tz8": 10,
+            "allowed": true,
+            "reason": "§7.4-4 снят primary у 2 банковских submit (значения сверяются по их селекторам)"
+          },
+          {
+            "state": "checkout",
+            "selector": ".total-sum",
+            "index": 0,
+            "property": "overflow-wrap",
+            "tz7": "normal",
+            "tz8": "anywhere",
+            "allowed": true,
+            "reason": "§7.4-2 C16"
+          },
+          {
+            "state": "bank",
+            "selector": "button.primary",
+            "property": "element-count",
+            "tz7": 12,
+            "tz8": 10,
+            "allowed": true,
+            "reason": "§7.4-4 снят primary у 2 банковских submit (значения сверяются по их селекторам)"
+          },
+          {
+            "state": "bank",
+            "selector": ".total-sum",
+            "index": 0,
+            "property": "overflow-wrap",
+            "tz7": "normal",
+            "tz8": "anywhere",
+            "allowed": true,
+            "reason": "§7.4-2 C16"
+          },
+          {
+            "state": "admin-products",
+            "selector": "button.primary",
+            "property": "element-count",
+            "tz7": 12,
+            "tz8": 10,
+            "allowed": true,
+            "reason": "§7.4-4 снят primary у 2 банковских submit (значения сверяются по их селекторам)"
+          },
+          {
+            "state": "admin-products",
+            "selector": ".total-sum",
+            "index": 0,
+            "property": "overflow-wrap",
+            "tz7": "normal",
+            "tz8": "anywhere",
+            "allowed": true,
+            "reason": "§7.4-2 C16"
+          }
+        ],
+        "skipped": [
+          "catalog/.message.success",
+          "catalog/.small-button",
+          "catalog/.small-button.danger",
+          "catalog/.cart-row",
+          "catalog/.cart-actions",
+          "catalog/.order-card",
+          "catalog/.order-status",
+          "catalog/.stage-badge",
+          "catalog/.bank-history-item",
+          "catalog/.admin-table td",
+          "catalog/.analytics-top-row",
+          "cart/.message.success",
+          "cart/.order-card",
+          "cart/.order-status",
+          "cart/.stage-badge",
+          "cart/.bank-history-item",
+          "cart/.admin-table td",
+          "cart/.analytics-top-row",
+          "checkout/.message.success",
+          "checkout/.admin-table td",
+          "checkout/.analytics-top-row",
+          "bank/.message.success",
+          "bank/.admin-table td",
+          "bank/.analytics-top-row",
+          "admin-products/.message.success"
+        ],
+        "allowed_breakdown": {
+          "c16_props": 5,
+          "catalog_375": 0,
+          "primary_removed": 5
+        }
+      }
+    },
+    {
+      "id": "PARITY-1440",
+      "group": "PARITY",
+      "title": "Паритет computed-стилей TZ8 vs TZ7 на ширине 1440 (5 состояний, 48 селекторов × 76 свойств); допустимы только отличия §7.4",
+      "expected": "0 запрещённых отличий; допустимы: колонка каталога на 375, C16 overflow-wrap/white-space у сумм/имён, :disabled (нет в DOM), снятый primary (значения совпадают), удалённые мёртвые правила",
+      "actual": "0 запрещённых отличий (сравнено 25156 значений computed-стилей; допустимых отличий §7.4: 10 — C16 overflow-wrap/white-space и колонка каталога 375; пропущено отсутствующих селекторов: 25)",
+      "status": "PASS",
+      "fix": "Не требуется: значения совпадают с эталоном TZ7 (кроме §7.4).",
+      "details": {
+        "states": [
+          "catalog",
+          "cart",
+          "checkout",
+          "bank",
+          "admin-products"
+        ],
+        "compared_values": 25156,
+        "allowed_count": 10,
+        "forbidden_count": 0,
+        "forbidden": [],
+        "allowed_sample": [
+          {
+            "state": "catalog",
+            "selector": "button.primary",
+            "property": "element-count",
+            "tz7": 12,
+            "tz8": 10,
+            "allowed": true,
+            "reason": "§7.4-4 снят primary у 2 банковских submit (значения сверяются по их селекторам)"
+          },
+          {
+            "state": "catalog",
+            "selector": ".total-sum",
+            "index": 0,
+            "property": "overflow-wrap",
+            "tz7": "normal",
+            "tz8": "anywhere",
+            "allowed": true,
+            "reason": "§7.4-2 C16"
+          },
+          {
+            "state": "cart",
+            "selector": "button.primary",
+            "property": "element-count",
+            "tz7": 12,
+            "tz8": 10,
+            "allowed": true,
+            "reason": "§7.4-4 снят primary у 2 банковских submit (значения сверяются по их селекторам)"
+          },
+          {
+            "state": "cart",
+            "selector": ".total-sum",
+            "index": 0,
+            "property": "overflow-wrap",
+            "tz7": "normal",
+            "tz8": "anywhere",
+            "allowed": true,
+            "reason": "§7.4-2 C16"
+          },
+          {
+            "state": "checkout",
+            "selector": "button.primary",
+            "property": "element-count",
+            "tz7": 12,
+            "tz8": 10,
+            "allowed": true,
+            "reason": "§7.4-4 снят primary у 2 банковских submit (значения сверяются по их селекторам)"
+          },
+          {
+            "state": "checkout",
+            "selector": ".total-sum",
+            "index": 0,
+            "property": "overflow-wrap",
+            "tz7": "normal",
+            "tz8": "anywhere",
+            "allowed": true,
+            "reason": "§7.4-2 C16"
+          },
+          {
+            "state": "bank",
+            "selector": "button.primary",
+            "property": "element-count",
+            "tz7": 12,
+            "tz8": 10,
+            "allowed": true,
+            "reason": "§7.4-4 снят primary у 2 банковских submit (значения сверяются по их селекторам)"
+          },
+          {
+            "state": "bank",
+            "selector": ".total-sum",
+            "index": 0,
+            "property": "overflow-wrap",
+            "tz7": "normal",
+            "tz8": "anywhere",
+            "allowed": true,
+            "reason": "§7.4-2 C16"
+          },
+          {
+            "state": "admin-products",
+            "selector": "button.primary",
+            "property": "element-count",
+            "tz7": 12,
+            "tz8": 10,
+            "allowed": true,
+            "reason": "§7.4-4 снят primary у 2 банковских submit (значения сверяются по их селекторам)"
+          },
+          {
+            "state": "admin-products",
+            "selector": ".total-sum",
+            "index": 0,
+            "property": "overflow-wrap",
+            "tz7": "normal",
+            "tz8": "anywhere",
+            "allowed": true,
+            "reason": "§7.4-2 C16"
+          }
+        ],
+        "skipped": [
+          "catalog/.message.success",
+          "catalog/.small-button",
+          "catalog/.small-button.danger",
+          "catalog/.cart-row",
+          "catalog/.cart-actions",
+          "catalog/.order-card",
+          "catalog/.order-status",
+          "catalog/.stage-badge",
+          "catalog/.bank-history-item",
+          "catalog/.admin-table td",
+          "catalog/.analytics-top-row",
+          "cart/.message.success",
+          "cart/.order-card",
+          "cart/.order-status",
+          "cart/.stage-badge",
+          "cart/.bank-history-item",
+          "cart/.admin-table td",
+          "cart/.analytics-top-row",
+          "checkout/.message.success",
+          "checkout/.admin-table td",
+          "checkout/.analytics-top-row",
+          "bank/.message.success",
+          "bank/.admin-table td",
+          "bank/.analytics-top-row",
+          "admin-products/.message.success"
+        ],
+        "allowed_breakdown": {
+          "c16_props": 5,
+          "catalog_375": 0,
+          "primary_removed": 5
+        }
+      }
+    },
+    {
+      "id": "STATIC-1",
+      "group": "STATIC",
+      "title": "styles/ = ровно 8 файлов из §3, все непустые",
+      "expected": "8 файлов: main, tokens, base, layout, components, pages, responsive, utilities; каждый > 0 байт и > 0 строк",
+      "actual": "styles/: 8 файлов (base.css, components.css, layout.css, main.css, pages.css, responsive.css, tokens.css, utilities.css); размеры/строки: main.css 176Б/7, tokens.css 2571Б/89, base.css 1442Б/83, layout.css 1756Б/91, components.css 11182Б/512, pages.css 19920Б/1051, responsive.css 7158Б/430, utilities.css 93Б/8",
+      "status": "PASS",
+      "fix": "T1: привести styles/ к дереву §3 CSS_PLAN (8 файлов, непустые)."
+    },
+    {
+      "id": "STATIC-2",
+      "group": "STATIC",
+      "title": "main.css — только 7 @import в порядке tokens, base, layout, components, pages, responsive, utilities",
+      "expected": "7 @import в указанном порядке; без правил/комментариев до и после",
+      "actual": "main.css: 7 @import в порядке tokens → base → layout → components → pages → responsive → utilities, других правил/комментариев нет",
+      "status": "PASS",
+      "fix": "T1: переписать styles/main.css только 7 строками @import в порядке §3."
+    },
+    {
+      "id": "STATIC-3",
+      "group": "STATIC",
+      "title": "0 комментариев `/*` во всех styles/*.css",
+      "expected": "0 вхождений `/*` в 8 файлах styles/",
+      "actual": "0 комментариев /* во всех 8 файлах styles/*.css",
+      "status": "PASS",
+      "fix": "T1: убрать комментарии из styles/*.css."
+    },
+    {
+      "id": "STATIC-4",
+      "group": "STATIC",
+      "title": "!important ровно 5: utilities [hidden]/[hidden].hidden (1) + reduced-motion (4)",
+      "expected": "5 вхождений: 1 в utilities.css [hidden] и 4 в base.css @media reduced-motion; других нет",
+      "actual": "!important всего 5: utilities.css [hidden]/[hidden].hidden — 1; base.css reduced-motion — 4",
+      "status": "PASS",
+      "fix": "T1: оставить !important только в utilities.css ([hidden]) и 4 строках reduced-motion base.css.",
+      "details": {
+        "utilities.css": "[hidden], .hidden { display: none !important } — 1",
+        "base.css": "@media (prefers-reduced-motion: reduce): scroll-behavior, animation-duration, animation-iteration-count, transition — 4"
+      }
+    },
+    {
+      "id": "STATIC-5",
+      "group": "STATIC",
+      "title": "0 inline style=/on*= в index.html и 0 присваиваний `style.` в js/*.js",
+      "expected": "style= 0, on*= 0; в js/*.js нет .style./.style=/setAttribute('style')",
+      "actual": "index.html: style= 0, on*= 0; js/*.js (14 модулей): присваиваний .style./.style=/setAttribute('style') — 0",
+      "status": "PASS",
+      "fix": "T1: убрать inline-стили/обработчики и JS-присваивания style."
+    },
+    {
+      "id": "STATIC-6",
+      "group": "STATIC",
+      "title": "style.css отсутствует в корне; old/style-v7.css — байтовая копия style.css TZ7, нигде не подключён",
+      "expected": "root/style.css нет; old/style-v7.css == OnlineShopping_TZ7/style.css (sha256); ссылок на old/ и style-v7 нет",
+      "actual": "style.css в корне отсутствует; old/style-v7.css есть и байт-в-байт равен style.css TZ7 (sha256 083eaeddb530d957…); ни index.html, ни styles/* не ссылаются на old/ и style-v7",
+      "status": "PASS",
+      "fix": "T1: вернуть old/style-v7.css как байтовую копию исходного style.css и убрать любые ссылки на него."
+    },
+    {
+      "id": "STATIC-7",
+      "group": "STATIC",
+      "title": "Проекты не изменены прогоном: sha256 tokens.css/index.html/js/ui.js до=после; отпечатки деревьев OnlineShopping_TZ8 и OnlineShopping_TZ7 не изменились",
+      "expected": "sha256 styles/tokens.css, index.html, js/ui.js, old/style-v7.css, TZ7/style.css до=после; отпечаток дерева TZ8 и TZ7 до=после совпадающий; временные копии удалены",
+      "actual": "sha256 tokens.css/index.html/js/ui.js/old/style-v7.css/эталон style.css до=после; отпечаток OnlineShopping_TZ8 (48 файлов) и OnlineShopping_TZ7 (40 файлов) не изменились после прогона",
+      "status": "PASS",
+      "fix": "T2/T1: проверить, что скрипты не пишут в проекты (временные копии — только в tempfile); сравнить hashes в details.",
+      "details": {
+        "hashes_before": {
+          "tz8_styles_tokens.css": "4043000d7aa791256ae607fb112c7fce5204bb5e018f7641fcab1e1fa6c251fb",
+          "tz8_styles_components.css": "1b80505b2e123496f0a1d5a77c1398ab30ac37f84142846aaa4b283a9fded55f",
+          "tz8_index.html": "ee0d038d8335da54f21c1737fbd25dafe4be59cf37a202a13f924222cb8d3f02",
+          "tz8_js_ui.js": "e563e60a6e057829ba914eaf0d029669397c1c7480ec17eb25c625f321f77cdd",
+          "tz8_old_style-v7.css": "083eaeddb530d957587151c93730e50e90d44026af53272a64e417e6697adc6b",
+          "tz8_baseline_style.css": "083eaeddb530d957587151c93730e50e90d44026af53272a64e417e6697adc6b"
+        },
+        "hashes_after": {
+          "tz8_styles_tokens.css": "4043000d7aa791256ae607fb112c7fce5204bb5e018f7641fcab1e1fa6c251fb",
+          "tz8_styles_components.css": "1b80505b2e123496f0a1d5a77c1398ab30ac37f84142846aaa4b283a9fded55f",
+          "tz8_index.html": "ee0d038d8335da54f21c1737fbd25dafe4be59cf37a202a13f924222cb8d3f02",
+          "tz8_js_ui.js": "e563e60a6e057829ba914eaf0d029669397c1c7480ec17eb25c625f321f77cdd",
+          "tz8_old_style-v7.css": "083eaeddb530d957587151c93730e50e90d44026af53272a64e417e6697adc6b",
+          "tz8_baseline_style.css": "083eaeddb530d957587151c93730e50e90d44026af53272a64e417e6697adc6b"
+        },
+        "tz8_fingerprint_before": "41c49154db8e476b236b936301a0a2b82b63c1a1e8fa2708a08e4d80efc54fcf",
+        "tz8_fingerprint_after": "41c49154db8e476b236b936301a0a2b82b63c1a1e8fa2708a08e4d80efc54fcf",
+        "tz8_files": 48,
+        "tz7_fingerprint_before": "0835e015f1d840e4726abcd866c9128014a80d8aa437abfd5518ffd5b0ec08db",
+        "tz7_fingerprint_after": "0835e015f1d840e4726abcd866c9128014a80d8aa437abfd5518ffd5b0ec08db",
+        "tz7_files": 40
+      }
+    }
+  ],
+  "summary": {
+    "total": 40,
+    "passed": 40,
+    "failed": 0,
+    "by_group": {
+      "C": {
+        "total": 20,
+        "passed": 20,
+        "failed": 0
+      },
+      "Ф": {
+        "total": 10,
+        "passed": 10,
+        "failed": 0
+      },
+      "PARITY": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0
+      },
+      "STATIC": {
+        "total": 7,
+        "passed": 7,
+        "failed": 0
+      }
+    }
+  }
+}
